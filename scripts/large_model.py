@@ -3,6 +3,7 @@
 python scripts/large_model.py split     write the messages without labels, shuffled, in six parts (never committed)
 python scripts/large_model.py score     compare the labels it gave with the right ones
 Run only after every message is written and every other result is saved.
+The score compares with the other models, so it needs the messages, which are not published.
 """
 import json
 import random
@@ -11,7 +12,7 @@ import sys
 import numpy as np
 
 import run_experiments as rx
-from common import LABELS, REAL, RESULTS, SEALED, boot_range, compare, load_json, load_real, read_jsonl, save_json, write_jsonl
+from common import LABELS, REAL, RESULTS, SEALED, boot_range, compare, load_json, load_real, need_messages, read_jsonl, save_json, write_jsonl
 
 PARTS = 6
 
@@ -29,6 +30,7 @@ def split():
 
 
 def score():
+    need_messages()
     rows = load_real("test")
     row = load_json(SEALED / "large_model_ids.json")
     given = {row[str(r["n"])]: r["label"] for p in range(PARTS) for r in read_jsonl(REAL / "large_model_2" / f"labels_{p + 1}.jsonl")}

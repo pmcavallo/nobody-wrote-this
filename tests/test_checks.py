@@ -1,4 +1,5 @@
 import json
+import subprocess
 
 import numpy as np
 import pytest
@@ -6,7 +7,7 @@ import pytest
 import check_round
 import scan_public
 from assemble import hold_out
-from common import LABELS, ROOT, boot_range, compare, flat, overlap_matrix
+from common import INVENTED, LABELS, NOT_PUBLISHED, ROOT, boot_range, compare, flat, overlap_matrix
 from run_experiments import choose_threshold, flipped_labels, handover_scores
 
 
@@ -140,7 +141,19 @@ def test_scan_blocks_every_private_word():
     assert len(listed) == 5 and all(rx.search(w.strip().lower()) for w in listed)
 
 
+HAVE_MESSAGES = any(INVENTED.rglob("*.jsonl"))
+
+
+@pytest.mark.skipif(not HAVE_MESSAGES, reason=NOT_PUBLISHED)
 def test_every_invented_file_is_valid():
     for p in (ROOT / "data" / "invented").rglob("*.jsonl"):
         for line in p.read_text(encoding="utf-8").splitlines():
             assert json.loads(line)["text"].strip()
+
+
+@pytest.mark.skipif(HAVE_MESSAGES, reason="only for the version without the messages")
+@pytest.mark.parametrize("step", ["leak_check.py", "assemble.py", "check_round.py round_01", "rewrite.py none.json", "make_demo.py",
+                                  "make_notebook.py", "large_model.py score", "run_experiments.py exp1"])
+def test_steps_that_need_the_messages_stop_with_a_clear_sentence(step):
+    out = subprocess.run([sys.executable, *(f"scripts/{step}".split())], cwd=ROOT, capture_output=True, text=True)
+    assert out.returncode != 0 and out.stderr.strip() == NOT_PUBLISHED

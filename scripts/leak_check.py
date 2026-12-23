@@ -4,13 +4,15 @@ Any invented message that is an exact or near copy of a real one goes on the lis
 data/excluded_ids.json and is left out of all training. This also catches short messages
 that anyone would type the same way. Training messages that nearly copy a sealed attack
 message are left out too, in the same way for every training set.
+It needs the messages, which are not published. It stays here as a record of the method.
 """
 import numpy as np
 
-from common import INVENTED, load_set, NEAR_COPY, RESULTS, ROOT, TEMPLATES, flat, load_real, overlap_matrix, read_jsonl, save_json
+from common import INVENTED, load_set, need_messages, NEAR_COPY, RESULTS, ROOT, TEMPLATES, flat, load_real, overlap_matrix, read_jsonl, save_json
 
 
 def main():
+    need_messages()
     real = [r["text"] for part in ("train", "test", "off_topic") for r in load_real(part)]
     real_flat = {flat(t) for t in real}
     sets = {p.name: [r for f in sorted(p.glob("*.jsonl")) for r in read_jsonl(f)] for p in sorted(INVENTED.iterdir()) if p.is_dir()}

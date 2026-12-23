@@ -1,7 +1,10 @@
-"""Write notebooks/Nobody_Wrote_This.ipynb. Run it afterwards with nbconvert to fill in the outputs."""
+"""Write notebooks/Nobody_Wrote_This.ipynb. Run it afterwards with nbconvert to fill in the outputs.
+
+It needs the messages, which are not published. The published notebook keeps the output of our own run.
+"""
 import nbformat as nbf
 
-from common import RESULTS, ROOT, load_json
+from common import RESULTS, ROOT, load_json, need_messages
 
 CELLS = []
 
@@ -21,18 +24,19 @@ md("""
 
 AI agents invented thousands of short messages to a travel assistant that does not exist. In this notebook a small network learns from those messages only. Then it meets messages written by real people.
 
-You do not need to know any machine learning. Run the cells from top to bottom. Each one says what to look at.
+**This notebook is for reading, not for running.** Everything under the cells was saved when we ran it. Running it needs the messages. We do not publish them, because we cannot control how they would be used.
+
+You do not need to know any machine learning. Read from top to bottom. Each part says what to look at.
 
 *Personal project on synthetic data. Paulo Cavallo, PhD. The messages were written by Claude.*
 """)
 md("""
 ## 1. Get the messages
 
-If this notebook sits inside the project folder, it uses the files there. If not, it downloads them.
+This cell reads the invented messages from the project folder. They are not in the published version, so there it stops here.
 """)
 code('''
 import json, random, urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -40,14 +44,12 @@ import numpy as np
 import torch
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-HOME = "https://raw.githubusercontent.com/pmcavallo/nobody-wrote-this/main/"
 folder = next((p for p in (Path("."), Path("..")) if (p / "data" / "invented").exists()), None)
+if folder is None:
+    raise SystemExit("This step needs the messages, which are not published.")
 
 def read(path):
-    """Read a project file from this computer, or download it."""
-    if folder:
-        return (folder / path).read_text(encoding="utf-8")
-    return urllib.request.urlopen(HOME + path, timeout=60).read().decode("utf-8")
+    return (folder / path).read_text(encoding="utf-8")
 
 def lines(text):
     return [json.loads(line) for line in text.splitlines() if line.strip()]
@@ -57,8 +59,7 @@ LABELS = ["book_flight", "flight_status", "lost_luggage", "carry_on", "car_renta
 ROUNDS = __ROUNDS__
 
 names = [f"data/invented/round_{r:02d}/{label}.jsonl" for r in range(1, ROUNDS + 1) for label in LABELS]
-with ThreadPoolExecutor(8) as pool:
-    invented = [m for text in pool.map(read, names) for m in lines(text)]
+invented = [m for name in names for m in lines(read(name))]
 removed = set(json.loads(read("data/excluded_ids.json"))["ids"])   # too close to a real message
 invented = [m for m in invented if m["id"] not in removed]
 print(f"{len(invented):,} invented messages, {len(LABELS)} things a person might want")
@@ -112,7 +113,7 @@ The network is two layers of adjustable knobs, called weights. Training repeats 
 3. Work out which knobs caused the mistake.
 4. Turn each knob a little.
 
-You can skip the code. Run the cell and watch the loss fall.
+You can skip the code. Look at how the loss falls.
 """)
 code('''
 def train(messages, answers, passes=__EPOCHS__, seed=0):
@@ -155,7 +156,7 @@ The first score uses the hidden invented messages. The second uses 600 messages 
 **Which score would you show your boss?** The first test is made of the same kind of messages the network learned from. The second is the one that counts. Here the two land fairly close, because the hidden messages and the training messages come from the same writers. We only know that because we had real messages to check with.
 """)
 code('''
-if folder and (folder / "data" / "real" / "test.jsonl").exists():
+if (folder / "data" / "real" / "test.jsonl").exists():
     real, off_topic = lines(read("data/real/test.jsonl")), lines(read("data/real/off_topic.jsonl"))
 else:
     raw = json.load(urllib.request.urlopen("https://raw.githubusercontent.com/clinc/oos-eval/master/data/data_full.json", timeout=120))
@@ -182,10 +183,10 @@ A useful assistant does not answer everything. We only let the network answer wh
 
 To make it hard, we also send it real messages about something else entirely. The right move is to hand over every one of those.
 
-**Change the number in the first line and run the cell again.** What do you gain? What do you lose?
+The first line of the cell sets how sure it must be: 70% here. The chart shows what happens at every other setting. What do you gain by being stricter? What do you lose?
 """)
 code('''
-how_sure = 0.70     # try 0.30, 0.50, 0.90, 0.99, 0.999
+how_sure = 0.70
 
 guess, sure = ask(network, real)
 right = guess == to_answers(real)
@@ -215,7 +216,7 @@ This is the most important cell. "Backpropagation" is step 3 of training: workin
 
 We take two hidden messages. The network got one **right** and the other **wrong**, and it was equally sure about both. We picked the wrong one by hand from its most confident mistakes, because nobody would argue about its label. For each one we ask: how hard does the network want to turn its knobs?
 
-You can skip the code. Run the cell and look at the two pictures.
+You can skip the code. Look at the two pictures.
 """)
 code('''
 answers_hidden = to_answers(hidden)
@@ -298,6 +299,7 @@ The full results, with ranges, are in `docs/VALIDATION-REPORT.md`. What the inde
 
 
 def main():
+    need_messages()
     settings, rounds = load_json(RESULTS / "settings.json")["small"], load_json(RESULTS / "exp1_invented_vs_real.json")["plain_rounds"]
     nb = nbf.v4.new_notebook(cells=CELLS, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
                                                     "language_info": {"name": "python"}})

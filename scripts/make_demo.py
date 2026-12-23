@@ -2,6 +2,7 @@
 
 The demo network is the handover model (seed 0): 90% of the plain rounds, settings chosen on invented messages.
 If Node is on this computer, the page's own code is checked against Python on 50 invented messages.
+It needs the messages, which are not published. It stays here as a record of the method.
 """
 import base64
 import json

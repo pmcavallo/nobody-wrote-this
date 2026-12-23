@@ -3,6 +3,7 @@
 Usage: python scripts/check_round.py round_01
        python scripts/check_round.py off_topic
        python scripts/check_round.py attack_a | attack_b | repair
+It needs the messages, which are not published. It stays here as a record of the method.
 """
 import random
 import re
@@ -11,7 +12,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-from common import (CARDS, INVENTED, folder as folder_of, LABELS, NEAR_COPY, QUALITY, flat, overlap_matrix,
+from common import (CARDS, INVENTED, folder as folder_of, LABELS, NEAR_COPY, QUALITY, flat, need_messages, overlap_matrix,
                     read_jsonl, save_json)
 
 PLAIN = {"easy": 0.6, "hard": 0.3, "edge": 0.1}
@@ -197,6 +198,7 @@ def previous_sets(name):
 
 
 def main(name):
+    need_messages()
     per_label, mix = (60, PLAIN) if name.startswith("round_") else SETS[name]
     labels = ["off_topic"] if name == "off_topic" else LABELS
     folder = folder_of(name)

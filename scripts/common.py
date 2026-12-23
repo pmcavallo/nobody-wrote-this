@@ -36,6 +36,13 @@ INTENTS = {
 LABELS = list(INTENTS)
 LABEL_ID = {name: i for i, name in enumerate(LABELS)}
 NEAR_COPY = 0.8
+NOT_PUBLISHED = "This step needs the messages, which are not published."
+
+
+def need_messages():
+    """Stop with one clear sentence when the invented messages are not here. The scripts stay as a record of the method."""
+    if not any(INVENTED.rglob("*.jsonl")):
+        raise SystemExit(NOT_PUBLISHED)
 
 
 def read_jsonl(path):
@@ -69,6 +76,7 @@ def excluded_ids():
 
     Stops if leak_check.py has never run, so the filter cannot fail silently.
     """
+    need_messages()
     path = ROOT / "data" / "excluded_ids.json"
     if not path.exists():
         raise SystemExit("Run scripts/leak_check.py first: data/excluded_ids.json is missing.")
@@ -82,6 +90,7 @@ def folder(name):
 
 def load_set(name, keep_excluded=False):
     """Load one folder of invented messages, for example 'round_01' or 'off_topic'."""
+    need_messages()
     rows = []
     for path in sorted(folder(name).glob("*.jsonl")):
         rows += read_jsonl(path)

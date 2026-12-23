@@ -12,12 +12,14 @@ templates2880     sentences filled in by a script (Experiment 4 only)
 base_repair       rounds 1 to 4 plus the 1,440 repair messages
 base_plain        rounds 1 to 4 plus rounds 5 and 6
 all_plus_repair   every plain round plus the repair messages
+
+Every set except real1200 needs the messages, which are not published. The file stays here as a record of the method.
 """
 import os
 import random
 from collections import Counter, defaultdict
 
-from common import INVENTED, LABELS, TEMPLATES, excluded_ids, load_real, load_rounds, load_set, read_jsonl
+from common import INVENTED, LABELS, TEMPLATES, excluded_ids, load_real, load_rounds, load_set, need_messages, read_jsonl
 
 HOLD_OUT_SEED = 7
 TUNE_SEED = 11
@@ -102,6 +104,7 @@ def training_set(name, seed=0):
 
 
 if __name__ == "__main__":
+    need_messages()
     print("last complete plain round:", last_round())
     for folder in sorted(p for p in INVENTED.iterdir() if p.is_dir()):
         rows, usable = load_set(folder.name, keep_excluded=True), load_set(folder.name)

@@ -17,6 +17,16 @@ _public/
 data/real/
 data/sealed/attack_b_drafts.txt
 
+# The messages, and everything that could recreate them or is useless without them. Not published.
+data/invented/
+data/templates/
+data/cards/
+data/sealed/attack_b/
+data/sealed/attack_a_errors.jsonl
+data/sealed/flip_key.json
+data/excluded_ids.json
+scripts/make_templates.py
+
 # Secrets
 .env*
 *.key

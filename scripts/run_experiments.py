@@ -8,6 +8,8 @@ python scripts/run_experiments.py details         by intent and confusion (only 
 
 Predictions are kept in data/sealed/preds, so a model is trained once and reused.
 Until all writing is finished this prints overall scores only.
+It needs the messages, which are not published. It stays here as a record of the method.
+To check the main scores from the saved predictions, use scripts/check_scores.py.
 """
 import hashlib
 import json
