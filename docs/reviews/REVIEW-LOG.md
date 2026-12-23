@@ -69,3 +69,19 @@ All changes are in the commit "Correct the handover finding and other Review B p
 | L4 Plain `pytest` collects the scratch clone | Low | adopted | `pytest.ini` |
 | L5 The number check is weak | Low | adopted | Never presented as proof of the claims |
 | L6 Notebook sections 7 and 8 | Low | adopted | A line says the code can be skipped, and why five networks are trained |
+
+## Review B, reviewer 2 (Stage 2)
+
+Changes are in the commits "Round 8, Review B-2, Experiment 2 at equal size" and "Answer Review B-2".
+
+| Finding | Severity | Decision | What changed |
+|---|---|---|---|
+| 1 The headline does not survive a comparison at equal size | High | adopted | Recomputed: 95.3% against 98.2%, a clear gap of 2.9 points. In the first bullet of the README and every other document |
+| 2 Models trained on real messages do badly on invented ones, and no document said so | High | adopted | 60.1% and 69.7% reported in the README, playbook, validation report, data card and morning report. Playbook step 1 rewritten |
+| 3 The finer handover rule was added after real scores were seen, and short texts did not say it | Medium | adopted | "Added afterward" everywhere. "Our planned rule failed" on the first screen |
+| 4 The small network's redraw range was understated | Medium | adopted | "As low as 13% in one" |
+| 5 The demo starts on the setting that failed and did not say so | Medium | adopted | The page says which setting was tested and that it misses the goal |
+| 6 "Identical training runs" | Low | adopted | "Differ only in their random start" |
+| 7 Credit for finding the rounding | Low | declined | The lead wrote decision 19 after reading its own results and called the step "too coarse", but still blamed the invented data. The reviewer proved the cause. "Showed" replaces "found" |
+| 8 Notebook sections 4, 6 and 8 | Low | adopted | "You can skip the code" added, and the curve now reaches 0.999 |
+| 9 Two more mild label questions | Low | declined | Message text is frozen since the first real score, and both labels can be defended |

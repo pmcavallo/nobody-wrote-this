@@ -11,7 +11,7 @@ It reads one short English message to a made-up travel and dinner assistant and 
 | Question | How | Result |
 |---|---|---|
 | Does it work on messages people wrote? | 600 crowd-worker messages, 50 per topic, never shown to a writer | Small network 92.3% (range 90.3% to 94.2%). Fine-tuned 97.5% (96.3% to 98.5%) |
-| How close is it to training on real data? | The same models trained on 1,200 real messages | Small network 2.6 points behind, a clear difference. Fine-tuned 0.7 points behind, no clear difference |
+| How close is it to training on real data? | The same models trained on 1,200 real messages | Small network 2.6 points behind, a clear difference. Fine-tuned 0.7 points behind, no clear difference, but with 2.4 times as many messages. With 1,200 each it is 2.9 points behind, a clear difference |
 | Is the score luck? | 5 and 3 training runs, plus resampling of the test messages | Runs differ by about 1 point. The ranges are above |
 | Does the source of the invented data matter? | Messages from a script, same number | No clear difference |
 | Does it stay silent when it should? | 1,100 real off-topic messages, threshold chosen on invented messages only | Small network answers 1.3% of them, fine-tuned 4.8%. With the planned, rounded threshold: 6.6% and 1.6% |
@@ -21,13 +21,14 @@ It reads one short English message to a made-up travel and dinner assistant and 
 
 - Invented messages were good enough to train a useful topic sorter for this task.
 - When the models do answer a real travel message at the planned setting, they are right 99.2% (small) and 99.9% (fine-tuned) of the time.
-- A threshold chosen on invented messages carried over to real ones, if it is not rounded. The goal was 95% right with half the traffic off topic. The fine-tuned model reached 94.7% and answered 85.9% of real requests alone. The small network reached 97.3% and answered 46.7%. This check was added after the planned one, on a reviewer's advice.
+- A threshold chosen on invented messages came close to its goal on real ones, if it is not rounded. The goal was 95% right with half the traffic off topic. The fine-tuned model reached 94.7% (range 93.6% to 95.8%) and answered 85.9% of real requests alone. The small network reached 97.3% and answered 46.7%. This check was added after the planned one, on a reviewer's advice.
 
 ## What does not hold
 
 - **The planned handover rule failed.** It moved the threshold in steps of 0.01, and both models pack their confidence into the last two steps. The small network missed the goal (90.7% right on real messages), and three runs of the fine-tuned model answered 20.0%, 29.7% and 84.2% of real requests alone.
-- **The small network's threshold depends on the sample it is chosen with.** With another draw of invented messages, the share it answers alone could have been anywhere from about 30% to 70%.
-- **Message for message, real data was better for the small network.** With 1,200 messages each, it was 4.7 points behind. The main comparison gives the invented side 2.4 times as many messages.
+- **The small network's threshold depends on the sample it is chosen with.** With another draw of invented messages, the share it answers alone moved between roughly 30% and 70% in most runs, and as low as 13% in one.
+- **Message for message, real data was better.** With 1,200 messages each, the small network was 4.7 points behind and the fine-tuned model 2.9. The main comparison gives the invented side 2.4 times as many messages.
+- **The invented messages are not a picture of the real ones.** Models trained on real messages scored 60.1% (small) and 69.7% (fine-tuned) on invented ones. A test made of invented messages would have ranked the best model last.
 - **We cannot rule out that the writer had seen the public test set.** Copies were removed. Influence cannot be measured from here.
 - **"Real" is narrow.** Crowd workers wrote the test messages as clean, single requests. Live messages are longer, messier and sometimes ask two things at once. That was not tested.
 

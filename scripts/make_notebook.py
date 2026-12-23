@@ -112,7 +112,7 @@ The network is two layers of adjustable knobs, called weights. Training repeats 
 3. Work out which knobs caused the mistake.
 4. Turn each knob a little.
 
-Watch the loss fall.
+You can skip the code. Run the cell and watch the loss fall.
 """)
 code('''
 def train(messages, answers, passes=__EPOCHS__, seed=0):
@@ -196,7 +196,7 @@ print(f"It answers {answers.float().mean():.0%} of the real travel messages by i
 print(f"When it answers, it is right {right[answers].float().mean():.0%} of the time")
 print(f"It wrongly answers {(sure_off >= how_sure).float().mean():.0%} of the messages about something else")
 
-steps = np.arange(0, 1, 0.02)
+steps = np.append(np.arange(0, 1, 0.02), [0.99, 0.999])
 plt.figure(figsize=(8, 3.8))
 plt.plot(steps, [(sure >= s).float().mean() for s in steps], color="#0072B2", lw=2, label="travel messages it answers alone")
 plt.plot(steps, [(sure_off >= s).float().mean() for s in steps], color="#D55E00", lw=2, ls="--", label="other messages it wrongly answers")
@@ -258,7 +258,7 @@ That is all "learning" is here. Right answers change almost nothing. Confident m
 
 People make labeling mistakes, and so do AI agents. Here we break 4% of the labels on purpose, at random. Then we ask the network which messages surprise it most. We only ask about messages it did **not** train on, so we train five networks. Each one judges the fifth of the messages it never saw.
 
-Random mistakes are easy to spot. Believable ones are harder: the README has that number too.
+You can skip this code too. Random mistakes are easy to spot. Believable ones are harder: the README has that number too.
 """)
 code('''
 random.seed(0)

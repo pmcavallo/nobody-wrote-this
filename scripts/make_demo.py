@@ -30,9 +30,10 @@ def main():
         "__N_TRAIN__": f"{len(rows):,}", "__THRESHOLD__": f"{100 * first['threshold']:g}", "__LABELS__": json.dumps(LABELS),
         "__NAMES__": json.dumps(list(INTENTS.values())), "__VOCAB__": json.dumps(list(saved.vocab), ensure_ascii=False).replace("</", "<\\/"),
         "__IDF__": b64(saved.idf), "__W1__": b64(saved.w1), "__B1__": b64(saved.b1), "__W2__": b64(saved.w2), "__B2__": b64(saved.b2),
-        "__REAL_TEXT__": (f"Tested at this setting on 600 requests written by paid crowd workers, it answered {real['answers_alone']:.0%} by itself and "
+        "__REAL_TEXT__": (f"Tested with the slider at {100 * first['threshold']:g} on 600 requests written by paid crowd workers, it answered {real['answers_alone']:.0%} by itself and "
                           f"was right {real['right_when_it_answers']:.0%} of the time when it did. It also answered {real['off_topic_wrongly_answered']:.0%} "
-                          "of 1,100 off-topic messages that it should have handed over."),
+                          f"of 1,100 off-topic messages that it should have handed over. Counting those as mistakes, {real['answers_that_are_right_counting_off_topic']:.0%} of its answers "
+                          "were right if half of all messages are off topic. The goal was 95%, so this setting falls short. Try 99.9."),
     }
     page = (ROOT / "scripts" / "demo_template.html").read_text(encoding="utf-8")
     for k, v in fill.items():
