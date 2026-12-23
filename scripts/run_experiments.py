@@ -185,11 +185,14 @@ def exp1():
 
 def exp2():
     rows = [summary(m, t) for m in ("small", "fine") for t in ("plain_all", "real1200")]
+    same = summary("fine", "plain1200")  # added after Review B: the fine-tuned model at equal size
+    d_same = pair(("fine", "plain1200"), ("fine", "real1200"))
     d = [pair(("fine", "plain_all"), ("small", "plain_all")), pair(("fine", "real1200"), ("small", "real1200")),
          pair(("fine", "plain_all"), ("fine", "real1200")), pair(("fine", "plain_all"), ("small", "real1200"))]
     save_json(RESULTS / "exp2_knows_english.json", {**stamp(), "scores": rows, "differences": d, "reading": reading(rows[2]["mean"]),
+                                                     "same_size": {"invented_1200": same, "difference": d_same},
                                                      **without_copies([("fine", "plain_all"), ("fine", "real1200")])})
-    show("Experiment 2", rows + d)
+    show("Experiment 2", rows + d + [same, d_same])
 
 
 def exp3():
@@ -217,13 +220,13 @@ def handover_scores(conf, right, conf_off, t):
             "answers_that_are_right_counting_off_topic": float(right[answered].sum() / (a + w)) if a + w else float("nan")}
 
 
-def choose_threshold(conf, right, conf_off):
-    scores = [handover_scores(conf, right, conf_off, t) for t in GRID]
+def choose_threshold(conf, right, conf_off, grid=GRID):
+    scores = [handover_scores(conf, right, conf_off, t) for t in grid]
     key = "answers_that_are_right_counting_off_topic"
-    ok = [t for t, s in zip(GRID, scores) if s[key] >= TARGET]
+    ok = [t for t, s in zip(grid, scores) if s[key] >= TARGET]
     if ok:
         return float(ok[0]), True
-    usable = [(s[key], -t) for t, s in zip(GRID, scores) if s["answers_alone"] >= 0.1]
+    usable = [(s[key], -t) for t, s in zip(grid, scores) if s["answers_alone"] >= 0.1]
     return float(-max(usable)[1]), False
 
 
@@ -269,6 +272,51 @@ def exp5():
     save_json(RESULTS / "exp5_handover.json", out)
 
 
+def exp5_finer():
+    """After the fact, suggested by Review B: the same rule, but every confidence value is allowed as a threshold, not only steps of 0.01."""
+    ev = eval_sets()
+    y, ycal = truth(ev["real_test"]), truth(ev["cal_travel"])
+    rng = np.random.default_rng(0)
+    nr, no, nc, nk = len(y), len(ev["real_off"]), len(ycal), len(ev["cal_off"])
+    picks = [(rng.integers(0, nr, nr), rng.integers(0, no, no)) for _ in range(2000)]
+    out = {**stamp(), "note": "Not planned. Added after an independent reviewer showed that the 0.01 steps of the planned rule caused most of the swing between runs.", "models": {}}
+    for model, name in (("small", "plain_all_90"), ("fine", "plain_all_90"), ("small", "real1200"), ("fine", "real1200")):
+        seeds, arrays = [], []
+        for s in SEEDS[model]:
+            r = get_run(model, name, s)
+            ccal, rcal, ocal = r["cal_travel"].max(1), r["cal_travel"].argmax(1) == ycal, r["cal_off"].max(1)
+            t, reached = choose_threshold(ccal, rcal, ocal, np.unique(np.r_[ccal, ocal]))
+            conf, right, coff = r["real_test"].max(1), r["real_test"].argmax(1) == y, r["real_off"].max(1)
+            arrays.append((conf, right, coff, t))
+            again = []  # how much does the choice move with other invented messages of the same kind?
+            for _ in range(200):
+                i, j = rng.integers(0, nc, nc), rng.integers(0, nk, nk)
+                t2, _ok = choose_threshold(ccal[i], rcal[i], ocal[j], np.unique(np.r_[ccal[i], ocal[j]]))
+                again.append(float((conf >= t2).mean()))
+            seeds.append({"seed": s, "threshold": t, "reached_target_on_invented": reached, "on_invented": handover_scores(ccal, rcal, ocal, t),
+                          "on_real": handover_scores(conf, right, coff, t),
+                          "answers_alone_if_the_invented_messages_were_redrawn": [float(np.percentile(again, 5)), float(np.percentile(again, 95))]})
+        keys = list(seeds[0]["on_real"])
+        boots = {k: [np.nanmean([handover_scores(c[i], rt[i], o[j], t)[k] for c, rt, o, t in arrays]) for i, j in picks] for k in keys}
+        m = {"reached_target_on_every_seed": all(s["reached_target_on_invented"] for s in seeds),
+             **{w: {k: float(np.nanmean([s[w][k] for s in seeds])) for k in keys} for w in ("on_invented", "on_real")},
+             "on_real_range_95": {k: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] for k, v in boots.items()}, "by_seed": seeds}
+        out["models"][f"{model} on {name}"] = m
+        print(f"Finer threshold  {model} on {name}: reached {m['reached_target_on_every_seed']}", {k: round(v, 3) for k, v in m["on_real"].items()})
+        for s in seeds:
+            print("    ", round(s["threshold"], 5), {k: round(v, 3) for k, v in s["on_real"].items()}, "redrawn", [round(v, 2) for v in s["answers_alone_if_the_invented_messages_were_redrawn"]])
+    # is a test made of invented messages easier or harder than the real one?
+    out["invented_test_against_real_test"] = {}
+    for model in ("small", "fine"):
+        inv = np.mean([get_run(model, "plain_all_90", s)["cal_travel"].argmax(1) == ycal for s in SEEDS[model]], axis=0)
+        real = np.mean([get_run(model, "plain_all_90", s)["real_test"].argmax(1) == y for s in SEEDS[model]], axis=0)
+        gap = [inv[rng.integers(0, nc, nc)].mean() - real[rng.integers(0, nr, nr)].mean() for _ in range(10000)]
+        out["invented_test_against_real_test"][model] = {"on_invented": float(inv.mean()), "on_real": float(real.mean()), "difference": float(inv.mean() - real.mean()),
+                                                         "range_95": [float(np.percentile(gap, 2.5)), float(np.percentile(gap, 97.5))]}
+        print("   invented test against real test", model, out["invented_test_against_real_test"][model])
+    save_json(RESULTS / "exp5b_finer_threshold.json", out)
+
+
 def exp6():
     names = ["plain2880", "base_repair", "base_plain"]
     tests = ["real_test", "attack_a", "attack_b"]
@@ -304,6 +352,18 @@ def loss_ranking(rows, labels, seed=0, folds=5):
     return loss, guess
 
 
+def second_choice(rows, folds=5):
+    """For each message, the likeliest wrong label according to a network that did not train on it."""
+    order, out = np.random.default_rng(1).permutation(len(rows)), {}
+    for part in np.array_split(order, folds):
+        rest = np.setdiff1d(order, part)
+        p = train.SmallNet(1).fit([rows[i]["text"] for i in rest], [rows[i]["intent"] for i in rest]).proba([rows[i]["text"] for i in part])
+        for i, q in zip(part, p):
+            q[LABEL_ID[rows[i]["intent"]]] = -1
+            out[rows[i]["id"]] = LABELS[int(q.argmax())]
+    return out
+
+
 def exp7():
     rows = training_set("plain2880")
     draws = []
@@ -321,7 +381,14 @@ def exp7():
             curve = {"share_read": [i / 200 for i in range(1, 101)], "share_found": [at(i / 200) for i in range(1, 101)]}
             top = [{"id": rows[i]["id"], "text": rows[i]["text"], "label": rows[i]["intent"], "network_guess": LABELS[guess[i]],
                     "loss": round(float(loss[i]), 2)} for i in order if rows[i]["id"] not in key][:20]
-    out = {**stamp(), "messages": len(rows), "main": draws[0], "random_would_find": {"top_4": 0.04, "top_8": 0.08},
+    # After the fact, suggested by Review B: mistakes that look right. Flip the same messages to the wrong label the network finds likeliest.
+    clean_guess = second_choice(rows)
+    key = {i: clean_guess[i] for i in flipped_labels(rows, 0)}
+    loss, _ = loss_ranking(rows, [key.get(r["id"], r["intent"]) for r in rows])
+    found = np.cumsum([rows[i]["id"] in key for i in np.argsort(-loss)]) / len(key)
+    lookalike = {"flipped": len(key), "found_in_top_4": float(found[round(0.04 * len(rows)) - 1]), "found_in_top_8": float(found[round(0.08 * len(rows)) - 1])}
+    print("  lookalike mistakes", lookalike)
+    out = {**stamp(), "messages": len(rows), "main": draws[0], "lookalike_mistakes_not_planned": lookalike, "random_would_find": {"top_4": 0.04, "top_8": 0.08},
            "five_draws": {k: [d[k] for d in draws] for k in ("found_in_top_4", "found_in_top_8")}, "curve": curve,
            "highest_loss_not_flipped": top}
     save_json(RESULTS / "exp7_wrong_labels.json", out)
@@ -362,8 +429,8 @@ def details():
     print(json.dumps(out, indent=1))
 
 
-STAGE2 = [exp1, exp2, exp3, exp4, exp5, exp7]
-COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp5, exp6, exp7, extra, attacker_net, details)} | {"stage2": STAGE2, "stage3": [exp6]}
+STAGE2 = [exp1, exp2, exp3, exp4, exp5, exp5_finer, exp7]
+COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp5, exp5_finer, exp6, exp7, extra, attacker_net, details)} | {"stage2": STAGE2, "stage3": [exp6]}
 
 if __name__ == "__main__":
     leak_check.main()  # always first, so no copy of a real message can slip into training

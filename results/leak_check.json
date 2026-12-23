@@ -1,6 +1,13 @@
 {
   "compared_with_real_messages": 2900,
   "sets": {
+    "attack_a": {
+      "messages": 240,
+      "exact_copies": 0,
+      "near_copies_only": 0,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 0
+    },
     "off_topic": {
       "messages": 720,
       "exact_copies": 0,
@@ -42,6 +49,11 @@
       "near_copies_only": 13,
       "near_copies_of_the_sealed_attack": 0,
       "removed": 14
+    },
+    "attack_b (sealed)": {
+      "messages": 240,
+      "exact_copies": 0,
+      "exact_or_near_copies": 0
     }
   },
   "removed_in_total": 18
