@@ -105,7 +105,7 @@ class FineTuned:
         self.tok = AutoTokenizer.from_pretrained(c["base"])
         self.net = AutoModelForSequenceClassification.from_pretrained(c["base"], num_labels=len(LABELS))
         y = torch.tensor([LABEL_ID[l] for l in labels])
-        opt = torch.optim.AdamW(self.net.parameters(), lr=c["lr"], weight_decay=c["weight_decay"])
+        opt = torch.optim.AdamW(self.net.parameters(), lr=c["lr"], weight_decay=c["weight_decay"], fused=True)
         epochs = n_epochs(len(texts), c)
         steps = epochs * int(np.ceil(len(texts) / c["batch"]))
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / (0.1 * steps)) * max(0.0, 1 - s / steps))
@@ -113,7 +113,7 @@ class FineTuned:
         for _ in range(epochs):
             self.net.train()
             total = 0.0
-            for idx in torch.randperm(len(texts)).split(c["batch"]):
+            for idx in self._batches(texts, c["batch"]):
                 enc = self._encode([texts[i] for i in idx])
                 opt.zero_grad()
                 loss = loss_fn(self.net(**enc).logits, y[idx])
@@ -124,6 +124,15 @@ class FineTuned:
                 total += loss.item() * len(idx)
             self.history.append(total / len(texts))
         return self
+
+    @staticmethod
+    def _batches(texts, size):
+        """Random batches of messages with similar length, so short ones are not padded to the length of long ones."""
+        out = []
+        for part in torch.randperm(len(texts)).split(size * 16):
+            part = part[torch.argsort(torch.tensor([len(texts[i]) for i in part]), stable=True)]
+            out += list(part.split(size))
+        return [out[i] for i in torch.randperm(len(out))]
 
     def _encode(self, texts):
         return self.tok(texts, padding=True, truncation=True, max_length=self.cfg["max_length"], return_tensors="pt")
