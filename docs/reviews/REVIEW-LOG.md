@@ -24,3 +24,25 @@ Every finding, what was done about it, and why. Reports are saved word for word 
 | L6 Sealed folder not ignored by git | Low | adopted | `4e71228` |
 | L7 jupyter without a version | Low | adopted | `4e71228` |
 | Labels: 5 messages | Low | adopted | `4e71228`: all five rewritten |
+
+## Review A, reviewer 2 (Stage 1)
+
+No High findings, so Review A closed after two reviewers.
+
+| Finding | Severity | Decision | What changed |
+|---|---|---|---|
+| M1 Tuning messages could leak into the threshold set | Medium | adopted | `eb6a3f0`: the split is drawn before anything is left out, with a test |
+| M2 Nothing enforced "settings first" | Medium | adopted | `eb6a3f0`: experiments stop without settings, tuning refuses to run twice |
+| M3 Two figure titles could overclaim | Medium | adopted | `eb6a3f0`: titles use the tested verdict |
+| M4 Writer brief not frozen | Medium | adopted | `eb6a3f0`: the plan freezes the brief and cards from the first real score |
+| M5 Personal email address in the commit author field | Medium | adopted | `eb6a3f0`: the history scan now shows it. History was not rewritten. It is a question for the owner in the push checklist |
+| M6 Biased extra comparison in Experiment 6 | Medium | adopted | `eb6a3f0`: noted in the plan, the results file and the figure |
+| M7 Sealing by instruction, not by access | Medium | adopted | `eb6a3f0`: stated in the decisions, and later in the agent page and limits |
+| M8 Four weak messages in round 1 | Medium | adopted | `eb6a3f0`: all four rewritten |
+| L1 House style | Low | adopted | named as a limit in the data card |
+| L2 Sealed set never compared with real messages | Low | adopted | `eb6a3f0` |
+| L3 No script makes the attackers' network | Low | adopted | `eb6a3f0`: `run_experiments.py attacker_net` |
+| L4 Bootstrap count | Low | adopted | `eb6a3f0`: 10,000 everywhere |
+| L5 The clear-difference rule is stricter with more seeds | Low | adopted | ranges are always printed next to the verdict |
+| L6 The demo has an extra rule | Low | adopted | `eb6a3f0`: said on the page and in the decisions |
+| L7 A PASS can go stale | Low | adopted | checks rerun after every rewrite |
