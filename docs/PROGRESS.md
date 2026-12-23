@@ -20,3 +20,4 @@
 | 03:18 | First full-size fine-tuned run done, Experiment 8 labeled (not scored), Experiment 6 has one fine-tuned run per side | Two more full-size runs and the real reference (about 04:30), then the final documents |
 | 04:44 | All results on 12 rounds, Experiment 8 scored, README, playbook, validation report, notebook, demo and drafts rewritten | Review C, then the final checks |
 | 05:19 | Review C done and closed (three reviewers), all findings answered | Final checks, clean clone, handoff |
+| 05:27 | Final checks passed: tests, notebook, clean clone, scans, no remote. Handoff and checklist written | Nothing. Waiting for the green light |
