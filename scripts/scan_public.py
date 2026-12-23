@@ -31,6 +31,14 @@ def git(*args, raw=False):
     return out if raw else out.decode("utf-8", "replace")
 
 
+def ignored(paths):
+    """The paths that .gitignore keeps out. A file added by force, or before the rule existed, shows up here."""
+    out = subprocess.run(["git", "check-ignore", "--no-index", "--stdin", "-z"], cwd=ROOT, input="\0".join(paths).encode(), capture_output=True)
+    if out.returncode > 1:
+        sys.exit("scan stopped: git check-ignore failed")
+    return set(filter(None, out.stdout.decode("utf-8", "replace").split("\0")))
+
+
 def private_words():
     words = [os.environ.get("COMPUTERNAME", ""), os.environ.get("USERNAME", "")]
     rules = ROOT / "CLAUDE.md"
@@ -65,11 +73,13 @@ def main(mode):
     private = private_words()
     found, checked = [], 0
     if mode == "--history":
-        for line in git("rev-list", "--objects", "--all").splitlines():
+        objects = git("rev-list", "--objects", "--all").splitlines()
+        hidden = ignored(sorted({line.partition(" ")[2] for line in objects} - {""}))
+        for line in objects:
             sha, _, path = line.partition(" ")
             if not path or git("cat-file", "-t", sha).strip() != "blob":
                 continue
-            if BLOCKED_FILES.match(path):
+            if BLOCKED_FILES.match(path) or path in hidden:
                 found.append((path, 0, "file that must never be committed"))
             data = git("cat-file", "blob", sha, raw=True)
             checked += 1
@@ -81,8 +91,10 @@ def main(mode):
         found += [("commit messages", n, why) for n, why in scan_text(messages, private)]
     else:
         names = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z") if mode == "--staged" else git("ls-files", "-z")
-        for path in filter(None, names.split("\0")):
-            if BLOCKED_FILES.match(path):
+        names = [n for n in names.split("\0") if n]
+        hidden = ignored(names)
+        for path in names:
+            if BLOCKED_FILES.match(path) or path in hidden:
                 found.append((path, 0, "file that must never be committed"))
                 continue
             data = git("show", f":{path}", raw=True)
