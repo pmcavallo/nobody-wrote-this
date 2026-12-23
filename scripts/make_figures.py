@@ -94,23 +94,31 @@ def handover_chart():
         t = [100 * v for v in c["threshold"]]
         ax.plot(t, [100 * v for v in c["answers_alone"]], color=INVENTED, lw=2.2, label="travel requests it answers alone")
         ax.plot(t, [100 * v for v in c["off_topic_wrongly_answered"]], color=REAL, lw=2.2, ls="--", label="off-topic messages it wrongly answers")
-        cut = 100 * sum(r["thresholds"]) / len(r["thresholds"])
-        ax.axvline(cut, color=INK, lw=1.2)
         on = r["on_real"]
-        for k, col in (("answers_alone", INVENTED), ("off_topic_wrongly_answered", REAL)):
-            ax.plot(cut, 100 * on[k], "o", ms=9, color=col, mec="white", mew=2)
-            ax.annotate(f"{100 * on[k]:.0f}%", (cut, 100 * on[k]), textcoords="offset points", xytext=(-10, 6), ha="right", fontweight="bold")
+        for run in r["by_seed"]:
+            ax.plot(100 * run["threshold"], 100 * run["on_real"]["answers_alone"], "o", ms=9, color=INVENTED, mec="white", mew=1.5, zorder=4, clip_on=False)
+            ax.plot(100 * run["threshold"], 100 * run["on_real"]["off_topic_wrongly_answered"], "o", ms=9, color=REAL, mec="white", mew=1.5, zorder=4, clip_on=False)
+        alone = sorted(100 * run["on_real"]["answers_alone"] for run in r["by_seed"])
+        shown = alone if alone[-1] - alone[0] > 10 else [100 * on["answers_alone"]]
+        last = -99
+        for v in shown:
+            if v - last > 5:
+                ax.annotate(f"{v:.0f}%", (100 * r["by_seed"][0]["threshold"], v), textcoords="offset points", xytext=(-14, -4), ha="right", fontweight="bold")
+                last = v
         ax.text(0, 1.02, f"{NAME[m]}: right {on['right_when_it_answers']:.0%} of the time when it answers", transform=ax.transAxes, fontsize=11.5, fontweight="bold")
         ax.set(xlim=(0, 100), ylim=(0, 104), xlabel="How sure it must be before it answers (%)")
         ax.grid(axis="y", color="#eceef1")
     axes[0].set_ylabel("Share of real messages (%)")
     axes[1].legend(loc="lower left", frameon=True, framealpha=1, edgecolor="#e2e4e8", fontsize=10)
-    best = d["fine on plain_all_90"]
-    key = "answers_that_are_right_counting_off_topic"
-    goal = "95% right" if best["reached_target_on_every_seed"] else pct(best["on_invented"][key]) + " right"
-    fig.suptitle(f"The fine-tuned model was {goal} on invented messages, and {pct(best['on_real'][key])}\non real ones, when any off-topic answer counts as wrong", x=0.01, ha="left", fontweight="bold", fontsize=15)
+    runs = sorted(round(100 * s["on_real"]["answers_alone"]) for s in d["fine on plain_all_90"]["by_seed"])
+    small = d["small on plain_all_90"]["on_real"]["answers_alone"]
+    if runs[-1] - runs[0] > 10:
+        title = f"With a threshold chosen on invented messages, three identical training runs\nof the fine-tuned model answer {runs[0]}%, {runs[1]}% and {runs[2]}% of real requests alone"
+    else:
+        title = f"With a threshold chosen on invented messages, the small network answers {small:.0%}\nof real requests alone and the fine-tuned model about {sum(runs) / 3:.0f}%"
+    fig.suptitle(title, x=0.01, ha="left", fontweight="bold", fontsize=15)
     fig.tight_layout(rect=(0, 0.04, 1, 0.99))
-    save(fig, "handover.png", "Trained on invented messages. Black line: average threshold, chosen on invented messages only.")
+    save(fig, "handover.png", "Trained on invented messages. Dots: where each training run ended up with its own threshold. Lines: average of the runs.")
 
 
 def repair_chart():

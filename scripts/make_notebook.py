@@ -152,7 +152,7 @@ md("""
 
 The first score uses the hidden invented messages. The second uses 600 messages written by paid crowd workers as requests to an assistant (CLINC150, Larson et al., 2019, CC BY 3.0). They are written by humans, but they are not live customer traffic.
 
-**The gap between the two is the lesson.** A test made of invented messages makes the model look better than it is.
+**The two scores differ, and that is the lesson.** A test made of invented messages is not the same as a test made of real ones. Ours was harder, because four in ten of the invented messages were written to be hard or odd. Yours could be easier, and then you would trust the model too much. Only real messages can tell you.
 """)
 code('''
 if folder and (folder / "data" / "real" / "test.jsonl").exists():

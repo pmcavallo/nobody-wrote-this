@@ -260,6 +260,7 @@ def exp5():
             "on_invented": mean("on_invented"), "on_real": mean("on_real"),
             "on_real_range_95": {k: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] for k, v in boots.items()},
             "if_it_always_answers": {"right": always, "off_topic_wrongly_answered": 1.0, "answers_that_are_right_counting_off_topic": always / 2},
+            "accuracy_on_held_out_invented": float(np.mean([(get_run(model, name, s)["cal_travel"].argmax(1) == ycal).mean() for s in SEEDS[model]])),
             "by_seed": seeds, "curve": {"threshold": GRID.tolist(), **{k: curve[:, n].tolist() for n, k in enumerate(keys)}}}
         m = out["models"][f"{model} on {name}"]
         print(f"Experiment 5  {model} on {name}: thresholds {m['thresholds']} reached {m['reached_target_on_every_seed']}")
