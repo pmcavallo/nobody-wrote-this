@@ -64,6 +64,27 @@
       "near_copies_of_the_sealed_attack": 0,
       "removed": 0
     },
+    "round_07": {
+      "messages": 720,
+      "exact_copies": 0,
+      "near_copies_only": 1,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 1
+    },
+    "round_08": {
+      "messages": 720,
+      "exact_copies": 0,
+      "near_copies_only": 0,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 0
+    },
+    "round_09": {
+      "messages": 240,
+      "exact_copies": 0,
+      "near_copies_only": 0,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 0
+    },
     "templates": {
       "messages": 2880,
       "exact_copies": 1,
@@ -77,5 +98,5 @@
       "exact_or_near_copies": 0
     }
   },
-  "removed_in_total": 18
+  "removed_in_total": 19
 }

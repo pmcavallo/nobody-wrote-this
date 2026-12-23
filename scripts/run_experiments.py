@@ -70,7 +70,7 @@ def get_run(model, name, seed):
     rows = training_set(name, seed)
     sets = eval_sets()
     sets = {k: v for k, v in sets.items() if v}
-    attacked = ("plain2880", "base_repair", "base_plain", "all_plus_repair", "plain_all") if model == "small" else ("base_repair", "base_plain")
+    attacked = ("plain2880", "base_repair", "base_plain", "all_plus_repair", "plain_all", "real1200") if model == "small" else ("base_repair", "base_plain", "real1200")
     if name not in attacked:  # the fine-tuned base network is not tested on attacks, to save hours of retraining
         sets = {k: v for k, v in sets.items() if not k.startswith("attack")}
     if name not in ("plain_all_90", "real1200"):
