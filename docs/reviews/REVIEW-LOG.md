@@ -180,3 +180,17 @@ Changes are in the commit "Answer Review C-3". The review is closed. No reviewer
 | 10 `LICENSE` does not state the limit | Low | adopted in part | `data/README.md` now covers the messages wherever they appear. `LICENSE` stays plain MIT, as Paulo decided |
 
 This review is closed. No second reviewer checked these changes.
+
+## Review E (Dec 23, one reviewer, on this public version)
+
+| Finding | Severity | Decision | What changed |
+|---|---|---|---|
+| 1 Models trained on real messages can be retrained | Medium | adopted | The limit now names the models that learned from invented messages |
+| 2 Only the main table can be checked | Medium | adopted | "Main table" or "main scores" everywhere. The validation report names what must be taken on trust |
+| 3 One script can make the batch cards again | Medium | adopted in part | Decision 33 says so. The script stays, because the cards hold no message text |
+| 4 The networks hold words and word pairs | Low | adopted | Said in `data/README.md` |
+| 5 What is missing is not in one place | Low | adopted | Listed in `data/README.md`. The plan names the private version |
+| 6 The script did worse on AI-written messages | Low | adopted | Added to finding 3 in the README. The home advantage is explained in the validation report |
+| 7 Small polish | Low | declined | The second screenshot stays unlinked. The empty commit stays, so the history keeps every step |
+
+This review is closed. No second reviewer checked these changes.

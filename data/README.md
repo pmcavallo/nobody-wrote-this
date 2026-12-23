@@ -29,6 +29,10 @@ Three examples:
 
 A few more are quoted in the documents, the notebook and the results, to explain something. The MIT license covers only the code, not the messages quoted anywhere in this project.
 
+Also left out: the script that made the 2,880, the cards that told the writers what to imagine, the list of labels we changed on purpose and the list of messages we removed.
+
+The small networks in `models/` and in the demo contain a list of common words and word pairs from the messages, but no message.
+
 What this folder does hold: the answers of every trained model on the test messages (`sealed/preds`), and the labels a large model gave to the real test messages. Neither contains any text. `scripts/check_scores.py` uses the first to count the main scores again.
 
 How the messages were made and checked is in the [data card](../docs/DATA-CARD.md).

@@ -12,7 +12,7 @@ For this task, mostly yes: a model that already knew English from human writing,
 
 *All invented data is synthetic, written by Claude. "Real" means written by paid crowd workers, not live customers. Every score is on 600 real messages.*
 
-**The invented messages are not published, because we cannot control how they would be used.** So nobody else can retrain the models.
+**The invented messages are not published, because we cannot control how they would be used.** So nobody else can retrain the models that learned from them.
 
 ![Main comparison](docs/figures/main_comparison.png)
 
@@ -24,7 +24,7 @@ For this task, mostly yes: a model that already knew English from human writing,
 
 1. **Invented data caught up with real data, but it took more of it.** With 1,200 messages each, it was 2.9 points behind for the fine-tuned model. For the small network it was 4.7, but that varied with the messages drawn.
 2. **The rule for handing over to a person was not reliable on real messages.** Our planned rule was too coarse. A finer one, added after we knew real scores, aimed for 95% right on invented messages. On real ones the small network got 97.3% in one version and 91.8% in the next. (Half the messages were off topic, and answering those counts as wrong.)
-3. **A cheap script did about as well on real requests.** It only filled in sentence patterns.
+3. **A cheap fill-in-the-blank script did about as well on real requests.** But it did far worse on other AI-written messages.
 4. **Attack and repair helped against new attacks, but not with real people.** With training messages aimed at its weak spots, the small network got 62.0% of new attacks right, against 55.2% with as many ordinary ones.
 
 ## How it worked
@@ -39,8 +39,8 @@ See the [validation report](docs/VALIDATION-REPORT.md), [plan and predictions](d
 
 ## What you can do here
 
-1. **Open the demo** (see above).
-2. **Check our scores.** This downloads the public test messages and counts our models' saved answers again. Needs Python 3.12.
+1. **Open the demo**, above.
+2. **Check the main table.** It downloads the public test messages and recounts our models' saved answers. Needs Python 3.12.
 
 ```
 git clone https://github.com/pmcavallo/nobody-wrote-this
@@ -49,15 +49,15 @@ pip install numpy scikit-learn
 python scripts/check_scores.py
 ```
 
-3. **Read [the notebook](notebooks/Nobody_Wrote_This.ipynb).** It is for reading, not for running.
+3. **Read [the notebook](notebooks/Nobody_Wrote_This.ipynb).** For reading, not running.
 
 ## Limits
 
 - **One easy task.** Twelve clear topics, short messages, English only.
-- **The AI may have seen the test.** The real messages have been public since 2019. We cannot rule out influence.
+- **The AI may have seen the test.** The real messages have been public since 2019.
 - **Crowd workers are not customers.**
 - **The small network's score depends on a detail.** Without one-letter words such as "I", it gets 92.0% after invented messages and 95.2% after real ones, a clear gap. We checked this after seeing real scores.
-- **You can check the scores, not repeat the training.**
+- **You can check the main table, not repeat the training on invented messages.**
 - **The same AI wrote, built and reviewed this.** It shares its own blind spots. No outside person has reviewed the project.
 
 ## Credits

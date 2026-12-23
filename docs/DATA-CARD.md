@@ -2,7 +2,7 @@
 
 **All of these messages are synthetic.** Claude, a large language model, wrote them in one night. No person typed them. The company they are written to, Totally Invented Travel, does not exist.
 
-**The messages are not published, because we cannot control how they would be used.** This card records how they were made. Others can check the scores from the saved predictions, but cannot repeat the training. Counts by topic and three examples are in [data/README.md](../data/README.md).
+**The messages are not published, because we cannot control how they would be used.** This card records how they were made. Others can check the main scores from the saved predictions, but cannot repeat the training on these messages. Counts by topic and three examples are in [data/README.md](../data/README.md).
 
 ## What was made
 

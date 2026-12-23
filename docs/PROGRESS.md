@@ -23,3 +23,4 @@
 | 05:27 | Final checks passed: tests, notebook, clean clone, scans, no remote. Handoff and checklist written | Nothing. Waiting for the green light |
 | 08:07 | Shorter README, one-letter word check, demo with three settings, `data/README.md`, new author address, Review D answered, final checks passed again | Nothing. Waiting for the green light |
 | 11:45 | Credit made accurate in the README and the agents page. Roadmap added | Tests and privacy scans again |
+| 13:50 | Public version made without the messages. Review E answered | Nothing. Waiting for the green light |
