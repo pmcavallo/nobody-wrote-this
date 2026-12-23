@@ -11,6 +11,7 @@ handoffs/
 _archive/
 _scratch/
 _review_scratch/
+_public/
 
 # Real test messages: each person downloads them with scripts/get_real_data.py
 data/real/
