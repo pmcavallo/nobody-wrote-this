@@ -1,14 +1,36 @@
 {
   "plain_rounds": 12,
-  "run_at": "2026-12-23 04:37",
+  "run_at": "2026-12-23 07:30",
   "messages": 50,
   "largest_difference_from_python": 1.9873843903894794e-07,
-  "slider_start": 99.98,
-  "at_that_setting": {
-    "answers_alone": 0.6416666666666667,
-    "right_when_it_answers": 1.0,
-    "off_topic_wrongly_answered": 0.05909090909090909,
-    "answers_that_are_right_counting_off_topic": 0.9156756756756758
+  "settings": {
+    "Careful": {
+      "sure_at_least": 0.99996,
+      "on_real": {
+        "answers_alone": 0.565,
+        "right_when_it_answers": 1.0,
+        "off_topic_wrongly_answered": 0.03090909090909091,
+        "answers_that_are_right_counting_off_topic": 0.9481311975591151
+      }
+    },
+    "Balanced": {
+      "sure_at_least": 0.9998,
+      "on_real": {
+        "answers_alone": 0.6416666666666667,
+        "right_when_it_answers": 1.0,
+        "off_topic_wrongly_answered": 0.05909090909090909,
+        "answers_that_are_right_counting_off_topic": 0.9156756756756758
+      }
+    },
+    "Always answers": {
+      "sure_at_least": 0.0,
+      "on_real": {
+        "answers_alone": 1.0,
+        "right_when_it_answers": 0.9433333333333334,
+        "off_topic_wrongly_answered": 1.0,
+        "answers_that_are_right_counting_off_topic": 0.4716666666666667
+      }
+    }
   },
   "same": true
 }
