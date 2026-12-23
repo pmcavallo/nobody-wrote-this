@@ -79,7 +79,28 @@
       "removed": 0
     },
     "round_09": {
-      "messages": 240,
+      "messages": 720,
+      "exact_copies": 0,
+      "near_copies_only": 0,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 0
+    },
+    "round_10": {
+      "messages": 720,
+      "exact_copies": 0,
+      "near_copies_only": 0,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 0
+    },
+    "round_11": {
+      "messages": 720,
+      "exact_copies": 0,
+      "near_copies_only": 0,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 0
+    },
+    "round_12": {
+      "messages": 720,
       "exact_copies": 0,
       "near_copies_only": 0,
       "near_copies_of_the_sealed_attack": 0,

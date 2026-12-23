@@ -38,8 +38,10 @@ def texts(rows):
     return [r["text"] for r in rows]
 
 
-def canonical(name):
+def canonical(name, model="small"):
     n = last_round()
+    if model == "fine" and name == "plain_all" and n > 6:
+        return "plain_all_90"  # one set of long runs serves the main comparison and the handover (docs/DECISIONS.md)
     return {("plain_all", 4): "plain2880", ("base_plain", 6): "plain_all"}.get((name, n), name)
 
 
@@ -66,7 +68,7 @@ def eval_sets():
 
 def get_run(model, name, seed):
     """Train one model (or reuse it) and return its probabilities on every test set."""
-    name = canonical(name)
+    name = canonical(name, model)
     rows = training_set(name, seed)
     sets = eval_sets()
     sets = {k: v for k, v in sets.items() if v}

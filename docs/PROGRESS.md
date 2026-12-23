@@ -16,3 +16,4 @@
 | 00:56 | Experiments 4 and 5 done | Experiment 3, all documents, demo, notebook, Review B |
 | 01:28 | All Stage 2 experiments done, figures, demo and notebook built, morning files drafted | Clean clone, Review B |
 | 01:59 | Review B-1 answered, attack sets, weaknesses, repair set and rounds 5 and 6 written | Experiment 6, rounds 7 to 12, reviewer B-2 |
+| 02:29 | Round 12 done: all 11,280 messages are written and pass their checks. Experiment 6 done on the small network | Fine-tuned runs on the full set, details by intent, Experiment 8, Review C |
