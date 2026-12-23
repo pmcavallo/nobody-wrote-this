@@ -1,0 +1,105 @@
+{
+  "plain_rounds": 4,
+  "run_at": "2026-12-22 23:12",
+  "guessing": 0.08333333333333333,
+  "invented": {
+    "model": "small",
+    "trained_on": "plain_all",
+    "n_train": 2876,
+    "tested_on": "real_test",
+    "n_test": 600,
+    "seeds": 5,
+    "mean": 0.923,
+    "by_seed": [
+      0.9216666666666666,
+      0.925,
+      0.9233333333333333,
+      0.9266666666666666,
+      0.9183333333333333
+    ],
+    "lowest_seed": 0.9183333333333333,
+    "highest_seed": 0.9266666666666666,
+    "range_95": [
+      0.9029999999999999,
+      0.9420000000000001
+    ]
+  },
+  "real_reference": {
+    "model": "small",
+    "trained_on": "real1200",
+    "n_train": 1200,
+    "tested_on": "real_test",
+    "n_test": 600,
+    "seeds": 5,
+    "mean": 0.9490000000000001,
+    "by_seed": [
+      0.945,
+      0.9533333333333334,
+      0.95,
+      0.9483333333333334,
+      0.9483333333333334
+    ],
+    "lowest_seed": 0.945,
+    "highest_seed": 0.9533333333333334,
+    "range_95": [
+      0.9316666666666666,
+      0.965
+    ]
+  },
+  "difference": {
+    "difference": -0.025999999999999995,
+    "range_95": [
+      -0.047,
+      -0.004999999999999998
+    ],
+    "largest_seed_spread": 0.008333333333333415,
+    "verdict": "first is lower",
+    "first": "small on plain_all",
+    "second": "small on real1200",
+    "tested_on": "real_test",
+    "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+  },
+  "reading": "strong",
+  "same_size": {
+    "invented_1200": {
+      "model": "small",
+      "trained_on": "plain1200",
+      "n_train": 1200,
+      "tested_on": "real_test",
+      "n_test": 600,
+      "seeds": 5,
+      "mean": 0.9019999999999999,
+      "by_seed": [
+        0.8966666666666666,
+        0.9133333333333333,
+        0.905,
+        0.9216666666666666,
+        0.8733333333333333
+      ],
+      "lowest_seed": 0.8733333333333333,
+      "highest_seed": 0.9216666666666666,
+      "range_95": [
+        0.8826666666666667,
+        0.92
+      ]
+    },
+    "difference": {
+      "difference": -0.04699999999999999,
+      "range_95": [
+        -0.06599999999999999,
+        -0.028
+      ],
+      "largest_seed_spread": 0.04833333333333334,
+      "verdict": "no clear difference",
+      "first": "small on plain1200",
+      "second": "small on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    }
+  },
+  "test_messages_that_copy_real_training": 18,
+  "scores_without_them": {
+    "small on plain_all": 0.9206185567010309,
+    "small on real1200": 0.9474226804123711
+  }
+}

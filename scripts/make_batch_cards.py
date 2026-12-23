@@ -6,6 +6,7 @@ Run with a fixed seed, before any real-test score exists. After the first review
 were made again with more kinds of people and one place in three with no person at all.
 """
 import random
+import sys
 
 from common import CARDS, INTENTS, save_json
 
@@ -93,5 +94,23 @@ def main():
     print("cards written:", len(list(CARDS.rglob("*.json"))))
 
 
+def repair_cards(weaknesses):
+    """Cards for the 1,440 repair messages: 10 batches of 12 per intent, each aimed at one numbered weakness."""
+    rng = random.Random(SEED + 6)
+    for intent, meaning in INTENTS.items():
+        order = [1 + i % weaknesses for i in range(120)]
+        rng.shuffle(order)
+        aims = [{"n": i + 1, "weakness": w, "length": rng.choice(LENGTHS["hard"] + LENGTHS["easy"]), "typing": rng.choice(HABITS)}
+                for i, w in enumerate(order)]
+        save_json(CARDS / "repair" / f"{intent}.json", {
+            "round": "repair", "intent": intent, "meaning": "The person wants to " + meaning,
+            "output": f"data/invented/repair/{intent}.jsonl", "id_pattern": f"rep-{intent}-001 to 120",
+            "difficulty": "repair", "weaknesses_are_numbered_in": "docs/WEAKNESSES.md", "slots": aims})
+    print("repair cards written for", weaknesses, "weaknesses")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1:
+        repair_cards(int(sys.argv[1]))  # after the diagnosis: the number of weaknesses it named
+    else:
+        main()
