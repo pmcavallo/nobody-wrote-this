@@ -7,3 +7,4 @@
 | 21:25 | Cards, checks, privacy scan and hook. The hook blocked a dummy file | Models, round 1 |
 | 21:32 | Round 1 written and checked, 21 tests pass, plan written | Time the models, Review A |
 | 21:46 | Review A closed after two reviewers. Round 2 written and checked | Rounds 3 and 4, off-topic set |
+| 21:52 | Round 3 written and checked | Off-topic set, round 4 |
