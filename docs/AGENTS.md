@@ -47,5 +47,6 @@ No reviewer had read the earlier reviews. A labeler also caught a mistake: the m
 
 - **The separation was by instruction, not by locks.** All agents worked in the same folder. Nothing technical stopped a writer from opening a real message. Each one reported what it opened, and the reviewers looked for signs of leaks.
 - **The tool shows the project rules file to every agent.** It contains rough planning numbers, such as what a network trained on real messages scores. It contains no real message.
+- **The messages are not published.** The agents worked in a private version of this project that holds them. A reader here sees the reviewers' reports, but cannot read the messages and judge them.
 - **Same model, same blind spots.** The reviewers can miss what the writers and the lead miss.
 - **At most three writers worked at a time,** and a fresh writer started each group of batches.

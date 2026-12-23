@@ -10,52 +10,54 @@ For this task, mostly yes: a model that already knew English from human writing,
 | 1,200 invented messages | 90.2% | 95.3% |
 | 1,200 real messages | 94.9% | 98.2% |
 
-*All invented data is synthetic, written by Claude, a large language model. "Real" means written by paid crowd workers, not by live customers. Every score is on 600 real messages.*
+*All invented data is synthetic, written by Claude. "Real" means written by paid crowd workers, not by live customers. Every score is on 600 real messages.*
+
+**The invented messages are not published, because we cannot control how they would be used.** So nobody else can retrain the models from this repo.
 
 ![Main comparison](docs/figures/main_comparison.png)
+
+![The demo hands over to a person](docs/figures/demo_hands_over.png)
 
 **Try it:** download [the demo](docs/index.html) and double-click it. Then read the [one-page playbook](docs/PLAYBOOK.md).
 
 ## Four findings
 
 1. **Invented data caught up with real data, but it took more of it.** With 1,200 messages each, it was 2.9 points behind for the fine-tuned model. For the small network it was 4.7, but that varied with the messages drawn.
-2. **The rule for handing over to a person was not reliable on real messages.** Our planned rule was too coarse. A finer one, added after we knew real scores, aimed for 95% right on invented messages. On real ones the small network got 97.3% in one version and 91.8% in the next. (Half the messages were off topic, and any answer to those counts as wrong.)
-3. **A cheap script did about as well on real requests.** It filled in sentence patterns instead of writing each message.
+2. **The rule for handing over to a person was not reliable on real messages.** Our planned rule was too coarse. A finer one, added after we knew real scores, aimed for 95% right on invented messages. On real ones the small network got 97.3% in one version and 91.8% in the next. (Half the messages were off topic, and answering those counts as wrong.)
+3. **A cheap script did about as well on real requests.** It only filled in sentence patterns.
 4. **Attack and repair helped against new attacks, but not with real people.** With training messages aimed at its weak spots, the small network got 62.0% of new attacks right, against 55.2% with as many ordinary ones.
 
 ## How it worked
 
 1. AI agents invented requests to a made-up travel company, one by one, on 12 topics.
-2. Two models learned from them: a small network that counts words, and DistilBERT, which had already read a lot of English.
+2. Two models learned from them: a small network that counts words, and DistilBERT, which already knew English.
 3. We saved our predictions before these models met the 600 real messages, which then tested every version.
 4. Other agents attacked the small network, named its weak spots and wrote messages to repair them.
 5. Fresh agents tried to prove the work wrong. Every finding is in the [review log](docs/reviews/REVIEW-LOG.md).
 
-For more, read the [validation report](docs/VALIDATION-REPORT.md), [the plan with our predictions](docs/PLAN.md) and [the roadmap](docs/ROADMAP.md).
+See the [validation report](docs/VALIDATION-REPORT.md), [plan and predictions](docs/PLAN.md) and [roadmap](docs/ROADMAP.md).
 
-## Run it
+## What you can do here
 
-Needs Python 3.12. Takes a few minutes, small network only.
+1. **Open the demo** (see above).
+2. **Check our scores.** This downloads the public test messages and counts our models' saved answers again. Needs Python 3.12.
 
 ```
 git clone https://github.com/pmcavallo/nobody-wrote-this
 cd nobody-wrote-this
-pip install -r requirements.txt
-python scripts/get_real_data.py
-python scripts/leak_check.py
-python -m pytest -q
-python scripts/run_experiments.py exp1 exp7
-python scripts/make_figures.py
+pip install numpy scikit-learn
+python scripts/check_scores.py
 ```
 
-`exp1` reuses the saved predictions in `data/sealed/preds/`. Move it away to train again. The [notebook](notebooks/Nobody_Wrote_This.ipynb) explains each step.
+3. **Read [the notebook](notebooks/Nobody_Wrote_This.ipynb).** It explains each step, with saved results. It is not meant to be run.
 
 ## Limits
 
 - **One easy task.** Twelve clear topics, short messages, English only.
-- **The AI may have seen the test.** The real messages have been public since 2019. We removed near copies but cannot rule out influence.
-- **Crowd workers are not customers.** Nothing was tested on live traffic.
-- **The small network's score depends on a detail.** When it ignores one-letter words such as "I" and "a", it gets 92.0% after invented messages and 95.2% after real ones. That gap is clear. We checked this after seeing real scores.
+- **The AI may have seen the test.** The real messages have been public since 2019. We cannot rule out influence.
+- **Crowd workers are not customers.** No live traffic was tested.
+- **The small network's score depends on a detail.** Without one-letter words such as "I", it gets 92.0% after invented messages and 95.2% after real ones, a clear gap. We checked this after seeing real scores.
+- **You can check the scores, not repeat the training.**
 - **The same AI wrote, built and reviewed this.** It shares its own blind spots. No outside person has reviewed the project.
 
 ## Credits

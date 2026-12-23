@@ -2,27 +2,27 @@
 
 **All of these messages are synthetic.** Claude, a large language model, wrote them in one night. No person typed them. The company they are written to, Totally Invented Travel, does not exist.
 
-This is the record of one experiment, so that its results can be checked. It is not a dataset release. The code license does not cover the messages: see [data/README.md](../data/README.md).
+**The messages are not published, because we cannot control how they would be used.** This card records how they were made. Others can check the scores from the saved predictions, but cannot repeat the training. Counts by topic and three examples are in [data/README.md](../data/README.md).
 
-## What is in it
+## What was made
 
-| Set | Folder | Messages | Labels |
-|---|---|---|---|
-| Plain rounds 1 to 12 | `data/invented/round_01` to `round_12` | 8,640 | the 12 intents |
-| Off-topic | `data/invented/off_topic` | 720 | `off_topic`: half close to travel and food, half far from it |
-| Attack, first set | `data/invented/attack_a` | 240 | the 12 intents. Written to fool the small network. Never used for training |
-| Attack, sealed set | `data/sealed/attack_b` | 240 | the same. Sealed until the end |
-| Repair | `data/invented/repair` | 1,440 | the 12 intents. Aimed at the weaknesses in `docs/WEAKNESSES.md` |
-| Templates | `data/templates` | 2,880 | the 12 intents. Made by a script on purpose |
+| Set | Messages | Labels |
+|---|---|---|
+| Plain rounds 1 to 12 | 8,640 | the 12 intents |
+| Off-topic | 720 | `off_topic`: half close to travel and food, half far from it |
+| Attack, first set | 240 | the 12 intents. Written to fool the small network. Never used for training |
+| Attack, sealed set | 240 | the same. Sealed until the end |
+| Repair | 1,440 | the 12 intents. Aimed at the weaknesses in `docs/WEAKNESSES.md` |
+| Templates | 2,880 | the 12 intents. Made by a script on purpose |
 
-Each line has `id`, `text`, `intent`, `difficulty` and `round`. The 12 intents are balanced in every set except the off-topic one, which has a single label.
+Each message has `id`, `text`, `intent`, `difficulty` and `round`. The 12 intents are balanced in every set except the off-topic one, which has a single label.
 
 Difficulty in the plain rounds: 60% easy (the intent is obvious), 30% hard (uses words from another intent, one label still clearly right), 10% edge (very short, misspelled, rambling or odd).
 
 ## How it was made
 
 1. A script made the batch cards: intent, difficulty, a kind of person, a mood, a length and a typing habit. The cards hold no message text. The seed is fixed.
-2. Fresh writer agents wrote 60 messages per batch, one by one. No template, word list or script made message text. The one exception is `data/templates/`, made by a script on purpose for Experiment 4 and labeled that way.
+2. Fresh writer agents wrote 60 messages per batch, one by one. No template, word list or script made message text. The one exception is the template set, made by a script on purpose for Experiment 4. That script is not published either, because it would make the same messages again.
 3. A script checked every round. A round that failed was fixed before the next one started.
 4. The lead agent read 24 random messages per round and every message a writer was unsure about, and rewrote weak ones by hand. The quality files list each rewrite.
 
@@ -33,7 +33,7 @@ Difficulty in the plain rounds: 60% easy (the intent is obvious), 30% hard (uses
 - At most 2% near copies inside an intent (word overlap of 0.8 or more).
 - No sentence skeleton over 2% of an intent, once places, names, dates and numbers are blanked.
 - No real company from a short blocklist, no email addresses, phone numbers or long numbers.
-- Every invented message is compared with the real ones used in this project. Exact and near copies stay in the files but are left out of training. Their ids are in `data/excluded_ids.json`, and the counts are in `results/leak_check.json`. In all: 5 of 8,640 plain messages and 14 of 2,880 templates. None of the repair, off-topic or sealed attack messages was a copy of a real one.
+- Every invented message is compared with the real ones used in this project. Exact and near copies were left out of training. The counts are in `results/leak_check.json`. In all: 5 of 8,640 plain messages and 14 of 2,880 templates. None of the repair, off-topic or sealed attack messages was a copy of a real one.
 
 ## Known problems
 
@@ -47,4 +47,4 @@ Difficulty in the plain rounds: 60% easy (the intent is obvious), 30% hard (uses
 
 ## Real data used for testing only
 
-CLINC150 (Larson et al., 2019), CC BY 3.0. Paid crowd workers wrote these messages as requests to an assistant. They are human-written, but they are not live customer traffic. They are not in this repo: `scripts/get_real_data.py` downloads them.
+CLINC150 (Larson et al., 2019), CC BY 3.0. Paid crowd workers wrote these messages as requests to an assistant. They are human-written, but they are not live customer traffic. They are public, but not copied into this repo: `scripts/get_real_data.py` downloads them.

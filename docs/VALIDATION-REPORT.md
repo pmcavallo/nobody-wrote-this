@@ -44,6 +44,7 @@ Charts: [size](figures/size_curve.png), [handover](figures/handover.png), [attac
 - **Attacks still work.** The best version of the small network still got 27% of the sealed attack messages wrong. Other kinds of attack were not tested.
 - **The invented messages are not a picture of the real ones.** A small network trained on real messages got 55.5% right on invented ones, and 63.5% on the easy ones. The fine-tuned model trained on real messages got 69.3% on invented ones and 98.2% on real ones. So an invented test cannot compare sources of training data.
 - **We cannot rule out that the writer had seen the public test set.** Copies were removed. Influence cannot be measured from here.
+- **Others cannot repeat the training.** The invented messages are not published, because we cannot control how they would be used. Anyone can check the main scores from the saved predictions with `scripts/check_scores.py`. Nobody else can retrain the models or check the scores on invented messages.
 - **"Real" is narrow.** The test messages are requests from paid crowd workers. Live traffic was not tested.
 - **Some topics are weaker.** At full size the small network got 87.6% of new table bookings and 88.0% of travel ideas right, against 100% of travel warnings and restaurant reviews.
 
@@ -62,4 +63,4 @@ Do not use it to answer customers without a person behind it, in another languag
 
 ## How this was checked
 
-Independent reviewers, each a fresh agent, read the messages, the code and the git history, and recomputed results. Their reports are in [docs/reviews](reviews/REVIEW-LOG.md), word for word, with what was done about each finding. They run on the same large language model as the writers, so they can share its blind spots. No person outside the project has reviewed it yet.
+Independent reviewers, each a fresh agent, read the messages, the code and the git history in the private version, and recomputed results. Their reports are in [docs/reviews](reviews/REVIEW-LOG.md), word for word, with what was done about each finding. They run on the same large language model as the writers, so they can share its blind spots. No person outside the project has reviewed it yet.

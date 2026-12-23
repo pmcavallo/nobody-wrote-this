@@ -1,6 +1,6 @@
 # Before you trust a model trained on synthetic data
 
-One page. Every step comes from something this project measured. The task was sorting short travel and dinner messages into 12 topics, so check that a step fits your case before you copy it. "Real" messages here were written by paid crowd workers. They come from a public dataset, so the AI that invented our data may have seen them in training.
+One page. Every step comes from something this project measured. The task was sorting short travel and dinner messages into 12 topics, so check that a step fits your case before you copy it. "Real" messages here were written by paid crowd workers. They come from a public dataset, so the AI that invented our data may have seen them in training. Our invented messages are not published, so the scores can be checked but the training cannot be repeated.
 
 **1. Get a small real test set first, and seal it.**
 A test made of invented messages favors models trained by the same writers. On ours, a small network trained on real messages got 55.5%. On real messages it got 94.9%, one of our best results for that network. For models trained on our own invented messages, the invented test landed within about 2 points of the real one, but we only know that because we had real messages. 600 were enough to see a gap of about 3 points.
