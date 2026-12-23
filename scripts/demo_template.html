@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody Wrote This: try the network</title>
+<meta name="description" content="A small network trained only on invented messages. Type a message and see whether it answers or hands over to a person.">
+<style>
+:root{--bg:#f7f5f0;--ink:#1d2430;--soft:#5b6472;--card:#fff;--line:#d9d5ca;--go:#0b6e5b;--go-bg:#e2f2ed;--stop:#9a4a00;--stop-bg:#fcebd9;--bar:#c9d2dd;--focus:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#14181f;--ink:#eceae4;--soft:#a5adba;--card:#1d232c;--line:#343c48;--go:#6fd3b8;--go-bg:#16332d;--stop:#f2b074;--stop-bg:#3a2715;--bar:#46515f;--focus:#8ab8ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:1.1rem;margin:36px 0 8px}
+p{margin:0 0 14px}
+.soft{color:var(--soft)}
+label{font-weight:600;display:block;margin:0 0 6px}
+#msg{width:100%;font:inherit;font-size:1.15rem;padding:14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px}
+button{font:inherit;font-size:.92rem;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;cursor:pointer;text-align:left}
+button:hover{border-color:var(--soft)}
+#verdict{border-radius:12px;padding:18px 20px;margin-bottom:22px;background:var(--card);border:1px solid var(--line)}
+#verdict.go{background:var(--go-bg);border-color:var(--go)}
+#verdict.stop{background:var(--stop-bg);border-color:var(--stop)}
+#verdict strong{display:block;font-size:1.3rem;line-height:1.3}
+.go strong{color:var(--go)}.stop strong{color:var(--stop)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:2px 10px;margin:0 0 12px}
+.track{grid-column:1/-1;position:relative;height:12px;background:color-mix(in srgb,var(--bar) 35%,transparent);border-radius:6px}
+.fill{height:100%;border-radius:6px;background:var(--bar)}
+.row:first-child .fill{background:var(--go)}
+.stopped .row:first-child .fill{background:var(--stop)}
+.line{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.pct{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--go);height:32px;margin:0}
+.note{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:.95rem}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Nobody wrote this</h1>
+<p>This small network learned to sort travel requests from <b>__N_TRAIN__ messages that no person ever wrote</b>. AI agents invented them all. Type something you might ask a trip and dinner assistant, and see if it knows what you want, or knows that it does not.</p>
+<label for="msg">Your message</label>
+<input id="msg" type="text" autocomplete="off" maxlength="400" placeholder="where is my suitcase">
+<div class="examples" id="examples" aria-label="Examples"></div>
+<div id="verdict" role="status" aria-live="polite"><strong>Waiting for a message</strong><span>Type above or pick an example.</span></div>
+<div id="bars"></div>
+<h2 id="tl">How sure must it be before it answers?</h2>
+<input type="range" id="th" min="0" max="99" step="1" value="__THRESHOLD__" aria-labelledby="tl" aria-describedby="thtext">
+<p id="thtext" class="soft"></p>
+<div class="note soft">
+<p>__REAL_TEXT__</p>
+<p>Totally Invented Travel does not exist. This is a personal project on synthetic data. The network runs inside this page: nothing you type leaves your browser.</p>
+<p>Paulo Cavallo, PhD. <a href="https://github.com/pmcavallo/nobody-wrote-this">Code, data and results</a></p>
+</div>
+</main>
+<script>
+const LABELS=__LABELS__,NAMES=__NAMES__,VOCAB=__VOCAB__,HIDDEN=64,START=__THRESHOLD__;
+const floats=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Float32Array(u.buffer)};
+const IDF=floats("__IDF__"),W1=floats("__W1__"),B1=floats("__B1__"),W2=floats("__W2__"),B2=floats("__B2__");
+const INDEX=new Map(VOCAB.map((w,i)=>[w,i]));
+function words(text){
+  const t=text.toLowerCase().match(/[\p{L}\p{N}_]+/gu)||[],out=t.slice();
+  for(let i=0;i+1<t.length;i++)out.push(t[i]+" "+t[i+1]);
+  return out;
+}
+function predict(text){
+  const c=new Map();let known=0;
+  for(const w of words(text)){const i=INDEX.get(w);if(i!==undefined){c.set(i,(c.get(i)||0)+1);known++}}
+  let len=0;const x=[];
+  for(const [i,n] of c){const v=(1+Math.log(n))*IDF[i];x.push([i,v]);len+=v*v}
+  len=Math.sqrt(len)||1;
+  const N=VOCAB.length,h=new Float64Array(HIDDEN);
+  for(let j=0;j<HIDDEN;j++){let s=B1[j];for(const [i,v] of x)s+=W1[j*N+i]*v/len;h[j]=Math.max(0,s)}
+  const z=LABELS.map((_,k)=>{let s=B2[k];for(let j=0;j<HIDDEN;j++)s+=W2[k*HIDDEN+j]*h[j];return s});
+  const m=Math.max(...z),e=z.map(v=>Math.exp(v-m)),t=e.reduce((a,b)=>a+b,0);
+  return {p:e.map(v=>v/t),known};
+}
+if(typeof document!=="undefined"){
+  const $=id=>document.getElementById(id);
+  const EX=["my bag never showed up in Lisbon","table for four tonight at 7","is it safe to visit Quito right now","do i need to check my guitar","what is the capital of France"];
+  for(const t of EX){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{$("msg").value=t;show()};$("examples").append(b)}
+  function show(){
+    const cut=+$("th").value/100,text=$("msg").value.trim(),v=$("verdict"),bars=$("bars");
+    $("thtext").textContent="It answers only when it is at least "+Math.round(cut*100)+"% sure. "+(+$("th").value===START?"This setting was chosen on invented messages alone.":"The setting chosen on invented messages was "+START+"%.");
+    bars.replaceChildren();v.className="";
+    if(!text){v.innerHTML="<strong>Waiting for a message</strong><span>Type above or pick an example.</span>";return}
+    const {p,known}=predict(text),top=p.map((q,i)=>[q,i]).sort((a,b)=>b[0]-a[0]).slice(0,3),sure=known>0&&top[0][0]>=cut;
+    v.className=sure?"go":"stop";v.replaceChildren();
+    const s=document.createElement("strong"),d=document.createElement("span");
+    s.textContent=sure?"You want to "+NAMES[top[0][1]]+".":"Let me get a person.";
+    d.textContent=known===0?"It has never seen any of these words.":sure?"It is "+Math.round(top[0][0]*100)+"% sure, so it answers alone.":"Its best guess is only "+Math.round(top[0][0]*100)+"% sure, so it hands over.";
+    v.append(s,d);bars.className=sure?"":"stopped";
+    for(const [q,i] of top){
+      const r=document.createElement("div");r.className="row";
+      const a=document.createElement("span"),b=document.createElement("span"),t=document.createElement("div"),f=document.createElement("div"),l=document.createElement("div");
+      a.textContent=NAMES[i];b.textContent=Math.round(q*100)+"%";b.className="pct";t.className="track";f.className="fill";f.style.width=q*100+"%";l.className="line";l.style.left=cut*100+"%";
+      t.append(f,l);r.append(a,b,t);bars.append(r);
+    }
+  }
+  $("msg").addEventListener("input",show);$("th").addEventListener("input",show);show();
+}else{module.exports={predict,LABELS}}
+</script>
+</body>
+</html>

@@ -101,6 +101,25 @@ def test_ranges():
     assert compare(a, np.zeros(100))["verdict"] == "first is higher"
 
 
+def test_a_gap_smaller_than_seed_luck_is_not_clear():
+    a = np.zeros((2, 100))
+    a[0, :40], a[1, :10] = 1, 1  # seeds score 40% and 10%, mean 25%
+    b = np.zeros((2, 100))
+    b[:, :5] = 1
+    out = compare(a, b)
+    assert out["range_95"][0] > 0 and out["verdict"] == "no clear difference"
+
+
+def test_threshold_and_settings_use_different_messages(monkeypatch):
+    import assemble
+    rows = [row(i, f"m{i}", intent) for intent in LABELS for i in range(50)]
+    monkeypatch.setattr(assemble, "load_rounds", lambda rounds: rows)
+    monkeypatch.setattr(assemble, "last_round", lambda: 4)
+    tune, (kept, cal) = assemble.tuning_split()[1], assemble.threshold_split()
+    ids = lambda rs: {r["id"] for r in rs}
+    assert len(tune) == len(cal) == 60 and not ids(tune) & ids(cal) and not ids(kept) & ids(cal)
+
+
 def test_scan_blocks_private_patterns():
     dash = chr(0x2014)
     text = f"write to jane.sample{'@'}example.com {dash} see {'C:'}\\Users\\jane"

@@ -2,7 +2,8 @@
 
 A card sets the intent, the difficulty counts and, for each of the 60 places, a kind of
 person, a mood, a length and a typing habit. It never contains message text.
-Run once with a fixed seed, before any real-test score exists.
+Run with a fixed seed, before any real-test score exists. After the first review, rounds 2 to 12
+were made again with more kinds of people and one place in three with no person at all.
 """
 import random
 
@@ -49,8 +50,19 @@ OFF_TOPIC = [
 ]
 
 
-def slots(rng, plan):
+MORE_PEOPLE = """accountant at year end|barista between orders|beekeeper|bus driver|carpenter|choir member|city clerk|coach of a chess club|dentist|
+diver|electrician|event planner|fisher|florist|geologist|hairdresser|history teacher|home cook for ten|janitor on nights|journalist on deadline|judge at a dog show|
+kite surfer|landlord|lawyer in a hurry|librarian|mail carrier|marathon runner|mechanic|midwife|miner on leave|new homeowner|nun on pilgrimage|orchestra player|painter|
+person who just quit a job|pharmacist|plumber|poet|potter|priest|programmer at midnight|quilter|railway worker|receptionist|referee|sailor|security guard|
+sheep farmer|skier|stand-up comic|surgeon|swimming teacher|tailor|tax adviser|tour guide off duty|translator|twin planning a joint party|vet|waiter on a day off|
+widower traveling alone|window cleaner|yoga teacher|young couple with no plan""".replace("\n", "").split("|")
+
+
+def slots(rng, plan, wide=True):
     people = rng.sample(PEOPLE, len(PEOPLE))
+    if wide:
+        people = ["no particular person, an ordinary request"] * 20 + rng.sample(PEOPLE + MORE_PEOPLE, 40)
+        rng.shuffle(people)
     difficulty = [d for d, n in plan.items() for _ in range(n)]
     rng.shuffle(difficulty)
     out = []
@@ -61,13 +73,15 @@ def slots(rng, plan):
 
 
 def main():
-    rng = random.Random(SEED)
+    rng = random.Random(SEED + 1)
     plan = {"easy": 36, "hard": 18, "edge": 6}
     for r in range(1, 13):
         for intent, meaning in INTENTS.items():
             card = {"round": r, "intent": intent, "meaning": "The person wants to " + meaning,
                     "output": f"data/invented/round_{r:02d}/{intent}.jsonl", "id_pattern": f"r{r:02d}-{intent}-001 to 060",
-                    "difficulty_counts": plan, "places_lean_toward": rng.sample(REGIONS, 3), "slots": slots(rng, plan)}
+                    "difficulty_counts": plan, "places_lean_toward": rng.sample(REGIONS, 3), "slots": slots(rng, plan, wide=r > 1)}
+            if r == 1:
+                continue  # round 1 was already written from the first version of the cards
             save_json(CARDS / f"round_{r:02d}" / f"{intent}.json", card)
     for b, (distance, area) in enumerate(OFF_TOPIC, 1):
         plan_b = {"easy": 0, "hard": 60, "edge": 0} if distance == "close" else {"easy": 60, "hard": 0, "edge": 0}

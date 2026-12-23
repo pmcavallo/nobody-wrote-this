@@ -3,9 +3,11 @@
 real1200          the real reference messages
 plain120          10 per intent from round 1 (a different draw for each seed)
 plain720          round 1
+plain1200         100 per intent from rounds 1 to 4 (a different draw for each seed), the size of the real reference
 plain2880         rounds 1 to 4 (the base)
 plain_all         every finished plain round
 plain_all_90      the same without the 10% held out for choosing the handover threshold
+                  (the messages that chose the settings are never used for the threshold)
 templates2880     sentences filled in by a script (Experiment 4 only)
 base_repair       rounds 1 to 4 plus the 1,440 repair messages
 base_plain        rounds 1 to 4 plus rounds 5 and 6
@@ -17,6 +19,7 @@ from collections import Counter, defaultdict
 from common import INVENTED, LABELS, TEMPLATES, excluded_ids, load_real, load_rounds, load_set, read_jsonl
 
 HOLD_OUT_SEED = 7
+TUNE_SEED = 11
 
 
 def last_round():
@@ -40,9 +43,23 @@ def hold_out(rows, share=0.1, seed=HOLD_OUT_SEED):
     return [r for r in rows if r["id"] not in held], [r for r in rows if r["id"] in held]
 
 
+def tuning_split():
+    """Rounds 1 to 4: 90% to train and 10% to choose the settings."""
+    return hold_out(load_rounds(range(1, 5)), seed=TUNE_SEED)
+
+
+def threshold_split():
+    """All plain rounds: 90% to train and 10% to choose the threshold. No message that chose the settings is in the 10%."""
+    rows = load_rounds(range(1, last_round() + 1))
+    used = {r["id"] for r in tuning_split()[1]}
+    share = 0.1 * len(rows) / (len(rows) - len(used))
+    held = {r["id"] for r in hold_out([r for r in rows if r["id"] not in used], share)[1]}
+    return [r for r in rows if r["id"] not in held], [r for r in rows if r["id"] in held]
+
+
 def calibration():
     """Equal numbers of held-out travel messages and invented off-topic messages."""
-    _, travel = hold_out(load_rounds(range(1, last_round() + 1)))
+    _, travel = threshold_split()
     off = load_set("off_topic")
     rng = random.Random(HOLD_OUT_SEED)
     n = min(len(travel), len(off))
@@ -56,6 +73,10 @@ def training_set(name, seed=0):
         rng = random.Random(100 + seed)
         rows = load_rounds([1])
         return [r for intent in LABELS for r in rng.sample([x for x in rows if x["intent"] == intent], 10)]
+    if name == "plain1200":
+        rng = random.Random(200 + seed)
+        rows = load_rounds(range(1, 5))
+        return [r for intent in LABELS for r in rng.sample([x for x in rows if x["intent"] == intent], 100)]
     if name == "plain720":
         return load_rounds([1])
     if name == "plain2880":
@@ -63,7 +84,7 @@ def training_set(name, seed=0):
     if name == "plain_all":
         return load_rounds(range(1, last_round() + 1))
     if name == "plain_all_90":
-        return hold_out(training_set("plain_all"))[0]
+        return threshold_split()[0]
     if name == "templates2880":
         out = excluded_ids()
         return [r for p in sorted(TEMPLATES.glob("*.jsonl")) for r in read_jsonl(p) if r["id"] not in out]

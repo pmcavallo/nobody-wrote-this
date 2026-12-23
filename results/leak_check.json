@@ -1,0 +1,20 @@
+{
+  "compared_with_real_messages": 2900,
+  "sets": {
+    "round_01": {
+      "messages": 720,
+      "exact_copies": 2,
+      "near_copies_only": 2,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 4
+    },
+    "templates": {
+      "messages": 2880,
+      "exact_copies": 1,
+      "near_copies_only": 13,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 14
+    }
+  },
+  "removed_in_total": 18
+}

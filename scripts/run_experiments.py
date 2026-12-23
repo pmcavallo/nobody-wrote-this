@@ -18,9 +18,10 @@ import time
 import numpy as np
 
 import train
-from assemble import calibration, hold_out, last_round, training_set
-from common import (LABEL_ID, LABELS, RESULTS, SEALED, boot_range, compare, load_json, load_real,
-                    load_rounds, load_set, save_json)
+import leak_check
+from assemble import calibration, last_round, training_set, tuning_split
+from common import (LABEL_ID, LABELS, NEAR_COPY, RESULTS, SEALED, boot_range, compare, load_json, load_real,
+                    load_set, overlap_matrix, save_json)
 
 SEEDS = {"small": [0, 1, 2, 3, 4], "fine": [0, 1, 2]}
 PREDS = SEALED / "preds"
@@ -109,7 +110,7 @@ def summary(model, name, on="real_test"):
 
 def pair(a, b, on="real_test"):
     ca, cb = correct(*a, on)[0], correct(*b, on)[0]
-    out = compare(ca.mean(0), cb.mean(0))
+    out = compare(ca, cb)
     out.update({"first": " on ".join(a), "second": " on ".join(b), "tested_on": on,
                 "every_seed_of_the_higher_beats_every_seed_of_the_lower":
                     bool(ca.mean(1).min() > cb.mean(1).max() or cb.mean(1).min() > ca.mean(1).max())})
@@ -136,43 +137,56 @@ def stamp():
 
 def tune():
     """Settings are chosen on invented messages only: train on 90%, score on the held-out 10%."""
-    kept, held = hold_out(load_rounds(range(1, last_round() + 1)))
+    kept, held = tuning_split()
     y = truth(held)
     trials = {"small": [], "fine": []}
     for lr in (0.001, 0.003):
-        for epochs in (15, 30, 60):
+        for epochs in (30, 60, 120):
             for dropout in (0.0, 0.3, 0.5):
                 acc, loss = [], []
                 for seed in (0, 1, 2):
                     p = train.SmallNet(seed, lr=lr, epochs=epochs, dropout=dropout).fit(texts(kept), [r["intent"] for r in kept]).proba(texts(held))
                     acc.append((p.argmax(1) == y).mean())
                     loss.append(-np.log(p[np.arange(len(y)), y] + 1e-9).mean())
-                trials["small"].append({"lr": lr, "epochs": epochs, "dropout": dropout, "accuracy": float(np.mean(acc)), "loss": float(np.mean(loss))})
+                trials["small"].append({"lr": lr, "epochs": epochs, "dropout": dropout, "passes_run": train.n_epochs(len(kept), {**train.SMALL, "epochs": epochs}), "accuracy": float(np.mean(acc)), "loss": float(np.mean(loss))})
     for lr in (3e-5, 5e-5):
         for epochs in (3, 5):
             p = train.FineTuned(0, lr=lr, epochs=epochs).fit(texts(kept), [r["intent"] for r in kept]).proba(texts(held))
-            trials["fine"].append({"lr": lr, "epochs": epochs, "accuracy": float((p.argmax(1) == y).mean()),
+            trials["fine"].append({"lr": lr, "epochs": epochs, "passes_run": train.n_epochs(len(kept), {**train.FINE, "epochs": epochs}), "accuracy": float((p.argmax(1) == y).mean()),
                                    "loss": float(-np.log(p[np.arange(len(y)), y] + 1e-9).mean())})
             print("  ", trials["fine"][-1], flush=True)
     best = {k: max(v, key=lambda t: (round(t["accuracy"], 3), -t["loss"])) for k, v in trials.items()}
     save_json(RESULTS / "tuning.json", {**stamp(), "trained_on": len(kept), "scored_on_held_out_invented": len(held), "trials": trials})
-    save_json(SETTINGS, {m: {k: v for k, v in b.items() if k not in ("accuracy", "loss")} for m, b in best.items()})
+    save_json(SETTINGS, {m: {k: v for k, v in b.items() if k not in ("accuracy", "loss", "passes_run")} for m, b in best.items()})
     print(json.dumps(best, indent=1))
+
+
+def without_copies(models_and_sets):
+    """The same scores without test messages that nearly copy a real training message."""
+    test = load_real("test")
+    copy = overlap_matrix(texts(test), texts(load_real("train"))).max(1) >= NEAR_COPY
+    return {"test_messages_that_copy_real_training": int(copy.sum()),
+            "scores_without_them": {f"{m} on {t}": float(correct(m, t)[0][:, ~copy].mean()) for m, t in models_and_sets}}
 
 
 def exp1():
     a, b = summary("small", "plain_all"), summary("small", "real1200")
     d = pair(("small", "plain_all"), ("small", "real1200"))
+    same = summary("small", "plain1200")
+    d_same = pair(("small", "plain1200"), ("small", "real1200"))
     save_json(RESULTS / "exp1_invented_vs_real.json", {**stamp(), "guessing": 1 / 12, "invented": a, "real_reference": b,
-                                                       "difference": d, "reading": reading(a["mean"])})
-    show("Experiment 1", [a, b, d])
+                                                       "difference": d, "reading": reading(a["mean"]),
+                                                       "same_size": {"invented_1200": same, "difference": d_same},
+                                                       **without_copies([("small", "plain_all"), ("small", "real1200")])})
+    show("Experiment 1", [a, b, d, same, d_same])
 
 
 def exp2():
     rows = [summary(m, t) for m in ("small", "fine") for t in ("plain_all", "real1200")]
     d = [pair(("fine", "plain_all"), ("small", "plain_all")), pair(("fine", "real1200"), ("small", "real1200")),
          pair(("fine", "plain_all"), ("fine", "real1200")), pair(("fine", "plain_all"), ("small", "real1200"))]
-    save_json(RESULTS / "exp2_knows_english.json", {**stamp(), "scores": rows, "differences": d, "reading": reading(rows[2]["mean"])})
+    save_json(RESULTS / "exp2_knows_english.json", {**stamp(), "scores": rows, "differences": d, "reading": reading(rows[2]["mean"]),
+                                                     **without_copies([("fine", "plain_all"), ("fine", "real1200")])})
     show("Experiment 2", rows + d)
 
 
@@ -195,18 +209,18 @@ def handover_scores(conf, right, conf_off, t):
     """Answer only at or above t. Off-topic answers always count as wrong."""
     answered, wrong_off = conf >= t, conf_off >= t
     a, w = answered.sum(), wrong_off.sum() * len(conf) / len(conf_off)  # equal weight for travel and off-topic
-    return {"answers_alone": float(answered.mean()), "right_when_it_answers": float(right[answered].mean()) if a else None,
+    return {"answers_alone": float(answered.mean()), "right_when_it_answers": float(right[answered].mean()) if a else float("nan"),
             "off_topic_wrongly_answered": float(wrong_off.mean()),
-            "answers_that_are_right_counting_off_topic": float(right[answered].sum() / (a + w)) if a + w else None}
+            "answers_that_are_right_counting_off_topic": float(right[answered].sum() / (a + w)) if a + w else float("nan")}
 
 
 def choose_threshold(conf, right, conf_off):
     scores = [handover_scores(conf, right, conf_off, t) for t in GRID]
     key = "answers_that_are_right_counting_off_topic"
-    ok = [t for t, s in zip(GRID, scores) if s[key] is not None and s[key] >= TARGET]
+    ok = [t for t, s in zip(GRID, scores) if s[key] >= TARGET]
     if ok:
         return float(ok[0]), True
-    usable = [(s[key], -t) for t, s in zip(GRID, scores) if s[key] is not None and s["answers_alone"] >= 0.1]
+    usable = [(s[key], -t) for t, s in zip(GRID, scores) if s["answers_alone"] >= 0.1]
     return float(-max(usable)[1]), False
 
 
@@ -227,17 +241,17 @@ def exp5():
             t, reached = choose_threshold(ccal, rcal, ocal)
             seeds.append({"seed": s, "threshold": t, "reached_target_on_invented": reached,
                           "on_invented": handover_scores(ccal, rcal, ocal, t), "on_real": handover_scores(conf, right, coff, t)})
-            curves.append([[v if v is not None else np.nan for v in handover_scores(conf, right, coff, g).values()] for g in GRID])
+            curves.append([list(handover_scores(conf, right, coff, g).values()) for g in GRID])
             arrays.append((conf, right, coff, t))
         keys = list(seeds[0]["on_real"])
-        mean = lambda where: {k: float(np.mean([s[where][k] for s in seeds])) for k in keys}
+        mean = lambda where: {k: float(np.nanmean([s[where][k] for s in seeds])) for k in keys}
         boots = {k: [] for k in keys}
         for i, j in picks:
             got = [handover_scores(c[i], rt[i], o[j], t) for c, rt, o, t in arrays]
             for k in keys:
-                boots[k].append(np.mean([g[k] for g in got]))
+                boots[k].append(np.nanmean([g[k] for g in got]))
         always = float(np.mean([a[1].mean() for a in arrays]))
-        curve = np.nanmean(np.array(curves, dtype=float), axis=0)
+        curve = np.nan_to_num(np.nanmean(np.array(curves, dtype=float), axis=0), nan=-1)
         out["models"][f"{model} on {name}"] = {
             "thresholds": [s["threshold"] for s in seeds], "reached_target_on_every_seed": all(s["reached_target_on_invented"] for s in seeds),
             "on_invented": mean("on_invented"), "on_real": mean("on_real"),
@@ -258,6 +272,7 @@ def exp6():
     d = [pair((m, "base_repair"), (m, "base_plain"), on) for m in ("small", "fine") for on in tests]
     d += [pair((m, "base_repair"), (m, "plain2880"), on) for m in ("small", "fine") for on in tests]
     save_json(RESULTS / "exp6_attack_and_repair.json", {**stamp(), "note": "attack_a was read for the diagnosis, attack_b was sealed",
+                                                        "deciding_comparisons": "small network, repair against plain, on attack_b and on real_test",
                                                         "scores": rows, "differences": d})
     show("Experiment 6", rows + d)
 
@@ -338,6 +353,7 @@ STAGE2 = [exp1, exp2, exp3, exp4, exp5, exp7]
 COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp5, exp6, exp7, extra, details)} | {"stage2": STAGE2, "stage3": [exp6]}
 
 if __name__ == "__main__":
+    leak_check.main()  # always first, so no copy of a real message can slip into training
     for word in sys.argv[1:] or ["stage2"]:
         for f in COMMANDS[word]:
             f()

@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-from common import (CARDS, INVENTED, LABELS, NEAR_COPY, QUALITY, flat, overlap_matrix,
+from common import (CARDS, INVENTED, folder as folder_of, LABELS, NEAR_COPY, QUALITY, flat, overlap_matrix,
                     read_jsonl, save_json)
 
 PLAIN = {"easy": 0.6, "hard": 0.3, "edge": 0.1}
@@ -96,7 +96,7 @@ def near_copies(rows, earlier):
     return hits
 
 
-def check(rows, per_label, mix, labels, earlier=()):
+def check(rows, per_label, mix, labels, earlier=(), show_text=True):
     """Return (problems, facts). An empty problem list means the set passes."""
     problems, facts = [], {}
     expected = per_label * len(labels)
@@ -147,7 +147,7 @@ def check(rows, per_label, mix, labels, earlier=()):
         skel, n = c.most_common(1)[0]
         worst[intent] = {"count": n, "share": round(n / len(everything[intent]), 4)}
         if n > 1 and n / len(everything[intent]) > 0.02:
-            problems.append(f"{intent}: one skeleton covers {n} of {len(everything[intent])}: {skel!r}")
+            problems.append(f"{intent}: one skeleton covers {n} of {len(everything[intent])}" + (f": {skel!r}" if show_text else ""))
     facts["most_common_skeleton"] = worst
 
     flagged = []
@@ -183,12 +183,12 @@ def previous_sets(name):
     done = sorted(p.name for p in INVENTED.glob("round_*") if p.is_dir())
     if name.startswith("round_"):
         done = [d for d in done if d < name]
-        extra = ["attack_a", "attack_b", "repair"] if name >= "round_05" else []
+        extra = ["attack_a", "repair"] if name >= "round_05" else []
     elif name == "off_topic":
         done, extra = [], []
     else:
         done = [d for d in done if d <= "round_04"]
-        extra = ["attack_a", "attack_b"][: {"attack_a": 0, "attack_b": 0, "repair": 1}[name]]
+        extra = [] if name == "attack_a" else ["attack_a"]
     rows = []
     for d in done + extra:
         for p in sorted((INVENTED / d).glob("*.jsonl")):
@@ -199,7 +199,8 @@ def previous_sets(name):
 def main(name):
     per_label, mix = (60, PLAIN) if name.startswith("round_") else SETS[name]
     labels = ["off_topic"] if name == "off_topic" else LABELS
-    folder = INVENTED / name
+    folder = folder_of(name)
+    sealed = name == "attack_b"  # never show its text here, only counts
     rows = []
     for p in sorted(folder.glob("*.jsonl")):
         try:
@@ -208,7 +209,7 @@ def main(name):
             print(f"BROKEN FILE {p.name}: {e}")
             return 1
     earlier = previous_sets(name)
-    problems, facts = check(rows, per_label, mix, labels, earlier)
+    problems, facts = check(rows, per_label, mix, labels, earlier, not sealed)
     rng = random.Random(name)
     sample = []
     for label in labels:
@@ -224,7 +225,7 @@ def main(name):
              f"- Words per message: {facts['words_per_message']}", f"- Start with a lower-case letter: {facts['starts_lower_case_share']:.0%}", ""]
     if problems:
         lines += ["## Problems", ""] + [f"- {p}" for p in problems] + [""]
-    lines += ["## Read by the lead agent", "", ", ".join(r["id"] for r in sample), ""]
+    lines += ["## Read by a separate agent, not the lead" if sealed else "## Read by the lead agent", "", ", ".join(r["id"] for r in sample), ""]
     QUALITY.mkdir(parents=True, exist_ok=True)
     old = QUALITY / f"{name}.md"
     notes = ""
@@ -237,6 +238,10 @@ def main(name):
           f"{len(facts['near_copies'])} near copies, words {facts['words_per_message']}")
     for p in problems:
         print("  PROBLEM", p)
+    if sealed:
+        print("This set is sealed: no text is shown. A separate agent reads the sample listed in the quality file.")
+        print("near copies:", facts["near_copies"], "exact:", facts["exact_duplicates"], "flagged:", facts["flagged"])
+        return 0 if not problems else 1
     for kind in ("exact_duplicates", "near_copies"):
         for a, b in facts[kind]:
             print(f"  {kind}: {a} {text[a]!r}  ~  {b} {text[b]!r}")

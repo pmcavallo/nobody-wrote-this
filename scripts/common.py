@@ -65,15 +65,25 @@ def load_json(path):
 
 
 def excluded_ids():
-    """Ids removed from training because they match a real message."""
+    """Ids removed from training because they match a real message or a sealed attack message.
+
+    Stops if leak_check.py has never run, so the filter cannot fail silently.
+    """
     path = ROOT / "data" / "excluded_ids.json"
-    return set(load_json(path)["ids"]) if path.exists() else set()
+    if not path.exists():
+        raise SystemExit("Run scripts/leak_check.py first: data/excluded_ids.json is missing.")
+    return set(load_json(path)["ids"])
+
+
+def folder(name):
+    """The second attack set lives with the sealed files, away from everything a writer can open."""
+    return SEALED / name if name == "attack_b" else INVENTED / name
 
 
 def load_set(name, keep_excluded=False):
     """Load one folder of invented messages, for example 'round_01' or 'off_topic'."""
     rows = []
-    for path in sorted((INVENTED / name).glob("*.jsonl")):
+    for path in sorted(folder(name).glob("*.jsonl")):
         rows += read_jsonl(path)
     if not keep_excluded:
         out = excluded_ids()
@@ -128,8 +138,15 @@ def boot_range(per_message, n=10000, seed=0):
 
 
 def compare(a, b, n=10000, seed=0):
-    """a minus b on the same test messages (paired bootstrap)."""
-    d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
+    """a minus b on the same test messages (paired bootstrap). One row per seed, one column per message.
+
+    A difference is called clear only if its range leaves out zero AND it is larger than the
+    gap between the best and worst seed of either model.
+    """
+    a, b = np.atleast_2d(np.asarray(a, dtype=float)), np.atleast_2d(np.asarray(b, dtype=float))
+    d = a.mean(0) - b.mean(0)
     lo, hi = boot_range(d, n, seed)
-    verdict = "no clear difference" if lo <= 0 <= hi else ("first is higher" if d.mean() > 0 else "first is lower")
-    return {"difference": float(d.mean()), "range_95": [lo, hi], "verdict": verdict}
+    spread = float(max(np.ptp(a.mean(1)), np.ptp(b.mean(1))))
+    clear = not lo <= 0 <= hi and abs(d.mean()) > spread
+    verdict = "no clear difference" if not clear else ("first is higher" if d.mean() > 0 else "first is lower")
+    return {"difference": float(d.mean()), "range_95": [lo, hi], "largest_seed_spread": spread, "verdict": verdict}
