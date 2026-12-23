@@ -14,13 +14,13 @@ For this task, mostly yes: a model that already knew English from human writing,
 
 ![Main comparison](docs/figures/main_comparison.png)
 
-**Try it:** [the demo](docs/index.html) is one file: download it and double-click. Then read the [one-page playbook](docs/PLAYBOOK.md).
+**Try it:** download [the demo](docs/index.html) and double-click it. Then read the [one-page playbook](docs/PLAYBOOK.md).
 
 ## Four findings
 
 1. **Invented data caught up with real data, but it took more of it.** With 1,200 messages each, it was 2.9 points behind for the fine-tuned model. For the small network it was 4.7, but that varied with the messages drawn.
 2. **The rule for handing over to a person was not reliable on real messages.** Our planned rule was too coarse. A finer one, added after we knew real scores, aimed for 95% right on invented messages. On real ones the small network got 97.3% in one version and 91.8% in the next. (Half the messages were off topic, and any answer to those counts as wrong.)
-3. **A cheap script did about as well on real requests.** Filling in sentence patterns worked about as well as writing each message.
+3. **A cheap script did about as well on real requests.** It filled in sentence patterns instead of writing each message.
 4. **Attack and repair helped against new attacks, but not with real people.** With training messages aimed at its weak spots, the small network got 62.0% of new attacks right, against 55.2% with as many ordinary ones.
 
 ## How it worked
@@ -28,14 +28,14 @@ For this task, mostly yes: a model that already knew English from human writing,
 1. AI agents invented requests to a made-up travel company, one by one, on 12 topics.
 2. Two models learned from them: a small network that counts words, and DistilBERT, which had already read a lot of English.
 3. We saved our predictions before these models met the 600 real messages, which then tested every version.
-4. Other agents attacked the small network, named its weak spots and wrote new training messages to repair them.
+4. Other agents attacked the small network, named its weak spots and wrote messages to repair them.
 5. Fresh agents tried to prove the work wrong. Every finding is in the [review log](docs/reviews/REVIEW-LOG.md).
 
 For more, read the [validation report](docs/VALIDATION-REPORT.md) and [the plan with our predictions](docs/PLAN.md).
 
 ## Run it
 
-Needs Python 3.12. These steps take a few minutes and use only the small network.
+Needs Python 3.12. Takes a few minutes, small network only.
 
 ```
 git clone https://github.com/pmcavallo/nobody-wrote-this
@@ -60,6 +60,6 @@ python scripts/make_figures.py
 
 ## Credits
 
-Real messages: CLINC150, from Larson et al. (2019), *An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction*, CC BY 3.0. A script downloads them.
+Real messages: CLINC150, from Larson et al. (2019), *An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction*, CC BY 3.0.
 
-Personal project. Paulo Cavallo, PhD set the question, the rules and the approvals. Claude (Anthropic) wrote the messages, the code and the documents. The MIT license covers only the code, not [the messages](data/README.md).
+Paulo Cavallo, PhD directed this personal project. The idea and the limits were his. He worked out the design with Claude (Anthropic) and approved it. Claude wrote the messages, the code and the documents. The MIT license covers only the code, not [the messages](data/README.md).

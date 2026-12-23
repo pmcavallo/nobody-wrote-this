@@ -1,10 +1,11 @@
 # Who did what
 
-Every agent in this project is the same large language model, Claude, running as Claude Code. What changes from one agent to the next is the job, the instructions and what it was told to open. Paulo Cavallo, PhD set the question, the rules, the limits and the approvals. One lead agent ran the night. It wrote the code, launched the others, checked their work and wrote the documents.
+Every agent in this project is the same large language model, Claude, running as Claude Code. What changes from one agent to the next is the job, the instructions and what it was told to open. Paulo Cavallo, PhD directed the project. The idea and the limits were his. He worked out the design with Claude and approved it. Claude wrote the messages, the code and the documents. One lead agent ran the night: it built the project, launched the others and checked their work.
 
 ```mermaid
 flowchart TD
-    P[Paulo: question, rules, approval] --> L[Lead agent: code, checks, training, documents]
+    P[Paulo: idea, limits, direction] <--> G[Design: worked out by Paulo with Claude]
+    G -->|approved by Paulo| L[Lead agent: code, checks, training, documents]
     L -->|batch cards| W[Writers: 60 messages per batch]
     W --> C{Checks after every round}
     C -->|fail: rewrite| W
