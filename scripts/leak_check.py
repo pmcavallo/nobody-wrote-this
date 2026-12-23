@@ -34,7 +34,8 @@ def main():
         counts["attack_b (sealed)"] = {"messages": len(sealed), "exact_copies": int(sum(flat(t) in real_flat for t in sealed)),
                                        "exact_or_near_copies": int(near.sum())}
     save_json(ROOT / "data" / "excluded_ids.json", {"why": "exact or near copy of a real message or of a sealed attack message", "ids": ids})
-    save_json(RESULTS / "leak_check.json", {"compared_with_real_messages": len(real), "sets": counts, "removed_in_total": len(ids)})
+    save_json(RESULTS / "leak_check.json", {"compared_with_real_messages": len(real), "sets": counts, "removed_in_total": len(ids),
+                                          "written_one_by_one_in_total": sum(c["messages"] for name, c in counts.items() if name != "templates")})
     for name, c in counts.items():
         print(name, c)
 
