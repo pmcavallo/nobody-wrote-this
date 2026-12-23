@@ -13,11 +13,17 @@ It reads one short English message to a made-up travel and dinner assistant and 
 | Does it work on messages people wrote? | 600 crowd-worker messages, 50 per topic, never shown to a writer | Small network 95.1% (range 93.5% to 96.6%). Fine-tuned 97.7% (96.6% to 98.7%) |
 | How close is it to training on real data? | The same models trained on 1,200 real messages | Small +0.2 points (-1.7 to +2.1), fine-tuned -0.5 (-1.6 to +0.6). No clear difference, but with 6 to 7 times as many messages |
 | And at equal size? | 1,200 of each | Small -4.7 (-6.6 to -2.8). Fine-tuned -2.9 (-4.3 to -1.6) |
+| How many messages does it take? | 120, 720, 2,880 and all | Small 60.0%, 87.4%, 92.3%, 95.1%. Fine-tuned 83.9%, 94.1%, 97.5%, 97.7% |
 | Is the score luck? | 5 and 3 training runs, plus resampling of the test messages | At full size, runs differ by 1 point or less |
-| Does the way of writing matter? | Messages from a script, same number | No clear difference on real messages. On later messages from the same AI writers, 64.2% against 88.3%, a test that favors the written side |
+| Does the way of writing matter? | 2,880 messages from a script, 2,880 written one by one | No clear difference on real messages: 90.7% against 92.3% (small), 96.8% against 97.5% (fine-tuned). On later messages from the same AI writers, 64.2% against 88.3%. That test was not planned and favors the written side |
 | Does it stay silent when it should? | 1,100 real off-topic messages, setting chosen on invented messages only | Planned rule: small network answers 20.3% of them, fine-tuned 23.3%. Finer rule: 5.9% and 5.1% |
 | Does it survive messages written to fool it? | 240 sealed attack messages, small network, 4,316 training messages | 55.2%, and 62.0% after repair. With all 8,635 plain messages 68.1%, and 73.1% with repair added |
 | Are the labels right? | 4% changed on purpose, plus agents reading samples | 91.3% of the changed ones are in the top 8% of the ranking, 69.6% if the mistakes are believable ones |
+| Do you need your own model? | Fresh Claude agents labeled the 600 real messages with no training | 99.5% (98.8% to 100%), better than all our models. But the test set is public, so Claude may have seen the answers, and a large model has to be called for every message |
+
+Charts: [size](figures/size_curve.png), [handover](figures/handover.png), [attack and repair](figures/attack_and_repair.png), [wrong labels](figures/wrong_labels.png).
+
+**How our predictions did.** Two missed. We expected about 84% for the small network at full size and a clear gap to real data. It got 95.1% and no clear gap. We also expected written messages to beat the script by 10 points on real messages. They did not, clearly.
 
 ## What holds
 

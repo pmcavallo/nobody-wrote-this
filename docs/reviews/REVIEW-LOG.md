@@ -2,6 +2,8 @@
 
 Every finding, what was done about it, and why. Reports are saved word for word next to this file.
 
+The README was much longer when these reviews were done. It was cut on Dec 23. Where a report or a row names a README section, the same result is now in the [validation report](../VALIDATION-REPORT.md) or in `results/`.
+
 ## Review A, reviewer 1 (Stage 1)
 
 | Finding | Severity | Decision | What changed |

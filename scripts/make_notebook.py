@@ -261,7 +261,7 @@ The same number, the loss, has a second use. That is the last section.
 
 People make labeling mistakes, and so do AI agents. Here we break 4% of the labels on purpose, at random. Sometimes the network is right and the label is wrong. So we ask the network which messages surprise it most. We only ask about messages it did **not** train on, so we train five networks. Each one judges the fifth of the messages it never saw.
 
-You can skip this code too. Random mistakes are easy to spot. Believable ones are harder: the README has that number too.
+You can skip this code too. Random mistakes are easy to spot. Believable ones are harder: that number is in `docs/VALIDATION-REPORT.md`.
 """)
 code('''
 random.seed(0)
@@ -293,7 +293,7 @@ md("""
 - Let it hand over when it is not sure, and check that rule on real messages too.
 - Loss is useful twice: it teaches the network, and it points at the labels worth a second look.
 
-The README has the full results, with ranges, and what the independent reviewers found.
+The full results, with ranges, are in `docs/VALIDATION-REPORT.md`. What the independent reviewers found is in `docs/reviews/`.
 """)
 
 
