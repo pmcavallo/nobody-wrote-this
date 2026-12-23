@@ -50,7 +50,7 @@ def main_chart():
     ax.tick_params(axis="y", length=0)
     ax.set(xlim=(0, 108), ylim=(0.1, 4.35), xlabel="Right answers on 600 messages from real people (%)")
     small, fine = s[("small", "plain_all")]["mean"], s[("fine", "plain_all")]["mean"]
-    ax.set_title(f"Trained only on invented messages, the small network gets {pct(small)} right\nand a model that already knew English gets {pct(fine)}")
+    fig.suptitle(f"Trained only on invented messages, the small network gets {pct(small)} right\nand a model that already knew English gets {pct(fine)}", x=0.01, ha="left", fontweight="bold", fontsize=15)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "main_comparison.png", "Black lines: 95% range from resampling the test messages. Training data is synthetic.")
 
@@ -87,7 +87,7 @@ def size_curve():
 
 def handover_chart():
     d = load_json(RESULTS / "exp5_handover.json")["models"]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 5), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 5.4), sharey=True)
     for ax, m in zip(axes, ("small", "fine")):
         r = d[f"{m} on plain_all_90"]
         c = r["curve"]
@@ -103,13 +103,13 @@ def handover_chart():
         last = -99
         for v in shown:
             if v - last > 5:
-                ax.annotate(f"{v:.0f}%", (100 * r["by_seed"][0]["threshold"], v), textcoords="offset points", xytext=(-14, -4), ha="right", fontweight="bold")
+                ax.annotate(f"{v:.0f}%", (100 * r["by_seed"][0]["threshold"], v), textcoords="offset points", xytext=(-14, -4), ha="right", fontweight="bold", bbox={"fc": "white", "ec": "none", "pad": 1}, zorder=5)
                 last = v
-        ax.text(0, 1.02, f"{NAME[m]}: right {on['right_when_it_answers']:.0%} of the time when it answers", transform=ax.transAxes, fontsize=11.5, fontweight="bold")
+        ax.text(0, 1.02, f"{NAME[m]}\n{pct(on['right_when_it_answers'])} right when it answers", transform=ax.transAxes, fontsize=11.5, fontweight="bold")
         ax.set(xlim=(0, 100), ylim=(0, 104), xlabel="How sure it must be before it answers (%)")
         ax.grid(axis="y", color="#eceef1")
     axes[0].set_ylabel("Share of real messages (%)")
-    axes[1].legend(loc="lower left", frameon=True, framealpha=1, edgecolor="#e2e4e8", fontsize=10)
+    axes[0].legend(loc="lower left", frameon=True, framealpha=1, edgecolor="#e2e4e8", fontsize=10)
     runs = sorted(round(100 * s["on_real"]["answers_alone"]) for s in d["fine on plain_all_90"]["by_seed"])
     small = d["small on plain_all_90"]["on_real"]["answers_alone"]
     if runs[-1] - runs[0] > 10:

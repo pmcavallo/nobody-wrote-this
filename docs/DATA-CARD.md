@@ -6,7 +6,9 @@
 
 | Set | Folder | Messages | Labels |
 |---|---|---|---|
-__SETS__
+| Plain rounds 1 to 4 | `data/invented/round_01` to `round_04` | 2,880 | the 12 intents |
+| Off-topic | `data/invented/off_topic` | 720 | `off_topic`: half close to travel and food, half far from it |
+| Templates | `data/templates` | 2,880 | the 12 intents. Made by a script on purpose |
 
 Each line has `id`, `text`, `intent`, `difficulty` and `round`. The 12 intents are balanced in every set except the off-topic one, which has a single label.
 
@@ -26,7 +28,7 @@ Difficulty in the plain rounds: 60% easy (the intent is obvious), 30% hard (uses
 - At most 2% near copies inside an intent (word overlap of 0.8 or more).
 - No sentence skeleton over 2% of an intent, once places, names, dates and numbers are blanked.
 - No real company from a short blocklist, no email addresses, phone numbers or long numbers.
-- Every invented message is compared with the real ones used in this project. Exact and near copies stay in the files but are left out of training. Their ids are in `data/excluded_ids.json`, and the counts are in `results/leak_check.json`. __REMOVED__
+- Every invented message is compared with the real ones used in this project. Exact and near copies stay in the files but are left out of training. Their ids are in `data/excluded_ids.json`, and the counts are in `results/leak_check.json`. So far: 4 plain messages and 14 templates.
 
 ## Known problems
 

@@ -1,6 +1,6 @@
 {
   "plain_rounds": 4,
-  "run_at": "2026-12-23 00:19",
+  "run_at": "2026-12-23 01:20",
   "target": 0.95,
   "calibration_travel": 288,
   "calibration_off_topic": 288,
@@ -51,6 +51,7 @@
         "off_topic_wrongly_answered": 1.0,
         "answers_that_are_right_counting_off_topic": 0.4616666666666667
       },
+      "accuracy_on_held_out_invented": 0.8881944444444445,
       "by_seed": [
         {
           "seed": 0,
@@ -693,6 +694,7 @@
         "off_topic_wrongly_answered": 1.0,
         "answers_that_are_right_counting_off_topic": 0.4863888888888889
       },
+      "accuracy_on_held_out_invented": 0.9699074074074074,
       "by_seed": [
         {
           "seed": 0,
@@ -1303,6 +1305,7 @@
         "off_topic_wrongly_answered": 1.0,
         "answers_that_are_right_counting_off_topic": 0.47450000000000003
       },
+      "accuracy_on_held_out_invented": 0.601388888888889,
       "by_seed": [
         {
           "seed": 0,
@@ -1945,6 +1948,7 @@
         "off_topic_wrongly_answered": 1.0,
         "answers_that_are_right_counting_off_topic": 0.4911111111111111
       },
+      "accuracy_on_held_out_invented": 0.6967592592592592,
       "by_seed": [
         {
           "seed": 0,

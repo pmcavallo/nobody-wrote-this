@@ -63,10 +63,10 @@ removed = set(json.loads(read("data/excluded_ids.json"))["ids"])   # too close t
 invented = [m for m in invented if m["id"] not in removed]
 print(f"{len(invented):,} invented messages, {len(LABELS)} things a person might want")
 ''')
-md("Here are ten of them. Nobody ever typed these. Would you have guessed?")
+md("Here are ten of the shorter ones, picked at random. Nobody ever typed these. Would you have guessed?")
 code('''
 random.seed(3)
-for m in random.sample(invented, 10):
+for m in random.sample([m for m in invented if len(m["text"]) < 90], 10):
     print(f"{m['intent']:>23}  |  {m['text']}")
 ''')
 md("""
@@ -211,13 +211,13 @@ md("""
 
 This is the most important cell. "Backpropagation" is step 3 of training: working out how much each knob should turn.
 
-We take two hidden messages. The network got one **right** and was sure. It got the other **wrong** and was also sure. For each one we ask: how hard does the network want to turn its knobs?
+We take two hidden messages. The network got one **right** and the other **wrong**, and it was equally sure about both. For each one we ask: how hard does the network want to turn its knobs?
 """)
 code('''
 answers_hidden = to_answers(hidden)
 guess, sure = ask(network, hidden)
-good = max((i for i in range(len(hidden)) if guess[i] == answers_hidden[i]), key=lambda i: sure[i])
-bad = max((i for i in range(len(hidden)) if guess[i] != answers_hidden[i]), key=lambda i: sure[i])
+bad = max((i for i in range(len(hidden)) if guess[i] != answers_hidden[i]), key=lambda i: sure[i])                 # its most confident mistake
+good = min((i for i in range(len(hidden)) if guess[i] == answers_hidden[i]), key=lambda i: abs(sure[i] - sure[bad]))   # just as sure, but right
 
 def correction(i):
     """Send one message through, measure the loss, and collect the push on every knob."""
@@ -235,7 +235,7 @@ for ax, i, title in ((axes[0], good, "RIGHT and sure"), (axes[1], bad, "WRONG an
     loss, push, size[title] = correction(i)
     print(f"{title}: {hidden[i]['text']!r}")
     print(f"   the label says {hidden[i]['intent']}, the network says {LABELS[guess[i]]} ({sure[i]:.0%} sure)")
-    print(f"   loss {loss:.3f}, size of the correction {size[title]:.4f}\\n")
+    print(f"   loss {loss:.3f}, size of the correction {size[title]:.3f}\\n")
     ax.barh(LABELS, push, color=["#0072B2" if p > 0 else "#D55E00" for p in push])
     ax.axvline(0, color="black", lw=0.8)
     ax.set_title(title, loc="left", fontweight="bold")

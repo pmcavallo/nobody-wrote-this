@@ -12,7 +12,7 @@ On the same invented messages, the fine-tuned model scored 97.5% and the small n
 Messages from a careful script did about as well as messages written one by one: 96.8% against 97.5% for the fine-tuned model, no clear difference. Run the cheap version as your baseline.
 
 **4. Do not order data by the ton.**
-@@PLAYBOOK_SIZE@@
+Start with about 60 messages per topic and measure. With 720 messages in all, the fine-tuned model already scored 94.1%. Four times as many added 3.4 points. Buy the next batch only if the last one still helped.
 
 **5. Set the "let me get a person" threshold on real messages.**
 Chosen on invented messages, the setting kept mistakes rare but was unpredictable. Three identical training runs answered 20.0%, 29.7% and 84.2% of real requests alone. Check it on every trained copy, not once.

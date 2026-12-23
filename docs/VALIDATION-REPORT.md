@@ -21,7 +21,6 @@ It reads one short English message to a made-up travel and dinner assistant and 
 
 - Invented messages were good enough to train a useful topic sorter for this task.
 - When the models do answer at the chosen setting, they are right 99.2% (small) and 99.9% (fine-tuned) of the time on real travel messages.
-- A second set of code, written by a reviewer, @@RECOMPUTE@@
 
 ## What does not hold
 
