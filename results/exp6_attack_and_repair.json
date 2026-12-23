@@ -1,6 +1,6 @@
 {
-  "plain_rounds": 6,
-  "run_at": "2026-12-23 02:03",
+  "plain_rounds": 12,
+  "run_at": "2026-12-23 03:01",
   "note": "attack_a was read for the diagnosis, attack_b was sealed. The attackers kept messages that fool the base network, so its attack score is low by design and any new network looks better on them",
   "deciding_comparisons": "small network, repair against plain, on attack_b and on real_test",
   "scores": [
@@ -55,19 +55,19 @@
       "tested_on": "real_test",
       "n_test": 600,
       "seeds": 5,
-      "mean": 0.9423333333333332,
+      "mean": 0.9403333333333335,
       "by_seed": [
-        0.9416666666666667,
+        0.9366666666666666,
         0.9433333333333334,
-        0.9433333333333334,
-        0.9516666666666667,
-        0.9316666666666666
+        0.9383333333333334,
+        0.9466666666666667,
+        0.9366666666666666
       ],
-      "lowest_seed": 0.9316666666666666,
-      "highest_seed": 0.9516666666666667,
+      "lowest_seed": 0.9366666666666666,
+      "highest_seed": 0.9466666666666667,
       "range_95": [
-        0.9243333333333333,
-        0.959
+        0.922,
+        0.9566749999999998
       ]
     },
     {
@@ -121,19 +121,19 @@
       "tested_on": "attack_a",
       "n_test": 240,
       "seeds": 5,
-      "mean": 0.5216666666666667,
+      "mean": 0.5116666666666667,
       "by_seed": [
+        0.5,
         0.5208333333333334,
-        0.5125,
-        0.5458333333333333,
-        0.5125,
-        0.5166666666666667
+        0.5375,
+        0.49166666666666664,
+        0.5083333333333333
       ],
-      "lowest_seed": 0.5125,
-      "highest_seed": 0.5458333333333333,
+      "lowest_seed": 0.49166666666666664,
+      "highest_seed": 0.5375,
       "range_95": [
-        0.4666666666666667,
-        0.5791666666666667
+        0.455,
+        0.5691666666666667
       ]
     },
     {
@@ -187,30 +187,138 @@
       "tested_on": "attack_b",
       "n_test": 240,
       "seeds": 5,
-      "mean": 0.5583333333333333,
+      "mean": 0.5516666666666667,
       "by_seed": [
+        0.5666666666666667,
+        0.5416666666666666,
         0.5541666666666667,
-        0.5625,
-        0.5625,
-        0.5333333333333333,
-        0.5791666666666667
+        0.5375,
+        0.5583333333333333
       ],
-      "lowest_seed": 0.5333333333333333,
-      "highest_seed": 0.5791666666666667,
+      "lowest_seed": 0.5375,
+      "highest_seed": 0.5666666666666667,
       "range_95": [
-        0.5,
-        0.6158333333333333
+        0.49333333333333335,
+        0.6091666666666667
+      ]
+    },
+    {
+      "model": "fine",
+      "trained_on": "base_repair",
+      "n_train": 4316,
+      "tested_on": "real_test",
+      "n_test": 600,
+      "seeds": 1,
+      "mean": 0.9716666666666667,
+      "by_seed": [
+        0.9716666666666667
+      ],
+      "lowest_seed": 0.9716666666666667,
+      "highest_seed": 0.9716666666666667,
+      "range_95": [
+        0.9583333333333334,
+        0.985
+      ]
+    },
+    {
+      "model": "fine",
+      "trained_on": "base_plain",
+      "n_train": 4316,
+      "tested_on": "real_test",
+      "n_test": 600,
+      "seeds": 1,
+      "mean": 0.9683333333333334,
+      "by_seed": [
+        0.9683333333333334
+      ],
+      "lowest_seed": 0.9683333333333334,
+      "highest_seed": 0.9683333333333334,
+      "range_95": [
+        0.9533333333333334,
+        0.9816666666666667
+      ]
+    },
+    {
+      "model": "fine",
+      "trained_on": "base_repair",
+      "n_train": 4316,
+      "tested_on": "attack_a",
+      "n_test": 240,
+      "seeds": 1,
+      "mean": 0.8166666666666667,
+      "by_seed": [
+        0.8166666666666667
+      ],
+      "lowest_seed": 0.8166666666666667,
+      "highest_seed": 0.8166666666666667,
+      "range_95": [
+        0.7666666666666667,
+        0.8666666666666667
+      ]
+    },
+    {
+      "model": "fine",
+      "trained_on": "base_plain",
+      "n_train": 4316,
+      "tested_on": "attack_a",
+      "n_test": 240,
+      "seeds": 1,
+      "mean": 0.75,
+      "by_seed": [
+        0.75
+      ],
+      "lowest_seed": 0.75,
+      "highest_seed": 0.75,
+      "range_95": [
+        0.6958333333333333,
+        0.8041666666666667
+      ]
+    },
+    {
+      "model": "fine",
+      "trained_on": "base_repair",
+      "n_train": 4316,
+      "tested_on": "attack_b",
+      "n_test": 240,
+      "seeds": 1,
+      "mean": 0.8791666666666667,
+      "by_seed": [
+        0.8791666666666667
+      ],
+      "lowest_seed": 0.8791666666666667,
+      "highest_seed": 0.8791666666666667,
+      "range_95": [
+        0.8375,
+        0.9208333333333333
+      ]
+    },
+    {
+      "model": "fine",
+      "trained_on": "base_plain",
+      "n_train": 4316,
+      "tested_on": "attack_b",
+      "n_test": 240,
+      "seeds": 1,
+      "mean": 0.8333333333333334,
+      "by_seed": [
+        0.8333333333333334
+      ],
+      "lowest_seed": 0.8333333333333334,
+      "highest_seed": 0.8333333333333334,
+      "range_95": [
+        0.7833333333333333,
+        0.8791666666666667
       ]
     }
   ],
   "differences": [
     {
-      "difference": -0.006333333333333334,
+      "difference": -0.004333333333333335,
       "range_95": [
-        -0.019,
-        0.005999999999999999
+        -0.017666666666666667,
+        0.009
       ],
-      "largest_seed_spread": 0.020000000000000018,
+      "largest_seed_spread": 0.011666666666666603,
       "verdict": "no clear difference",
       "first": "small on base_repair",
       "second": "small on base_plain",
@@ -218,12 +326,12 @@
       "every_seed_of_the_higher_beats_every_seed_of_the_lower": false
     },
     {
-      "difference": 0.0775,
+      "difference": 0.0875,
       "range_95": [
-        0.019166666666666665,
-        0.13583333333333333
+        0.028333333333333335,
+        0.1475
       ],
-      "largest_seed_spread": 0.04166666666666674,
+      "largest_seed_spread": 0.04583333333333334,
       "verdict": "first is higher",
       "first": "small on base_repair",
       "second": "small on base_plain",
@@ -231,12 +339,12 @@
       "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
     },
     {
-      "difference": 0.06166666666666667,
+      "difference": 0.06833333333333333,
       "range_95": [
-        0.006645833333333346,
-        0.11750000000000001
+        0.011666666666666667,
+        0.12583333333333335
       ],
-      "largest_seed_spread": 0.04583333333333339,
+      "largest_seed_spread": 0.029166666666666674,
       "verdict": "first is higher",
       "first": "small on base_repair",
       "second": "small on base_plain",
@@ -257,13 +365,13 @@
       "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
     },
     {
-      "difference": 0.019333333333333334,
+      "difference": 0.017333333333333333,
       "range_95": [
-        0.007,
-        0.03200000000000001
+        0.004666666666666668,
+        0.030333333333333337
       ],
-      "largest_seed_spread": 0.020000000000000018,
-      "verdict": "no clear difference",
+      "largest_seed_spread": 0.010000000000000009,
+      "verdict": "first is higher",
       "first": "small on base_plain",
       "second": "small on plain2880",
       "tested_on": "real_test",
@@ -283,12 +391,12 @@
       "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
     },
     {
-      "difference": 0.1391666666666667,
+      "difference": 0.12916666666666668,
       "range_95": [
-        0.09749999999999999,
-        0.18250000000000002
+        0.08583333333333333,
+        0.175
       ],
-      "largest_seed_spread": 0.033333333333333326,
+      "largest_seed_spread": 0.04583333333333334,
       "verdict": "first is higher",
       "first": "small on base_plain",
       "second": "small on plain2880",
@@ -309,15 +417,54 @@
       "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
     },
     {
-      "difference": 0.10666666666666667,
+      "difference": 0.1,
       "range_95": [
-        0.060000000000000005,
-        0.1525
+        0.05333333333333333,
+        0.14666666666666667
       ],
-      "largest_seed_spread": 0.04583333333333339,
+      "largest_seed_spread": 0.041666666666666685,
       "verdict": "first is higher",
       "first": "small on base_plain",
       "second": "small on plain2880",
+      "tested_on": "attack_b",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    },
+    {
+      "difference": 0.0033333333333333335,
+      "range_95": [
+        -0.008333333333333333,
+        0.015
+      ],
+      "largest_seed_spread": 0.0,
+      "verdict": "no clear difference",
+      "first": "fine on base_repair",
+      "second": "fine on base_plain",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    },
+    {
+      "difference": 0.06666666666666667,
+      "range_95": [
+        0.025,
+        0.1125
+      ],
+      "largest_seed_spread": 0.0,
+      "verdict": "first is higher",
+      "first": "fine on base_repair",
+      "second": "fine on base_plain",
+      "tested_on": "attack_a",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    },
+    {
+      "difference": 0.04583333333333333,
+      "range_95": [
+        0.004166666666666667,
+        0.0875
+      ],
+      "largest_seed_spread": 0.0,
+      "verdict": "first is higher",
+      "first": "fine on base_repair",
+      "second": "fine on base_plain",
       "tested_on": "attack_b",
       "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
     }
