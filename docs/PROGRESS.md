@@ -13,3 +13,4 @@
 | 23:12 | Settings frozen and committed | Stage 2 experiments |
 | 23:30 | Experiments 1 and 7 done. First real score at 23:10, after the settings were committed | Experiments 2 to 5 (fine-tuning), documents |
 | 00:10 (Dec 23) | Experiment 2 done | Experiments 4, 5, 3 running, documents |
+| 00:56 | Experiments 4 and 5 done | Experiment 3, all documents, demo, notebook, Review B |
