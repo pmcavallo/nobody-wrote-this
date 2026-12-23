@@ -2,6 +2,8 @@
 
 **All of these messages are synthetic.** Claude, a large language model, wrote them in one night. No person typed them. The company they are written to, Totally Invented Travel, does not exist.
 
+This is the record of one experiment, so that its results can be checked. It is not a dataset release. The code license does not cover the messages: see [data/README.md](../data/README.md).
+
 ## What is in it
 
 | Set | Folder | Messages | Labels |

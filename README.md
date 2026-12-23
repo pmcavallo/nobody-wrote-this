@@ -14,7 +14,7 @@ For this task, mostly yes: two models trained only on messages invented by AI di
 
 ![Main comparison](docs/figures/main_comparison.png)
 
-**Try it:** [the demo](docs/index.html) is one file. Download it and double-click. Then read the [one-page playbook](docs/PLAYBOOK.md).
+**Try it:** [the demo](docs/index.html) is one file: download it and double-click. Then read the [one-page playbook](docs/PLAYBOOK.md).
 
 ## Four findings
 
@@ -60,6 +60,6 @@ python scripts/make_figures.py
 
 ## Credits
 
-Real messages: CLINC150, from Larson et al. (2019), *An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction*, CC BY 3.0. A script downloads them. They are not included here.
+Real messages: CLINC150, from Larson et al. (2019), *An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction*, CC BY 3.0. A script downloads them.
 
-A personal project. Paulo Cavallo, PhD set the question, the rules and the approvals. Claude (Anthropic) wrote the messages, the code and the documents. Code license: MIT.
+Personal project. Paulo Cavallo, PhD set the question, the rules and the approvals. Claude (Anthropic) wrote the messages, the code and the documents. The MIT license covers only the code, not [the messages](data/README.md).
