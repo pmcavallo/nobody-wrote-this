@@ -320,6 +320,26 @@ def exp5_finer():
     save_json(RESULTS / "exp5b_finer_threshold.json", out)
 
 
+def exp4_harder():
+    """Not planned, suggested by Review B: the same small networks on trickier wording. Rounds 5 and later were never trained on here."""
+    later = [r for n in range(5, last_round() + 1) for r in load_set(f"round_{n:02d}")]
+    tests = {"later rounds": later, "sealed attack": load_set("attack_b")}
+    out = {**stamp(), "note": "Not planned. Rounds 5 and later come from the same writers as the written set, so that set has a home advantage there. "
+                              "The sealed attack was aimed at a network trained on the written set, so it is at a disadvantage there.", "scores": {}, "written_minus_templates": {}}
+    right = {}
+    for name in ("plain2880", "templates2880", "real1200"):
+        nets = [train.SmallNet(s).fit(texts(r), [x["intent"] for x in r]) for s in SEEDS["small"] for r in [training_set(name, s)]]
+        for t, rows in tests.items():
+            right[name, t] = np.array([n.proba(texts(rows)).argmax(1) == truth(rows) for n in nets], dtype=float)
+            kinds = np.array([r["difficulty"] for r in rows])
+            out["scores"][f"{name} on {t}"] = {"messages": len(rows), "mean": float(right[name, t].mean()), "range_95": boot_range(right[name, t].mean(0)),
+                                               **{k: float(right[name, t][:, kinds == k].mean()) for k in sorted(set(kinds)) if t == "later rounds"}}
+    for t in tests:
+        out["written_minus_templates"][t] = compare(right["plain2880", t], right["templates2880", t])
+    save_json(RESULTS / "exp4b_harder_wording.json", out)
+    print(json.dumps(out["scores"], indent=1), json.dumps(out["written_minus_templates"], indent=1))
+
+
 def exp6():
     names = ["plain2880", "base_repair", "base_plain"]
     tests = ["real_test", "attack_a", "attack_b"]
@@ -438,8 +458,8 @@ def details():
     print(json.dumps(out, indent=1))
 
 
-STAGE2 = [exp1, exp2, exp3, exp4, exp5, exp5_finer, exp7]
-COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp5, exp5_finer, exp6, exp7, extra, attacker_net, details)} | {"stage2": STAGE2, "stage3": [exp6]}
+STAGE2 = [exp1, exp2, exp3, exp4, exp4_harder, exp5, exp5_finer, exp7]
+COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp4_harder, exp5, exp5_finer, exp6, exp7, extra, attacker_net, details)} | {"stage2": STAGE2, "stage3": [exp6]}
 
 if __name__ == "__main__":
     leak_check.main()  # always first, so no copy of a real message can slip into training

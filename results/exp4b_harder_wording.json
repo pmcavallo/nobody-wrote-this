@@ -1,0 +1,84 @@
+{
+  "plain_rounds": 12,
+  "run_at": "2026-12-23 02:30",
+  "note": "Not planned. Rounds 5 and later come from the same writers as the written set, so that set has a home advantage there. The sealed attack was aimed at a network trained on the written set, so it is at a disadvantage there.",
+  "scores": {
+    "plain2880 on later rounds": {
+      "messages": 5759,
+      "mean": 0.8829310644209064,
+      "range_95": [
+        0.8749088383399897,
+        0.890814377496093
+      ],
+      "easy": 0.9272937771345876,
+      "edge": 0.8163194444444445,
+      "hard": 0.8164351851851852
+    },
+    "plain2880 on sealed attack": {
+      "messages": 240,
+      "mean": 0.45166666666666666,
+      "range_95": [
+        0.3958125,
+        0.5083333333333333
+      ]
+    },
+    "templates2880 on later rounds": {
+      "messages": 5759,
+      "mean": 0.6423684667476992,
+      "range_95": [
+        0.6307345025177983,
+        0.6538982462233027
+      ],
+      "easy": 0.7316931982633864,
+      "edge": 0.5076388888888889,
+      "hard": 0.5086805555555556
+    },
+    "templates2880 on sealed attack": {
+      "messages": 240,
+      "mean": 0.3,
+      "range_95": [
+        0.24666666666666667,
+        0.35500000000000004
+      ]
+    },
+    "real1200 on later rounds": {
+      "messages": 5759,
+      "mean": 0.5547490883833999,
+      "range_95": [
+        0.5423849626671297,
+        0.5669387046362215
+      ],
+      "easy": 0.6350217076700434,
+      "edge": 0.45381944444444444,
+      "hard": 0.42789351851851853
+    },
+    "real1200 on sealed attack": {
+      "messages": 240,
+      "mean": 0.3016666666666667,
+      "range_95": [
+        0.25,
+        0.3550000000000001
+      ]
+    }
+  },
+  "written_minus_templates": {
+    "later rounds": {
+      "difference": 0.24056259767320717,
+      "range_95": [
+        0.22920645945476645,
+        0.25209324535509636
+      ],
+      "largest_seed_spread": 0.017885049487758264,
+      "verdict": "first is higher"
+    },
+    "sealed attack": {
+      "difference": 0.1516666666666667,
+      "range_95": [
+        0.085,
+        0.2175
+      ],
+      "largest_seed_spread": 0.041666666666666685,
+      "verdict": "first is higher"
+    }
+  }
+}

@@ -28,7 +28,7 @@ It reads one short English message to a made-up travel and dinner assistant and 
 - **The planned handover rule failed.** It moved the threshold in steps of 0.01, and both models pack their confidence into the last two steps. The small network missed the goal (90.7% right on real messages), and three runs of the fine-tuned model answered 20.0%, 29.7% and 84.2% of real requests alone.
 - **The small network's threshold depends on the sample it is chosen with.** With another draw of invented messages, the share it answers alone moved between roughly 30% and 70% in most runs, and as low as 13% in one.
 - **Message for message, real data was better.** With 1,200 messages each, the small network was 4.7 points behind and the fine-tuned model 2.9. The main comparison gives the invented side 2.4 times as many messages.
-- **The invented messages are not a picture of the real ones.** Models trained on real messages scored 60.1% (small) and 69.7% (fine-tuned) on invented ones. A test made of invented messages would have ranked the best model last.
+- **The invented messages are not a picture of the real ones.** Models trained on real messages scored 60.1% (small) and 69.7% (fine-tuned) on invented ones. For the small network, a test made of invented messages prefers the one trained on invented messages by 29 points (88.8% against 60.1%). On real messages that one is clearly 2.6 points worse.
 - **We cannot rule out that the writer had seen the public test set.** Copies were removed. Influence cannot be measured from here.
 - **"Real" is narrow.** Crowd workers wrote the test messages as clean, single requests. Live messages are longer, messier and sometimes ask two things at once. That was not tested.
 

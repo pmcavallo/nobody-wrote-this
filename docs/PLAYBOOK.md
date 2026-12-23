@@ -3,7 +3,7 @@
 One page. Every step comes from something this project measured. The task was sorting short travel and dinner messages into 12 topics, so check that a step fits your case before you copy it.
 
 **1. Get a small real test set first, and seal it.**
-A test made of invented messages can point you to the wrong model. Our best model, trained on real messages, scored 98.2% on real requests and only 69.7% on invented ones. For models trained on invented messages the two tests happened to agree better (97.0% and 97.3% for the fine-tuned one). You cannot know which case you are in without real messages. 600 were enough to see a gap of about 3 points.
+A test made of invented messages can point you to the wrong model. It preferred our small network trained on invented messages by 29 points (88.8% against 60.1% for the one trained on real messages). On real messages, written by paid crowd workers, that same network was clearly 2.6 points worse. You cannot see this without real messages. 600 were enough to see a gap of about 3 points.
 
 **2. Start from a model that already knows the language.**
 On the same invented messages, the fine-tuned model scored 97.5% and the small network 92.3%. That step was worth about as much as four times the data was to the small network.
