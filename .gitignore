@@ -8,8 +8,7 @@ handoffs/
 _scratch/
 _review_scratch/
 data/real/
-# sealed until the last message is written, then this line is removed
-data/sealed/
+data/sealed/attack_b_drafts.txt
 __pycache__/
 *.pyc
 .pytest_cache/

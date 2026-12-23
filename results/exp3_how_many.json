@@ -1,6 +1,6 @@
 {
   "plain_rounds": 12,
-  "run_at": "2026-12-23 04:30",
+  "run_at": "2026-12-23 04:54",
   "scores": [
     {
       "model": "small",
@@ -263,5 +263,99 @@
     "second": "small on plain_all",
     "tested_on": "real_test",
     "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
-  }
+  },
+  "each_size_against_1200_real": [
+    {
+      "difference": -0.075,
+      "range_95": [
+        -0.10133333333333334,
+        -0.04933333333333333
+      ],
+      "largest_seed_spread": 0.015000000000000013,
+      "verdict": "first is lower",
+      "first": "small on plain720",
+      "second": "small on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    },
+    {
+      "difference": -0.025999999999999995,
+      "range_95": [
+        -0.047,
+        -0.004999999999999998
+      ],
+      "largest_seed_spread": 0.008333333333333415,
+      "verdict": "first is lower",
+      "first": "small on plain2880",
+      "second": "small on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    },
+    {
+      "difference": -0.008666666666666666,
+      "range_95": [
+        -0.028333333333333332,
+        0.011333333333333332
+      ],
+      "largest_seed_spread": 0.010000000000000009,
+      "verdict": "no clear difference",
+      "first": "small on base_plain",
+      "second": "small on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": false
+    },
+    {
+      "difference": 0.0019999999999999987,
+      "range_95": [
+        -0.016666666666666666,
+        0.021333333333333333
+      ],
+      "largest_seed_spread": 0.008333333333333415,
+      "verdict": "no clear difference",
+      "first": "small on plain_all",
+      "second": "small on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": false
+    },
+    {
+      "difference": -0.041666666666666664,
+      "range_95": [
+        -0.058333333333333334,
+        -0.025555555555555557
+      ],
+      "largest_seed_spread": 0.010000000000000009,
+      "verdict": "first is lower",
+      "first": "fine on plain720",
+      "second": "fine on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    },
+    {
+      "difference": -0.007222222222222224,
+      "range_95": [
+        -0.018333333333333333,
+        0.0033333333333333327
+      ],
+      "largest_seed_spread": 0.013333333333333308,
+      "verdict": "no clear difference",
+      "first": "fine on plain2880",
+      "second": "fine on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": false
+    },
+    {
+      "difference": -0.005000000000000001,
+      "range_95": [
+        -0.016111111111111114,
+        0.00611111111111111
+      ],
+      "largest_seed_spread": 0.010000000000000009,
+      "verdict": "no clear difference",
+      "first": "fine on plain_all",
+      "second": "fine on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": false
+    }
+  ],
+  "plain_messages_written": 8640
 }

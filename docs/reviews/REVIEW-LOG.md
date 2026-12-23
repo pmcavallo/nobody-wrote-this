@@ -109,3 +109,19 @@ Finding 1 was fixed in the commit "Review B-3 and a check on harder wording". Th
 | 15 Unsupported phrases | Low | adopted | Removed |
 | 16 Attack mentioned before it was reported | Low | adopted | Experiment 6 is now reported |
 | 17 Notebook wrong-label section | Low | adopted | A line says the random draw differs from the README |
+
+## Review C, reviewer 1 (Stage 3)
+
+Changes are in the commit "Answer Review C-1".
+
+| Finding | Severity | Decision | What changed |
+|---|---|---|---|
+| 1 The 80% is mostly our coarse steps, not real people | High | adopted | First screen, section 5, playbook, validation report, figure and drafts now rest on the finer rule and say the planned rule failed on invented messages too. New column for invented messages |
+| 2 "Seven times as much" is contradicted by our own runs | High | adopted | 3.6 times, with the comparison saved in `results/exp3_how_many.json`. "No clear difference" is no longer called a match |
+| 3 Wrong cause for the handover result | Medium | adopted | The README says that models trained on real messages scored above the goal with settings chosen on the same invented messages |
+| 4 Sealed files still ignored | Medium | adopted | Committed: sealed attack set, flip key, errors, large-model labels and saved predictions. None holds a real message. The attacker's unchecked drafts stay out |
+| 5 Arguable label in the main teaching cell | Medium | adopted | Another mistake, picked by hand, and the notebook says so |
+| 6 Two statements that do not hold across results | Medium | adopted | Both removed. Runs shown in the table. The changed messages for choosing the setting are named as a possible cause |
+| 7 Every small-network run was a little higher | Low | adopted | Said in the README and playbook |
+| 8 The two attack sets are relatives | Low | adopted | Said in the README, playbook and validation report |
+| 9 Author email, and 8,640 in no results file | Low | adopted | The email is question 1 in the push checklist. The total is saved |

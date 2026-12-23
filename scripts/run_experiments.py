@@ -203,8 +203,11 @@ def exp3():
     rows = [summary(m, t) for m in ("small", "fine") for t in names]
     d = [pair((m, b), (m, a)) for m in ("small", "fine") for a, b in zip(names, names[1:])]
     cross = pair(("fine", "plain720"), ("small", names[-1]))
-    save_json(RESULTS / "exp3_how_many.json", {**stamp(), "scores": rows, "each_step": d, "fine_on_720_against_small_on_most": cross})
-    show("Experiment 3", rows + d + [cross])
+    small_sizes = ["plain720", "plain2880"] + (["base_plain"] if last_round() >= 6 else []) + (["plain_all"] if last_round() > 6 else [])
+    against_real = [pair(("small", t), ("small", "real1200")) for t in small_sizes] + [pair(("fine", t), ("fine", "real1200")) for t in names[1:]]
+    save_json(RESULTS / "exp3_how_many.json", {**stamp(), "scores": rows, "each_step": d, "fine_on_720_against_small_on_most": cross,
+              "each_size_against_1200_real": against_real, "plain_messages_written": 720 * last_round()})
+    show("Experiment 3", rows + d + [cross] + against_real)
 
 
 def exp4():

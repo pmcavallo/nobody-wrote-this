@@ -211,14 +211,15 @@ md("""
 
 This is the most important cell. "Backpropagation" is step 3 of training: working out how much each knob should turn.
 
-We take two hidden messages. The network got one **right** and the other **wrong**, and it was equally sure about both. For each one we ask: how hard does the network want to turn its knobs?
+We take two hidden messages. The network got one **right** and the other **wrong**, and it was equally sure about both. We picked the wrong one by hand from its most confident mistakes, because nobody would argue about its label. For each one we ask: how hard does the network want to turn its knobs?
 
 You can skip the code. Run the cell and look at the two pictures.
 """)
 code('''
 answers_hidden = to_answers(hidden)
 guess, sure = ask(network, hidden)
-bad = max((i for i in range(len(hidden)) if guess[i] != answers_hidden[i]), key=lambda i: sure[i])                 # its most confident mistake
+mistakes = sorted((i for i in range(len(hidden)) if guess[i] != answers_hidden[i]), key=lambda i: -sure[i])
+bad = next((i for i in mistakes if hidden[i]["id"] == "r02-travel_alert-031"), mistakes[0])                            # chosen by hand from the most confident mistakes
 good = min((i for i in range(len(hidden)) if guess[i] == answers_hidden[i]), key=lambda i: abs(sure[i] - sure[bad]))   # just as sure, but right
 
 def correction(i):
@@ -252,11 +253,11 @@ md("""
 
 That is all "learning" is here. Right answers change almost nothing. Confident mistakes change a lot.
 
-*Sometimes the network is right and the label is wrong. Read the message on the right and decide for yourself. That idea leads to the last section.*
+The same number, the loss, has a second use. That is the last section.
 
 ## 8. Use the loss to find wrong labels
 
-People make labeling mistakes, and so do AI agents. Here we break 4% of the labels on purpose, at random. Then we ask the network which messages surprise it most. We only ask about messages it did **not** train on, so we train five networks. Each one judges the fifth of the messages it never saw.
+People make labeling mistakes, and so do AI agents. Here we break 4% of the labels on purpose, at random. Sometimes the network is right and the label is wrong. So we ask the network which messages surprise it most. We only ask about messages it did **not** train on, so we train five networks. Each one judges the fifth of the messages it never saw.
 
 You can skip this code too. Random mistakes are easy to spot. Believable ones are harder: the README has that number too.
 """)

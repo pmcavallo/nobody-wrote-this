@@ -27,11 +27,11 @@ It reads one short English message to a made-up travel and dinner assistant and 
 
 ## What does not hold
 
-- **The planned handover rule failed.** The goal was 95% right answers with half the traffic off topic. On real messages the small network got 79.9% and the fine-tuned model 79.7%. The rule moved in steps of 0.01, and both models pack their confidence into the last step.
-- **The finer rule helped, but it is not proof.** It was added after real scores were known. It gave 91.8% (range 90.0% to 93.4%) for the small network, under the goal. The fine-tuned model got 94.5% (93.3% to 95.5%), too close to call. Both had just passed 95% on invented messages.
-- **The setting does not carry over to a retrained model.** With a third of the data, the small network at its finer setting answered 46.7% of real requests alone. At full size it answered 65.5%.
+- **The planned handover rule failed, on invented messages too.** The goal was 95% right answers with half the traffic off topic. The rule moved in steps of 0.01, and both models pack their confidence into the last step. It gave 84.3% (small) and 82.5% (fine-tuned) on invented messages, and 79.9% and 79.7% on real ones.
+- **The finer rule looked better on invented messages than on real ones.** It was added after real scores were known. It passed on invented messages (95.1% for both). On real ones it gave 91.8% (range 90.0% to 93.4%) for the small network, under the goal. The fine-tuned model got 94.5% (93.3% to 95.5%), too close to call. Models trained on real messages met the goal with settings chosen on the same invented messages.
+- **The setting does not carry over to a retrained model.** In an earlier version with a third of the data, the small network at its finer setting answered 46.7% of real requests alone. At full size it answered 65.5%. The messages used to choose the setting had changed too.
 - **Message for message, real data was better.** Our planned rule calls this clear for the fine-tuned model. For the small network it says "no clear difference", because the draw of invented messages moved the score by 4.8 points. Still, all five runs on real messages beat all five on invented ones.
-- **Attacks still work.** After repair, the small network got 38% of the sealed attack messages wrong.
+- **Attacks still work.** After repair, the small network got 38% of the sealed attack messages wrong. Other kinds of attack were not tested.
 - **The invented messages are not a picture of the real ones.** A small network trained on real messages got 55.5% right on invented ones, and 63.5% on the easy ones.
 - **We cannot rule out that the writer had seen the public test set.** Copies were removed. Influence cannot be measured from here.
 - **"Real" is narrow.** The test messages are requests from paid crowd workers. Live traffic was not tested.
