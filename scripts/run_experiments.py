@@ -186,6 +186,30 @@ def exp1():
     show("Experiment 1", [a, b, d, same, d_same])
 
 
+def exp1_one_letter():
+    """Not planned, added on Dec 23 when real scores were known: the same comparison when the network ignores one-letter words."""
+    y, sets = truth(eval_sets()["real_test"]), {"invented": "plain_all", "real": "real1200"}
+    right, scores = {}, {}
+    for side, name in sets.items():
+        rows = [training_set(name, s) for s in SEEDS["small"]]
+        right[side, "current"] = correct("small", name)[0]
+        right[side, "two_or_more"] = np.array([train.SmallNet(s, words=r"(?u)\b\w\w+\b").fit(texts(r), [x["intent"] for x in r])
+                                               .proba(texts(eval_sets()["real_test"])).argmax(1) == y for s, r in zip(SEEDS["small"], rows)], dtype=float)
+        for words in ("current", "two_or_more"):
+            c = right[side, words]
+            scores[f"{side}, {words}"] = {"n_train": len(rows[0]), "mean": float(c.mean()), "by_seed": c.mean(1).tolist(), "range_95": boot_range(c.mean(0))}
+    drop = {side: right[side, "two_or_more"].mean(0) - right[side, "current"].mean(0) for side in sets}
+    extra_drop = drop["invented"] - drop["real"]
+    out = {**stamp(), "note": "Not planned. Added on Dec 23, after the real scores were known. The model and its settings did not change. "
+                              "One-letter words include pieces such as the t in don't.",
+           "tested_on": "real_test", "n_test": len(y), "scores": scores,
+           "invented_minus_real": {w: compare(right["invented", w], right["real", w]) for w in ("current", "two_or_more")},
+           "two_or_more_minus_current": {side: compare(right[side, "two_or_more"], right[side, "current"]) for side in sets},
+           "extra_drop_of_the_invented_side": {"difference": float(extra_drop.mean()), "range_95": boot_range(extra_drop)}}
+    save_json(RESULTS / "exp1b_one_letter_words.json", out)
+    print(json.dumps(out, indent=1))
+
+
 def exp2():
     rows = [summary(m, t) for m in ("small", "fine") for t in ("plain_all", "real1200")]
     same = summary("fine", "plain1200")  # added after Review B: the fine-tuned model at equal size
@@ -494,7 +518,7 @@ def details():
 
 
 STAGE2 = [exp1, exp2, exp3, exp4, exp4_harder, exp5, exp5_finer, exp7]
-COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp4_harder, exp5, exp5_finer, exp5_unseen, exp6, exp7, extra, attacker_net, details)} | {"stage2": STAGE2, "stage3": [exp6]}
+COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp1_one_letter, exp2, exp3, exp4, exp4_harder, exp5, exp5_finer, exp5_unseen, exp6, exp7, extra, attacker_net, details)} | {"stage2": STAGE2, "stage3": [exp6]}
 
 if __name__ == "__main__":
     leak_check.main()  # always first, so no copy of a real message can slip into training

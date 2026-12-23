@@ -21,7 +21,7 @@ For this task, mostly yes: two models trained only on messages invented by AI di
 1. **Invented data caught up with real data, but it took more of it.** With 1,200 messages each, the invented side was 4.7 points behind for the small network and 2.9 for the other model.
 2. **The rule for handing over to a person was not reliable on real messages.** Our planned rule was too coarse. A finer one, added after we knew real scores, was set to be right 95% of the time on invented messages. On real ones the small network got 97.3% in one version of the project and 91.8% in the next.
 3. **A cheap script did about as well on real requests.** Messages filled in from sentence patterns trained models that scored about the same as messages written one by one.
-4. **Attack and repair helped against new attacks, but not with real people.** After training on messages aimed at its weak spots, the small network got 62.0% of new attack messages right, against 55.2% without them. On real messages there was no clear difference.
+4. **Attack and repair helped against new attacks, but not with real people.** After training on messages aimed at its weak spots, the small network got 62.0% of new attack messages right, against 55.2% without them. On real messages: no clear difference.
 
 ## How it worked
 
@@ -35,7 +35,7 @@ For more, read the [validation report](docs/VALIDATION-REPORT.md) and [the plan 
 
 ## Run it
 
-You need Python 3.12. These steps use only the small network and take a few minutes.
+Needs Python 3.12. These steps use only the small network and take a few minutes.
 
 ```
 git clone https://github.com/pmcavallo/nobody-wrote-this
@@ -48,13 +48,14 @@ python scripts/run_experiments.py exp1 exp7
 python scripts/make_figures.py
 ```
 
-`exp1` reuses the saved predictions in `data/sealed/preds/`. Move that folder away to train again. The [notebook](notebooks/Nobody_Wrote_This.ipynb) explains each step in plain words.
+`exp1` reuses the saved predictions in `data/sealed/preds/`. Move it away to train again. The [notebook](notebooks/Nobody_Wrote_This.ipynb) explains each step in plain words.
 
 ## Limits
 
 - **One easy task.** Twelve clear topics, short messages, English only.
 - **The AI may have seen the test.** The real messages have been public since 2019. We removed near copies, but we cannot rule out influence.
 - **Crowd workers are not customers.** Nothing was tested on live traffic.
+- **The small network's score depends on a detail.** When it ignores one-letter words such as "I" and "a", it gets 92.0% after invented messages and 95.2% after real ones. That gap is clear. We checked this after the real scores were known.
 - **The same AI wrote, built and reviewed this.** It can share its own blind spots. No outside person has reviewed the project.
 
 ## Credits

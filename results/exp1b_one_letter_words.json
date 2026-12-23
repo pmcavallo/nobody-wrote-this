@@ -1,0 +1,116 @@
+{
+  "plain_rounds": 12,
+  "run_at": "2026-12-23 07:26",
+  "note": "Not planned. Added on Dec 23, after the real scores were known. The model and its settings did not change. One-letter words include pieces such as the t in don't.",
+  "tested_on": "real_test",
+  "n_test": 600,
+  "scores": {
+    "invented, current": {
+      "n_train": 8635,
+      "mean": 0.951,
+      "by_seed": [
+        0.9533333333333334,
+        0.9483333333333334,
+        0.95,
+        0.9533333333333334,
+        0.95
+      ],
+      "range_95": [
+        0.9346666666666666,
+        0.9659999999999999
+      ]
+    },
+    "invented, two_or_more": {
+      "n_train": 8635,
+      "mean": 0.9203333333333333,
+      "by_seed": [
+        0.925,
+        0.915,
+        0.92,
+        0.92,
+        0.9216666666666666
+      ],
+      "range_95": [
+        0.9,
+        0.94
+      ]
+    },
+    "real, current": {
+      "n_train": 1200,
+      "mean": 0.949,
+      "by_seed": [
+        0.945,
+        0.9533333333333334,
+        0.95,
+        0.9483333333333334,
+        0.9483333333333334
+      ],
+      "range_95": [
+        0.9316666666666666,
+        0.965
+      ]
+    },
+    "real, two_or_more": {
+      "n_train": 1200,
+      "mean": 0.9523333333333334,
+      "by_seed": [
+        0.955,
+        0.9533333333333334,
+        0.9516666666666667,
+        0.9516666666666667,
+        0.95
+      ],
+      "range_95": [
+        0.9356666666666666,
+        0.9676666666666667
+      ]
+    }
+  },
+  "invented_minus_real": {
+    "current": {
+      "difference": 0.0019999999999999987,
+      "range_95": [
+        -0.016666666666666666,
+        0.021333333333333333
+      ],
+      "largest_seed_spread": 0.008333333333333415,
+      "verdict": "no clear difference"
+    },
+    "two_or_more": {
+      "difference": -0.031999999999999994,
+      "range_95": [
+        -0.05433333333333334,
+        -0.009333333333333336
+      ],
+      "largest_seed_spread": 0.010000000000000009,
+      "verdict": "first is lower"
+    }
+  },
+  "two_or_more_minus_current": {
+    "invented": {
+      "difference": -0.030666666666666665,
+      "range_95": [
+        -0.04533333333333334,
+        -0.017333333333333333
+      ],
+      "largest_seed_spread": 0.010000000000000009,
+      "verdict": "first is lower"
+    },
+    "real": {
+      "difference": 0.003333333333333333,
+      "range_95": [
+        -0.004666666666666666,
+        0.011333333333333332
+      ],
+      "largest_seed_spread": 0.008333333333333415,
+      "verdict": "no clear difference"
+    }
+  },
+  "extra_drop_of_the_invented_side": {
+    "difference": -0.033999999999999996,
+    "range_95": [
+      -0.050666666666666665,
+      -0.018333333333333333
+    ]
+  }
+}

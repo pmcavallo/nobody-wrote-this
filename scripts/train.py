@@ -34,7 +34,7 @@ class SmallNet:
         torch.manual_seed(self.seed)
         c = self.cfg
         self.vec = TfidfVectorizer(ngram_range=(1, 2), max_features=c["features"], sublinear_tf=True,
-                                   token_pattern=r"(?u)\b\w+\b")
+                                   token_pattern=c.get("words", r"(?u)\b\w+\b"))
         x = torch.tensor(self.vec.fit_transform(texts).toarray(), dtype=torch.float32)
         y = torch.tensor([LABEL_ID[l] for l in labels])
         self.net = nn.Sequential(nn.Linear(x.shape[1], c["hidden"]), nn.ReLU(), nn.Dropout(c["dropout"]),
