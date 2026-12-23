@@ -1,0 +1,14 @@
+{
+  "source": "https://raw.githubusercontent.com/clinc/oos-eval/master/data/data_full.json",
+  "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+  "intents_found": 12,
+  "train_reference": 1200,
+  "real_test": 600,
+  "real_off_topic": 1100,
+  "train_per_intent": [
+    100
+  ],
+  "test_per_intent": [
+    50
+  ]
+}

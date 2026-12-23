@@ -1,0 +1,16 @@
+CLAUDE.md
+night-settings.json
+MORNING-REPORT.md
+FOR-PAULO.md
+PUSH-CHECKLIST.md
+.claude/
+handoffs/
+_scratch/
+_review_scratch/
+data/real/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.env*
+desktop.ini
