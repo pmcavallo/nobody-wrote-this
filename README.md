@@ -2,7 +2,7 @@
 
 **Can you trust a model that learned only from data nobody wrote?**
 
-For this task, mostly yes: two models trained only on messages invented by AI did about as well on real messages as the same models trained on real ones. But they needed more messages to get there, and the rule for when to hand over to a person could not be trusted without a check on real messages.
+For this task, mostly yes: a model that already knew English, trained only on messages invented by AI, did about as well on real messages as the same model trained on real ones. The small network's result is less certain, because it depends on counting one-letter words. Both needed more invented messages than real ones, and the rule for handing over to a person could not be trusted without a check on real messages.
 
 | Trained on | Small network | Model that already knew English |
 |---|---|---|
@@ -19,13 +19,13 @@ For this task, mostly yes: two models trained only on messages invented by AI di
 ## Four findings
 
 1. **Invented data caught up with real data, but it took more of it.** With 1,200 messages each, the invented side was 4.7 points behind for the small network and 2.9 for the other model.
-2. **The rule for handing over to a person was not reliable on real messages.** Our planned rule was too coarse. A finer one, added after we knew real scores, was set to be right 95% of the time on invented messages. On real ones the small network got 97.3% in one version of the project and 91.8% in the next.
-3. **A cheap script did about as well on real requests.** Messages filled in from sentence patterns trained models that scored about the same as messages written one by one.
-4. **Attack and repair helped against new attacks, but not with real people.** After training on messages aimed at its weak spots, the small network got 62.0% of new attack messages right, against 55.2% without them. On real messages: no clear difference.
+2. **The rule for handing over to a person was not reliable on real messages.** Our planned rule was too coarse. A finer one, added after we knew real scores, was set to be right 95% of the time on invented messages. On real ones the small network got 97.3% in one version and 91.8% in the next.
+3. **A cheap script did about as well on real requests.** Messages filled in from sentence patterns worked about as well as messages written one by one.
+4. **Attack and repair helped against new attacks, but not with real people.** Trained on messages aimed at its weak spots, the small network got 62.0% of new attacks right, against 55.2% without them. On real messages: no clear difference.
 
 ## How it worked
 
-1. AI agents invented requests to a travel company that does not exist, one by one, on 12 topics such as booking a flight or finding a lost bag.
+1. AI agents invented requests to a travel company that does not exist, one by one, on 12 topics such as booking a flight.
 2. Two models learned from them: a small network that counts words, and DistilBERT, which had already read a lot of English.
 3. We wrote down our predictions. Then the 600 real messages, sealed until then, decided.
 4. Other agents attacked the small network, named its weak spots and wrote new training messages to repair them.
@@ -35,7 +35,7 @@ For more, read the [validation report](docs/VALIDATION-REPORT.md) and [the plan 
 
 ## Run it
 
-Needs Python 3.12. These steps use only the small network and take a few minutes.
+Needs Python 3.12. These steps take a few minutes and use only the small network.
 
 ```
 git clone https://github.com/pmcavallo/nobody-wrote-this
@@ -53,10 +53,10 @@ python scripts/make_figures.py
 ## Limits
 
 - **One easy task.** Twelve clear topics, short messages, English only.
-- **The AI may have seen the test.** The real messages have been public since 2019. We removed near copies, but we cannot rule out influence.
+- **The AI may have seen the test.** The real messages have been public since 2019. We removed near copies but cannot rule out influence.
 - **Crowd workers are not customers.** Nothing was tested on live traffic.
-- **The small network's score depends on a detail.** When it ignores one-letter words such as "I" and "a", it gets 92.0% after invented messages and 95.2% after real ones. That gap is clear. We checked this after the real scores were known.
-- **The same AI wrote, built and reviewed this.** It can share its own blind spots. No outside person has reviewed the project.
+- **The small network's score depends on a detail.** When it ignores one-letter words such as "I" and "a", it gets 92.0% after invented messages and 95.2% after real ones. That gap is clear. We checked this after real scores were known.
+- **The same AI wrote, built and reviewed this.** It shares its own blind spots. No outside person has reviewed the project.
 
 ## Credits
 
