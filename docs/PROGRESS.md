@@ -18,3 +18,4 @@
 | 01:59 | Review B-1 answered, attack sets, weaknesses, repair set and rounds 5 and 6 written | Experiment 6, rounds 7 to 12, reviewer B-2 |
 | 02:29 | Round 12 done: all 11,280 messages are written and pass their checks. Experiment 6 done on the small network | Fine-tuned runs on the full set, details by intent, Experiment 8, Review C |
 | 03:18 | First full-size fine-tuned run done, Experiment 8 labeled (not scored), Experiment 6 has one fine-tuned run per side | Two more full-size runs and the real reference (about 04:30), then the final documents |
+| 04:44 | All results on 12 rounds, Experiment 8 scored, README, playbook, validation report, notebook, demo and drafts rewritten | Review C, then the final checks |

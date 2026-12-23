@@ -1,32 +1,35 @@
 # Before you trust a model trained on synthetic data
 
-One page. Every step comes from something this project measured. The task was sorting short travel and dinner messages into 12 topics, so check that a step fits your case before you copy it.
+One page. Every step comes from something this project measured. The task was sorting short travel and dinner messages into 12 topics, so check that a step fits your case before you copy it. "Real" messages here were written by paid crowd workers. They come from a public dataset, so the AI that invented our data may have seen them in training.
 
 **1. Get a small real test set first, and seal it.**
-A test made of invented messages can point you to the wrong model. It preferred our small network trained on invented messages by 29 points (88.8% against 60.1% for the one trained on real messages). On real messages, written by paid crowd workers, that same network was clearly 2.6 points worse. You cannot see this without real messages. 600 were enough to see a gap of about 3 points.
+You cannot know how good invented data is without one. A test made of invented messages gives the wrong picture: a small network trained on real messages got only 55.5% right on our invented ones, and 94.9% on real ones. 600 real messages were enough to see a gap of about 3 points.
 
 **2. Start from a model that already knows the language.**
-On the same invented messages, the fine-tuned model scored 97.5% and the small network 92.3%. That step was worth about as much as four times the data was to the small network.
+With 720 invented messages the fine-tuned model did about as well as the small network with 8,635 (94.1% against 95.1%, no clear difference).
 
-**3. Try the cheap way of making data before the expensive one.**
-Messages from a careful script did about as well as messages written one by one: 96.8% against 97.5% for the fine-tuned model, no clear difference. Run the cheap version as your baseline.
+**3. Try the cheap way of making data first, then test it on hard wording.**
+On short, clean real requests, a script did about as well as messages written one by one (96.8% against 97.5% for the fine-tuned model, no clear difference). On trickier invented messages the small network trained on the script fell to 64.2%, against 88.3%. If your users write in unusual ways, pay for variety.
 
-**4. Do not order data by the ton.**
-Start with about 60 messages per topic and measure. With 720 messages in all, the fine-tuned model already scored 94.1%. Four times as many added 3.4 points. Expect to need more invented messages than real ones: with 1,200 of each, the fine-tuned model was 2.9 points behind. Buy the next batch only if the last one still helped.
+**4. Expect to need more invented messages than real ones, and stop when they stop helping.**
+With 1,200 of each, invented data was 2.9 points behind real data for the fine-tuned model. 2,876 invented messages closed that gap as far as we can tell. Tripling the number after that added nothing clear.
 
-**5. Do not round the "let me get a person" threshold, and set it for each trained copy.**
-These models are very sure of themselves, so the third decimal matters. In steps of 0.01, as we had planned, three runs that differ only in their random start answered 20.0%, 29.7% and 84.2% of real requests alone. With any value allowed, a rule we added afterward, they answered 84.3% to 86.8%, and 94.7% of all answers were right against a goal of 95%. Close is not the same as met, so check it on real messages too.
+**5. Do not trust a "let me get a person" setting that was chosen on invented messages.**
+Ours aimed at 95% right answers and gave about 80% on real traffic. A finer setting, added after real scores were known, gave 91.8% and 94.5%. Choose it, or at least check it, on real messages. Do it again after every retraining: with more data the same rule gave a different result.
 
 **6. Test with messages about something else.**
-A model that always answers is wrong on every off-topic message. With the threshold, the fine-tuned model still answered 4.8% of them.
+Most handover mistakes came from there. A model that always answers was right on fewer than half of all messages when half were off topic. With the finer setting, our models still answered 5% to 6% of the off-topic ones.
 
 **7. Use the model to find bad labels.**
-Rank messages by how much they surprise a model that did not train on them. Reading the top 8% found 91.3% of the labels we had changed at random, and 69.6% when the wrong label was a believable one. Most of the other messages near the top were hard, not wrong, so a person still decides.
+Rank messages by how much they surprise a model that did not train on them. Reading the top 8% found 91.3% of the labels we had changed at random, and 69.6% when the wrong label was a believable one. Most other messages near the top were hard, not wrong, so a person still decides.
 
-**8. Compare every invented message with your test set.**
-We found 4 near copies among 2,880, and 14 among the 2,880 script-made ones. Short requests come out the same no matter who writes them. Remove them before training.
+**8. Attack the model, then keep a second set of attacks sealed.**
+Repair messages aimed at known weak spots beat the same number of plain ones on new attacks (62.0% against 55.2%). They made no clear difference for real people. So repair for attacks if attacks are your problem.
 
-**9. Write down your predictions, then let someone else attack the work.**
-We expected a script to lose by 10 points. It did not. A fresh reviewer showed that our most striking finding, the scattered handover rates, came from our own rounding.
+**9. Compare every invented message with your test set.**
+We found 5 near copies among 8,640, and 14 among the 2,880 script-made ones. Remove them before training.
 
-**Stop and rethink if** the score on real messages is far below the score on invented ones, if repeated training runs disagree about when to hand over, or if you have no real messages to test on at all.
+**10. Write down your predictions, then let someone else attack the work.**
+We expected a script to lose by 10 points on real messages. It did not. A fresh reviewer also showed that our most striking early finding came from our own rounding.
+
+**Stop and rethink if** the handover setting has never been checked on real messages, if repeated training runs disagree about when to hand over, or if you have no real messages to test on at all.

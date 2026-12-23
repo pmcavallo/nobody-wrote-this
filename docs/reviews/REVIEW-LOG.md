@@ -85,3 +85,27 @@ Changes are in the commits "Round 8, Review B-2, Experiment 2 at equal size" and
 | 7 Credit for finding the rounding | Low | declined | The lead wrote decision 19 after reading its own results and called the step "too coarse", but still blamed the invented data. The reviewer proved the cause. "Showed" replaces "found" |
 | 8 Notebook sections 4, 6 and 8 | Low | adopted | "You can skip the code" added, and the curve now reaches 0.999 |
 | 9 Two more mild label questions | Low | declined | Message text is frozen since the first real score, and both labels can be defended |
+
+## Review B, reviewer 3 (Stage 2, the last one allowed)
+
+Finding 1 was fixed in the commit "Review B-3 and a check on harder wording". The rest was answered in the final rewrite on all 12 rounds. Many of the numbers the reviewer quoted have changed with the larger data. The review is closed.
+
+| Finding | Severity | Decision | What changed |
+|---|---|---|---|
+| 1 "Ranked the best model last" is false | High | adopted | The claim is gone. Playbook step 1 now rests on one number that holds: 55.5% on invented against 94.9% on real |
+| 2 "Make up for it with more" is half true | Medium | adopted | At full size the small network caught up too. The README says how many times more data each model needed |
+| 3 The planned rule was safe but wasteful for the fine-tuned model | Medium | adopted | True on 2,876 messages. At full size it misses the goal for both models, and the documents report that |
+| 4 The drafts hide that the finer rule came later | Medium | adopted | Every document says it was added when real scores were known, and gives the goal |
+| 5 The same evidence read two ways | Medium | adopted | The planned verdict is in the validation report. The every-run fact is reported for Experiment 4 too |
+| 6 No range in Experiment 4, and "as well" is too strong | Medium | adopted | Ranges printed. New check on trickier wording: 88.3% against 64.2%. The advice is limited to short, clean requests |
+| 7 The reverse test is explained by guesswork | Medium | adopted | Split by difficulty reported, with the 40% |
+| 8 Playbook step 1 shows only one model | Medium | adopted | Rewritten, see 1 |
+| 9 "Real" not explained at first use | Medium | adopted | One sentence in each document |
+| 10 The repo does not reproduce the README | Medium | adopted | Everything was run again on all 12 rounds, and the clean clone was repeated |
+| 11 Results missing from the documents | Low | adopted | Scores without the 18 near copies, always-answer baseline, all flip draws |
+| 12 "More requests answered" is not clear | Low | adopted | Removed |
+| 13 Sensitivity to the sample | Low | adopted | The old figures are gone. The README says the setting has to be chosen again after retraining |
+| 14 Overlapping ranges | Low | adopted | The range of the difference is shown |
+| 15 Unsupported phrases | Low | adopted | Removed |
+| 16 Attack mentioned before it was reported | Low | adopted | Experiment 6 is now reported |
+| 17 Notebook wrong-label section | Low | adopted | A line says the random draw differs from the README |

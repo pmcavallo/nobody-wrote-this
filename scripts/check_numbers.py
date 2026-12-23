@@ -25,7 +25,7 @@ def values(obj):
 
 def known():
     shares, counts = set(), set()
-    for p in RESULTS.glob("*.json"):
+    for p in RESULTS.rglob("*.json"):
         data = json.loads(p.read_text(encoding="utf-8"))
         for m in data.get("models", {}).values() if isinstance(data.get("models"), dict) else []:
             m.pop("curve", None)  # a curve holds every percentage, so it would hide mistakes

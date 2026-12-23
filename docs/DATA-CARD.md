@@ -39,7 +39,7 @@ Difficulty in the plain rounds: 60% easy (the intent is obvious), 30% hard (uses
 - **Some labels are judgment calls.** Reviewers read samples and questioned a few. We read the 20 messages the network finds hardest: none is plainly wrong, and two are loose enough to argue about (`r02-cancel_reservation-011` and `r04-carry_on-050`).
 - **Restaurant names are invented but were not checked against real businesses.** A plain name could match a real place by chance.
 - **English only,** mostly US spelling, with some deliberate slips.
-- **Harder or more varied than the real test messages.** Models trained on 1,200 real messages scored only 60.1% (small network) and 69.7% (fine-tuned) on a held-out part of this set. We did not separate how much of that is difficulty, style or topic range.
+- **Harder or more varied than the real test messages.** A small network trained on 1,200 real messages got only 55.5% right on rounds 5 to 12 (5,759 messages): 63.5% of the easy ones, 42.8% of the hard ones and 45.4% of the odd ones. By design 40% are hard or odd, which explains part of the gap. We did not separate style from topic range.
 - **Not a picture of real customers.** The mix of people, places and moods came from cards, not from any population. Do not use it to study how people travel or write.
 - **The model may have seen the public test set.** CLINC150 has been public since 2019, so Claude may have read it in training. Writers were told not to imitate any dataset, and copies were removed, but a subtle influence cannot be ruled out.
 
