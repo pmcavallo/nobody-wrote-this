@@ -1,17 +1,42 @@
+# Private working files, never published
 CLAUDE.md
-night-settings.json
-MORNING-REPORT.md
+POLISH.md
+FULL-REPORT.md
 FOR-PAULO.md
+MORNING-REPORT.md
 PUSH-CHECKLIST.md
+night-settings.json
 .claude/
 handoffs/
+_archive/
 _scratch/
 _review_scratch/
+
+# Real test messages: each person downloads them with scripts/get_real_data.py
 data/real/
 data/sealed/attack_b_drafts.txt
+
+# Secrets
+.env*
+*.key
+*.pem
+
+# Large model files (the small network in models/ is published)
+*.pt
+*.bin
+*.safetensors
+
+# Python and notebooks
 __pycache__/
 *.pyc
 .pytest_cache/
 .ipynb_checkpoints/
-.env*
+venv/
+.venv/
+
+# System files
 desktop.ini
+Thumbs.db
+.DS_Store
+~$*
+*.tmp
