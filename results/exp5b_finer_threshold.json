@@ -1,0 +1,503 @@
+{
+  "plain_rounds": 4,
+  "run_at": "2026-12-23 01:34",
+  "note": "Not planned. Added after an independent reviewer showed that the 0.01 steps of the planned rule caused most of the swing between runs.",
+  "models": {
+    "small on plain_all_90": {
+      "reached_target_on_every_seed": true,
+      "on_invented": {
+        "answers_alone": 0.3319444444444445,
+        "right_when_it_answers": 0.9835785978727156,
+        "off_topic_wrongly_answered": 0.010416666666666666,
+        "answers_that_are_right_counting_off_topic": 0.9534350471295301
+      },
+      "on_real": {
+        "answers_alone": 0.46733333333333327,
+        "right_when_it_answers": 1.0,
+        "off_topic_wrongly_answered": 0.013272727272727273,
+        "answers_that_are_right_counting_off_topic": 0.9726295841498918
+      },
+      "on_real_range_95": {
+        "answers_alone": [
+          0.4296666666666667,
+          0.5073333333333332
+        ],
+        "right_when_it_answers": [
+          1.0,
+          1.0
+        ],
+        "off_topic_wrongly_answered": [
+          0.007454545454545455,
+          0.019636363636363636
+        ],
+        "answers_that_are_right_counting_off_topic": [
+          0.9588755113857762,
+          0.9845250720217144
+        ]
+      },
+      "by_seed": [
+        {
+          "seed": 0,
+          "threshold": 0.9988712668418884,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.3472222222222222,
+            "right_when_it_answers": 0.98,
+            "off_topic_wrongly_answered": 0.010416666666666666,
+            "answers_that_are_right_counting_off_topic": 0.9514563106796117
+          },
+          "on_real": {
+            "answers_alone": 0.49,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.012727272727272728,
+            "answers_that_are_right_counting_off_topic": 0.9746835443037976
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.2855833333333335,
+            0.6883333333333334
+          ]
+        },
+        {
+          "seed": 1,
+          "threshold": 0.9988695979118347,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.3611111111111111,
+            "right_when_it_answers": 0.9807692307692307,
+            "off_topic_wrongly_answered": 0.010416666666666666,
+            "answers_that_are_right_counting_off_topic": 0.9532710280373832
+          },
+          "on_real": {
+            "answers_alone": 0.4866666666666667,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.016363636363636365,
+            "answers_that_are_right_counting_off_topic": 0.9674698795180723
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.33166666666666667,
+            0.68
+          ]
+        },
+        {
+          "seed": 2,
+          "threshold": 0.9993711113929749,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.2916666666666667,
+            "right_when_it_answers": 0.9880952380952381,
+            "off_topic_wrongly_answered": 0.010416666666666666,
+            "answers_that_are_right_counting_off_topic": 0.9540229885057471
+          },
+          "on_real": {
+            "answers_alone": 0.43166666666666664,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.00909090909090909,
+            "answers_that_are_right_counting_off_topic": 0.9793743554486078
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.13166666666666665,
+            0.6983333333333334
+          ]
+        },
+        {
+          "seed": 3,
+          "threshold": 0.999322772026062,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.3055555555555556,
+            "right_when_it_answers": 0.9886363636363636,
+            "off_topic_wrongly_answered": 0.010416666666666666,
+            "answers_that_are_right_counting_off_topic": 0.9560439560439561
+          },
+          "on_real": {
+            "answers_alone": 0.44166666666666665,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.01090909090909091,
+            "answers_that_are_right_counting_off_topic": 0.9758955473719451
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.39666666666666667,
+            0.6869999999999998
+          ]
+        },
+        {
+          "seed": 4,
+          "threshold": 0.9988741278648376,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.3541666666666667,
+            "right_when_it_answers": 0.9803921568627451,
+            "off_topic_wrongly_answered": 0.010416666666666666,
+            "answers_that_are_right_counting_off_topic": 0.9523809523809523
+          },
+          "on_real": {
+            "answers_alone": 0.4866666666666667,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.017272727272727273,
+            "answers_that_are_right_counting_off_topic": 0.9657245941070355
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.43666666666666665,
+            0.6654999999999999
+          ]
+        }
+      ]
+    },
+    "fine on plain_all_90": {
+      "reached_target_on_every_seed": true,
+      "on_invented": {
+        "answers_alone": 0.8217592592592594,
+        "right_when_it_answers": 0.9957734095286397,
+        "off_topic_wrongly_answered": 0.03819444444444445,
+        "answers_that_are_right_counting_off_topic": 0.9515348194000857
+      },
+      "on_real": {
+        "answers_alone": 0.8588888888888889,
+        "right_when_it_answers": 0.9993412384716732,
+        "off_topic_wrongly_answered": 0.04757575757575758,
+        "answers_that_are_right_counting_off_topic": 0.9468995741127285
+      },
+      "on_real_range_95": {
+        "answers_alone": [
+          0.8338749999999999,
+          0.883888888888889
+        ],
+        "right_when_it_answers": [
+          0.9979673761859819,
+          1.0
+        ],
+        "off_topic_wrongly_answered": [
+          0.03756818181818182,
+          0.05848484848484848
+        ],
+        "answers_that_are_right_counting_off_topic": [
+          0.9355911513905436,
+          0.9577288303857118
+        ]
+      },
+      "by_seed": [
+        {
+          "seed": 0,
+          "threshold": 0.9815676808357239,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.8298611111111112,
+            "right_when_it_answers": 0.99581589958159,
+            "off_topic_wrongly_answered": 0.03819444444444445,
+            "answers_that_are_right_counting_off_topic": 0.952
+          },
+          "on_real": {
+            "answers_alone": 0.865,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.05181818181818182,
+            "answers_that_are_right_counting_off_topic": 0.9434804164600892
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.8533333333333334,
+            0.8933333333333333
+          ]
+        },
+        {
+          "seed": 1,
+          "threshold": 0.9783146381378174,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.8333333333333334,
+            "right_when_it_answers": 0.9958333333333333,
+            "off_topic_wrongly_answered": 0.03819444444444445,
+            "answers_that_are_right_counting_off_topic": 0.952191235059761
+          },
+          "on_real": {
+            "answers_alone": 0.8433333333333334,
+            "right_when_it_answers": 0.9980237154150198,
+            "off_topic_wrongly_answered": 0.046363636363636364,
+            "answers_that_are_right_counting_off_topic": 0.9460149863760217
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.8083333333333333,
+            0.8716666666666667
+          ]
+        },
+        {
+          "seed": 2,
+          "threshold": 0.9814422726631165,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.8020833333333334,
+            "right_when_it_answers": 0.9956709956709957,
+            "off_topic_wrongly_answered": 0.03819444444444445,
+            "answers_that_are_right_counting_off_topic": 0.9504132231404959
+          },
+          "on_real": {
+            "answers_alone": 0.8683333333333333,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.04454545454545455,
+            "answers_that_are_right_counting_off_topic": 0.9512033195020747
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.8181666666666667,
+            0.9083333333333333
+          ]
+        }
+      ]
+    },
+    "small on real1200": {
+      "reached_target_on_every_seed": true,
+      "on_invented": {
+        "answers_alone": 0.06041666666666666,
+        "right_when_it_answers": 0.9904761904761905,
+        "off_topic_wrongly_answered": 0.0006944444444444444,
+        "answers_that_are_right_counting_off_topic": 0.980952380952381
+      },
+      "on_real": {
+        "answers_alone": 0.5826666666666667,
+        "right_when_it_answers": 1.0,
+        "off_topic_wrongly_answered": 0.008,
+        "answers_that_are_right_counting_off_topic": 0.9868903766358704
+      },
+      "on_real_range_95": {
+        "answers_alone": [
+          0.5476666666666666,
+          0.6170083333333334
+        ],
+        "right_when_it_answers": [
+          1.0,
+          1.0
+        ],
+        "off_topic_wrongly_answered": [
+          0.0038181818181818187,
+          0.012727272727272726
+        ],
+        "answers_that_are_right_counting_off_topic": [
+          0.9790841858302511,
+          0.9937765561249333
+        ]
+      },
+      "by_seed": [
+        {
+          "seed": 0,
+          "threshold": 0.9982838034629822,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.07291666666666667,
+            "right_when_it_answers": 0.9523809523809523,
+            "off_topic_wrongly_answered": 0.0,
+            "answers_that_are_right_counting_off_topic": 0.9523809523809523
+          },
+          "on_real": {
+            "answers_alone": 0.6216666666666667,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.01,
+            "answers_that_are_right_counting_off_topic": 0.9841688654353562
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.5166666666666667,
+            0.7444999999999996
+          ]
+        },
+        {
+          "seed": 1,
+          "threshold": 0.9985048770904541,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.059027777777777776,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.0,
+            "answers_that_are_right_counting_off_topic": 1.0
+          },
+          "on_real": {
+            "answers_alone": 0.6166666666666667,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.008181818181818182,
+            "answers_that_are_right_counting_off_topic": 0.9869059165858389
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.5377500000000001,
+            0.745
+          ]
+        },
+        {
+          "seed": 2,
+          "threshold": 0.9982174038887024,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.06944444444444445,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.003472222222222222,
+            "answers_that_are_right_counting_off_topic": 0.9523809523809523
+          },
+          "on_real": {
+            "answers_alone": 0.6333333333333333,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.013636363636363636,
+            "answers_that_are_right_counting_off_topic": 0.9789227166276346
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.6066666666666667,
+            0.75
+          ]
+        },
+        {
+          "seed": 3,
+          "threshold": 0.9993095397949219,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.04861111111111111,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.0,
+            "answers_that_are_right_counting_off_topic": 1.0
+          },
+          "on_real": {
+            "answers_alone": 0.5383333333333333,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.004545454545454545,
+            "answers_that_are_right_counting_off_topic": 0.9916271281049399
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.4633333333333333,
+            0.7216666666666667
+          ]
+        },
+        {
+          "seed": 4,
+          "threshold": 0.999487042427063,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.052083333333333336,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.0,
+            "answers_that_are_right_counting_off_topic": 1.0
+          },
+          "on_real": {
+            "answers_alone": 0.5033333333333333,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.0036363636363636364,
+            "answers_that_are_right_counting_off_topic": 0.9928272564255828
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.46166666666666667,
+            0.7516666666666667
+          ]
+        }
+      ]
+    },
+    "fine on real1200": {
+      "reached_target_on_every_seed": true,
+      "on_invented": {
+        "answers_alone": 0.23611111111111108,
+        "right_when_it_answers": 0.980867032696301,
+        "off_topic_wrongly_answered": 0.005787037037037038,
+        "answers_that_are_right_counting_off_topic": 0.9577251953412943
+      },
+      "on_real": {
+        "answers_alone": 0.8811111111111112,
+        "right_when_it_answers": 0.9993769470404984,
+        "off_topic_wrongly_answered": 0.019696969696969695,
+        "answers_that_are_right_counting_off_topic": 0.9776819357127732
+      },
+      "on_real_range_95": {
+        "answers_alone": [
+          0.8555555555555556,
+          0.9038888888888889
+        ],
+        "right_when_it_answers": [
+          0.9980803363001061,
+          1.0
+        ],
+        "off_topic_wrongly_answered": [
+          0.013333333333333334,
+          0.02666666666666667
+        ],
+        "answers_that_are_right_counting_off_topic": [
+          0.970018333541467,
+          0.9846988865081795
+        ]
+      },
+      "by_seed": [
+        {
+          "seed": 0,
+          "threshold": 0.9540336728096008,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.2847222222222222,
+            "right_when_it_answers": 0.975609756097561,
+            "off_topic_wrongly_answered": 0.006944444444444444,
+            "answers_that_are_right_counting_off_topic": 0.9523809523809523
+          },
+          "on_real": {
+            "answers_alone": 0.9066666666666666,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.02,
+            "answers_that_are_right_counting_off_topic": 0.9784172661870504
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.7630000000000001,
+            0.9334166666666667
+          ]
+        },
+        {
+          "seed": 1,
+          "threshold": 0.9622525572776794,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.22916666666666666,
+            "right_when_it_answers": 0.9848484848484849,
+            "off_topic_wrongly_answered": 0.006944444444444444,
+            "answers_that_are_right_counting_off_topic": 0.9558823529411765
+          },
+          "on_real": {
+            "answers_alone": 0.8916666666666667,
+            "right_when_it_answers": 0.9981308411214953,
+            "off_topic_wrongly_answered": 0.026363636363636363,
+            "answers_that_are_right_counting_off_topic": 0.9694669087308135
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.7483333333333333,
+            0.9233333333333333
+          ]
+        },
+        {
+          "seed": 2,
+          "threshold": 0.9686871767044067,
+          "reached_target_on_invented": true,
+          "on_invented": {
+            "answers_alone": 0.19444444444444445,
+            "right_when_it_answers": 0.9821428571428571,
+            "off_topic_wrongly_answered": 0.003472222222222222,
+            "answers_that_are_right_counting_off_topic": 0.9649122807017544
+          },
+          "on_real": {
+            "answers_alone": 0.845,
+            "right_when_it_answers": 1.0,
+            "off_topic_wrongly_answered": 0.012727272727272728,
+            "answers_that_are_right_counting_off_topic": 0.9851616322204557
+          },
+          "answers_alone_if_the_invented_messages_were_redrawn": [
+            0.445,
+            0.9051666666666667
+          ]
+        }
+      ]
+    }
+  },
+  "invented_test_against_real_test": {
+    "small": {
+      "on_invented": 0.8881944444444445,
+      "on_real": 0.9233333333333333,
+      "difference": -0.03513888888888883,
+      "range_95": [
+        -0.07580625000000023,
+        0.0029465277777777107
+      ]
+    },
+    "fine": {
+      "on_invented": 0.9699074074074073,
+      "on_real": 0.9727777777777777,
+      "difference": -0.002870370370370412,
+      "range_95": [
+        -0.024583333333333186,
+        0.016944444444444318
+      ]
+    }
+  }
+}
