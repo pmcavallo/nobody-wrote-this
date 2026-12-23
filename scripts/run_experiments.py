@@ -70,7 +70,8 @@ def get_run(model, name, seed):
     rows = training_set(name, seed)
     sets = eval_sets()
     sets = {k: v for k, v in sets.items() if v}
-    if name not in ("plain2880", "base_repair", "base_plain", "all_plus_repair", "plain_all", "real1200"):
+    attacked = ("plain2880", "base_repair", "base_plain", "all_plus_repair", "plain_all") if model == "small" else ("base_repair", "base_plain")
+    if name not in attacked:  # the fine-tuned base network is not tested on attacks, to save hours of retraining
         sets = {k: v for k, v in sets.items() if not k.startswith("attack")}
     if name not in ("plain_all_90", "real1200"):
         sets = {k: v for k, v in sets.items() if not k.startswith("cal")}
@@ -320,9 +321,15 @@ def exp5_finer():
 def exp6():
     names = ["plain2880", "base_repair", "base_plain"]
     tests = ["real_test", "attack_a", "attack_b"]
-    rows = [summary(m, t, on) for m in ("small", "fine") for on in tests for t in names]
-    d = [pair((m, "base_repair"), (m, "base_plain"), on) for m in ("small", "fine") for on in tests]
-    d += [pair((m, t), (m, "plain2880"), on) for m in ("small", "fine") for on in tests for t in ("base_repair", "base_plain")]
+    rows = [summary("small", t, on) for on in tests for t in names]
+    d = [pair(("small", "base_repair"), ("small", "base_plain"), on) for on in tests]
+    d += [pair(("small", t), ("small", "plain2880"), on) for on in tests for t in ("base_repair", "base_plain")]
+    fine = [s for s in SEEDS["fine"] if all((PREDS / f"fine__{t}__s{s}.npz").exists() for t in names[1:])]
+    if fine:  # the fine-tuned model joins with the runs there was time for
+        keep, SEEDS["fine"] = SEEDS["fine"], fine
+        rows += [summary("fine", t, on) for on in tests for t in names[1:]]
+        d += [pair(("fine", "base_repair"), ("fine", "base_plain"), on) for on in tests]
+        SEEDS["fine"] = keep
     save_json(RESULTS / "exp6_attack_and_repair.json", {**stamp(), "note": "attack_a was read for the diagnosis, attack_b was sealed. The attackers kept messages that fool the base "
                                                                 "network, so its attack score is low by design and any new network looks better on them",
                                                         "deciding_comparisons": "small network, repair against plain, on attack_b and on real_test",

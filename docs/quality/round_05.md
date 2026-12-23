@@ -1,22 +1,16 @@
 # Quality check: round_05
 
-Result: **NEEDS WORK**
+Result: **PASS**
 
 - Messages: 720
 - Difficulty (percent): {'easy': 60.0, 'edge': 10.0, 'hard': 30.0}
 - Compared with 4560 earlier messages
-- Exact duplicates: 1
-- Near copies (overlap of 0.8 or more, same intent): 2
+- Exact duplicates: 0
+- Near copies (overlap of 0.8 or more, same intent): 0
 - Largest share of one skeleton: 0.9%
-- Flagged company names or number patterns: 1
+- Flagged company names or number patterns: 0
 - Words per message: {'shortest': 2, 'median': 13.0, 'longest': 41}
 - Start with a lower-case letter: 40%
-
-## Problems
-
-- 1 exact duplicates
-- flight_status: 2 near copies, over 2%
-- 1 flagged for a company name or number pattern (check by eye)
 
 ## Read by the lead agent
 

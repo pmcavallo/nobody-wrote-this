@@ -15,6 +15,13 @@
       "near_copies_of_the_sealed_attack": 0,
       "removed": 0
     },
+    "repair": {
+      "messages": 1440,
+      "exact_copies": 0,
+      "near_copies_only": 0,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 0
+    },
     "round_01": {
       "messages": 720,
       "exact_copies": 2,
@@ -37,6 +44,13 @@
       "removed": 0
     },
     "round_04": {
+      "messages": 720,
+      "exact_copies": 0,
+      "near_copies_only": 0,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 0
+    },
+    "round_05": {
       "messages": 720,
       "exact_copies": 0,
       "near_copies_only": 0,
