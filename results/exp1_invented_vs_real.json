@@ -1,27 +1,27 @@
 {
-  "plain_rounds": 4,
-  "run_at": "2026-12-22 23:12",
+  "plain_rounds": 12,
+  "run_at": "2026-12-23 02:36",
   "guessing": 0.08333333333333333,
   "invented": {
     "model": "small",
     "trained_on": "plain_all",
-    "n_train": 2876,
+    "n_train": 8635,
     "tested_on": "real_test",
     "n_test": 600,
     "seeds": 5,
-    "mean": 0.923,
+    "mean": 0.951,
     "by_seed": [
-      0.9216666666666666,
-      0.925,
-      0.9233333333333333,
-      0.9266666666666666,
-      0.9183333333333333
+      0.9533333333333334,
+      0.9483333333333334,
+      0.95,
+      0.9533333333333334,
+      0.95
     ],
-    "lowest_seed": 0.9183333333333333,
-    "highest_seed": 0.9266666666666666,
+    "lowest_seed": 0.9483333333333334,
+    "highest_seed": 0.9533333333333334,
     "range_95": [
-      0.9029999999999999,
-      0.9420000000000001
+      0.9346666666666666,
+      0.9659999999999999
     ]
   },
   "real_reference": {
@@ -47,17 +47,17 @@
     ]
   },
   "difference": {
-    "difference": -0.025999999999999995,
+    "difference": 0.0019999999999999987,
     "range_95": [
-      -0.047,
-      -0.004999999999999998
+      -0.016666666666666666,
+      0.021333333333333333
     ],
     "largest_seed_spread": 0.008333333333333415,
-    "verdict": "first is lower",
+    "verdict": "no clear difference",
     "first": "small on plain_all",
     "second": "small on real1200",
     "tested_on": "real_test",
-    "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    "every_seed_of_the_higher_beats_every_seed_of_the_lower": false
   },
   "reading": "strong",
   "same_size": {
@@ -99,7 +99,7 @@
   },
   "test_messages_that_copy_real_training": 18,
   "scores_without_them": {
-    "small on plain_all": 0.9206185567010309,
+    "small on plain_all": 0.9494845360824742,
     "small on real1200": 0.9474226804123711
   }
 }

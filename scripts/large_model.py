@@ -11,7 +11,7 @@ import sys
 import numpy as np
 
 import run_experiments as rx
-from common import LABELS, REAL, RESULTS, SEALED, boot_range, compare, load_real, read_jsonl, save_json, write_jsonl
+from common import LABELS, REAL, RESULTS, SEALED, boot_range, compare, load_json, load_real, read_jsonl, save_json, write_jsonl
 
 PARTS = 6
 
@@ -19,15 +19,19 @@ PARTS = 6
 def split():
     order = list(range(600))
     random.Random(8).shuffle(order)
+    # random ids: the row number would give away the label, because the source file is sorted by intent
+    ids = random.Random(9).sample(range(1000, 10000), 600)
+    save_json(SEALED / "large_model_ids.json", {str(ids[i]): i for i in range(600)})
     rows = load_real("test")
     for p in range(PARTS):
-        write_jsonl(REAL / "large_model" / f"part_{p + 1}.jsonl", [{"n": i, "text": rows[i]["text"]} for i in order[p::PARTS]])
+        write_jsonl(REAL / "large_model_2" / f"part_{p + 1}.jsonl", [{"n": ids[i], "text": rows[i]["text"]} for i in order[p::PARTS]])
     print("parts written:", PARTS)
 
 
 def score():
     rows = load_real("test")
-    given = {r["n"]: r["label"] for p in range(PARTS) for r in read_jsonl(REAL / "large_model" / f"labels_{p + 1}.jsonl")}
+    row = load_json(SEALED / "large_model_ids.json")
+    given = {row[str(r["n"])]: r["label"] for p in range(PARTS) for r in read_jsonl(REAL / "large_model_2" / f"labels_{p + 1}.jsonl")}
     assert sorted(given) == list(range(600)), "every message needs exactly one label"
     assert set(given.values()) <= set(LABELS), set(given.values()) - set(LABELS)
     right = np.array([given[i] == r["intent"] for i, r in enumerate(rows)], dtype=float)

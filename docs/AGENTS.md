@@ -14,6 +14,7 @@ flowchart TD
     A -->|first set| D[Diagnosis agent: names the weak spots]
     A -->|second set, sealed| X[Final attack test]
     D --> W2[Repair writers] --> C
+    R --> LB[Labelers: a large model reads the messages, no training]
     R --> V[Independent reviewers: fresh each time]
     X --> V
     V -->|findings| L
@@ -27,7 +28,18 @@ flowchart TD
 | Attackers | 240 messages each to fool the small network | The attack brief and the network to try messages on | The same, plus each other's messages |
 | Diagnosis | Name at most eight weaknesses | The errors of the first attack set | The same, plus the second attack set |
 | Repair writers | Messages aimed at those weaknesses | The weakness list and their cards | The same, plus both attack sets |
+| Label checker | Read all 240 sealed attack messages and say whether each label is right | The sealed set | Everything else. It reported counts and ids, no text |
+| Labelers | Label the 600 real messages without training (Experiment 8) | The messages with random ids and the list of topics | The right answers |
 | Reviewers | Find what is wrong | The whole folder and one page of instructions | Earlier reviews, before forming their own view |
+
+## What the reviewers changed
+
+- **The most striking result was wrong.** The first drafts said a handover threshold chosen on invented data is unpredictable. A reviewer showed that our own rounding caused it.
+- **The headline hid the sizes.** Invented data matched real data only with more messages. A reviewer asked for the comparison at equal size.
+- **A tie that was not a tie.** Scripted messages did as well as written ones on clean requests. A reviewer tried trickier wording, and the script fell far behind.
+- **A sealed set that was not sealed.** Before any attack message existed, a reviewer noticed that our own check script would have printed them.
+
+Two of these came from reviewers who had not read the earlier reviews. A labeler also caught a mistake: the message numbers in Experiment 8 hinted at the answers, so the labeling was done again. Every finding and what happened to it is in the [review log](reviews/REVIEW-LOG.md).
 
 ## Limits of this setup
 

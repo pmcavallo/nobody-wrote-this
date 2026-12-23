@@ -6,8 +6,11 @@
 
 | Set | Folder | Messages | Labels |
 |---|---|---|---|
-| Plain rounds 1 to 4 | `data/invented/round_01` to `round_04` | 2,880 | the 12 intents |
+| Plain rounds 1 to 12 | `data/invented/round_01` to `round_12` | 8,640 | the 12 intents |
 | Off-topic | `data/invented/off_topic` | 720 | `off_topic`: half close to travel and food, half far from it |
+| Attack, first set | `data/invented/attack_a` | 240 | the 12 intents. Written to fool the small network. Never used for training |
+| Attack, sealed set | `data/sealed/attack_b` | 240 | the same. Sealed until the end |
+| Repair | `data/invented/repair` | 1,440 | the 12 intents. Aimed at the weaknesses in `docs/WEAKNESSES.md` |
 | Templates | `data/templates` | 2,880 | the 12 intents. Made by a script on purpose |
 
 Each line has `id`, `text`, `intent`, `difficulty` and `round`. The 12 intents are balanced in every set except the off-topic one, which has a single label.
@@ -28,7 +31,7 @@ Difficulty in the plain rounds: 60% easy (the intent is obvious), 30% hard (uses
 - At most 2% near copies inside an intent (word overlap of 0.8 or more).
 - No sentence skeleton over 2% of an intent, once places, names, dates and numbers are blanked.
 - No real company from a short blocklist, no email addresses, phone numbers or long numbers.
-- Every invented message is compared with the real ones used in this project. Exact and near copies stay in the files but are left out of training. Their ids are in `data/excluded_ids.json`, and the counts are in `results/leak_check.json`. So far: 4 plain messages and 14 templates.
+- Every invented message is compared with the real ones used in this project. Exact and near copies stay in the files but are left out of training. Their ids are in `data/excluded_ids.json`, and the counts are in `results/leak_check.json`. In all: 5 of 8,640 plain messages and 14 of 2,880 templates. None of the repair, off-topic or sealed attack messages was a copy of a real one.
 
 ## Known problems
 
