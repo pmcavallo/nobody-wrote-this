@@ -1,0 +1,150 @@
+{
+  "plain_rounds": 4,
+  "run_at": "2026-12-22 23:56",
+  "scores": [
+    {
+      "model": "small",
+      "trained_on": "plain_all",
+      "n_train": 2876,
+      "tested_on": "real_test",
+      "n_test": 600,
+      "seeds": 5,
+      "mean": 0.923,
+      "by_seed": [
+        0.9216666666666666,
+        0.925,
+        0.9233333333333333,
+        0.9266666666666666,
+        0.9183333333333333
+      ],
+      "lowest_seed": 0.9183333333333333,
+      "highest_seed": 0.9266666666666666,
+      "range_95": [
+        0.9029999999999999,
+        0.9420000000000001
+      ]
+    },
+    {
+      "model": "small",
+      "trained_on": "real1200",
+      "n_train": 1200,
+      "tested_on": "real_test",
+      "n_test": 600,
+      "seeds": 5,
+      "mean": 0.9490000000000001,
+      "by_seed": [
+        0.945,
+        0.9533333333333334,
+        0.95,
+        0.9483333333333334,
+        0.9483333333333334
+      ],
+      "lowest_seed": 0.945,
+      "highest_seed": 0.9533333333333334,
+      "range_95": [
+        0.9316666666666666,
+        0.965
+      ]
+    },
+    {
+      "model": "fine",
+      "trained_on": "plain_all",
+      "n_train": 2876,
+      "tested_on": "real_test",
+      "n_test": 600,
+      "seeds": 3,
+      "mean": 0.9750000000000001,
+      "by_seed": [
+        0.98,
+        0.9666666666666667,
+        0.9783333333333334
+      ],
+      "lowest_seed": 0.9666666666666667,
+      "highest_seed": 0.98,
+      "range_95": [
+        0.9633333333333334,
+        0.985
+      ]
+    },
+    {
+      "model": "fine",
+      "trained_on": "real1200",
+      "n_train": 1200,
+      "tested_on": "real_test",
+      "n_test": 600,
+      "seeds": 3,
+      "mean": 0.9822222222222222,
+      "by_seed": [
+        0.9866666666666667,
+        0.9766666666666667,
+        0.9833333333333333
+      ],
+      "lowest_seed": 0.9766666666666667,
+      "highest_seed": 0.9866666666666667,
+      "range_95": [
+        0.9722222222222221,
+        0.991111111111111
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "difference": 0.05199999999999999,
+      "range_95": [
+        0.03333333333333333,
+        0.07155555555555557
+      ],
+      "largest_seed_spread": 0.013333333333333308,
+      "verdict": "first is higher",
+      "first": "fine on plain_all",
+      "second": "small on plain_all",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    },
+    {
+      "difference": 0.03322222222222222,
+      "range_95": [
+        0.01811111111111111,
+        0.049222222222222216
+      ],
+      "largest_seed_spread": 0.010000000000000009,
+      "verdict": "first is higher",
+      "first": "fine on real1200",
+      "second": "small on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    },
+    {
+      "difference": -0.007222222222222224,
+      "range_95": [
+        -0.018333333333333333,
+        0.0033333333333333327
+      ],
+      "largest_seed_spread": 0.013333333333333308,
+      "verdict": "no clear difference",
+      "first": "fine on plain_all",
+      "second": "fine on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": false
+    },
+    {
+      "difference": 0.025999999999999995,
+      "range_95": [
+        0.008666666666666668,
+        0.04388888888888889
+      ],
+      "largest_seed_spread": 0.013333333333333308,
+      "verdict": "first is higher",
+      "first": "fine on plain_all",
+      "second": "small on real1200",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    }
+  ],
+  "reading": "strong",
+  "test_messages_that_copy_real_training": 18,
+  "scores_without_them": {
+    "fine on plain_all": 0.9753722794959908,
+    "fine on real1200": 0.981672394043528
+  }
+}

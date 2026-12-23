@@ -11,3 +11,5 @@
 | 21:58 | Round 4 and the off-topic set written and checked. The base is complete: 2,880 plain and 720 off-topic | Tune on invented messages, then Stage 2 experiments |
 | 22:57 | Agents page, data card draft and number checker written. Tuning is slower than planned: about 12 minutes per fine-tuning trial | Speed up fine-tuning without changing the method, then Stage 2 experiments |
 | 23:12 | Settings frozen and committed | Stage 2 experiments |
+| 23:30 | Experiments 1 and 7 done. First real score at 23:10, after the settings were committed | Experiments 2 to 5 (fine-tuning), documents |
+| 00:10 (Dec 23) | Experiment 2 done | Experiments 4, 5, 3 running, documents |
