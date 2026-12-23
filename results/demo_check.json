@@ -1,7 +1,14 @@
 {
-  "plain_rounds": 4,
-  "run_at": "2026-12-23 02:15",
+  "plain_rounds": 12,
+  "run_at": "2026-12-23 04:37",
   "messages": 50,
-  "largest_difference_from_python": 3.6187603447146444e-07,
+  "largest_difference_from_python": 1.9873843903894794e-07,
+  "slider_start": 99.98,
+  "at_that_setting": {
+    "answers_alone": 0.6416666666666667,
+    "right_when_it_answers": 1.0,
+    "off_topic_wrongly_answered": 0.05909090909090909,
+    "answers_that_are_right_counting_off_topic": 0.9156756756756758
+  },
   "same": true
 }

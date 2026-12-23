@@ -428,8 +428,8 @@ def exp7():
 
 def extra():
     """Everything invented together, repair included. Not the main number."""
-    rows = [summary(m, "all_plus_repair") for m in ("small", "fine")]
-    d = [pair((m, "all_plus_repair"), (m, "plain_all")) for m in ("small", "fine")]
+    rows = [summary("small", t, on) for on in ("real_test", "attack_b") for t in ("plain_all", "all_plus_repair")]
+    d = [pair(("small", "all_plus_repair"), ("small", "plain_all"), on) for on in ("real_test", "attack_b")]
     save_json(RESULTS / "extra_all_plus_repair.json", {**stamp(), "scores": rows, "differences": d})
     show("Everything invented", rows + d)
 

@@ -1,0 +1,122 @@
+{
+  "plain_rounds": 12,
+  "run_at": "2026-12-23 04:35",
+  "scores": [
+    {
+      "model": "small",
+      "trained_on": "plain_all",
+      "n_train": 8635,
+      "tested_on": "real_test",
+      "n_test": 600,
+      "seeds": 5,
+      "mean": 0.951,
+      "by_seed": [
+        0.9533333333333334,
+        0.9483333333333334,
+        0.95,
+        0.9533333333333334,
+        0.95
+      ],
+      "lowest_seed": 0.9483333333333334,
+      "highest_seed": 0.9533333333333334,
+      "range_95": [
+        0.9346666666666666,
+        0.9659999999999999
+      ]
+    },
+    {
+      "model": "small",
+      "trained_on": "all_plus_repair",
+      "n_train": 10075,
+      "tested_on": "real_test",
+      "n_test": 600,
+      "seeds": 5,
+      "mean": 0.954,
+      "by_seed": [
+        0.9566666666666667,
+        0.9566666666666667,
+        0.95,
+        0.955,
+        0.9516666666666667
+      ],
+      "lowest_seed": 0.95,
+      "highest_seed": 0.9566666666666667,
+      "range_95": [
+        0.9376666666666668,
+        0.9693333333333332
+      ]
+    },
+    {
+      "model": "small",
+      "trained_on": "plain_all",
+      "n_train": 8635,
+      "tested_on": "attack_b",
+      "n_test": 240,
+      "seeds": 5,
+      "mean": 0.6808333333333334,
+      "by_seed": [
+        0.6916666666666667,
+        0.6833333333333333,
+        0.6833333333333333,
+        0.6833333333333333,
+        0.6625
+      ],
+      "lowest_seed": 0.6625,
+      "highest_seed": 0.6916666666666667,
+      "range_95": [
+        0.6266666666666666,
+        0.7341666666666666
+      ]
+    },
+    {
+      "model": "small",
+      "trained_on": "all_plus_repair",
+      "n_train": 10075,
+      "tested_on": "attack_b",
+      "n_test": 240,
+      "seeds": 5,
+      "mean": 0.7308333333333333,
+      "by_seed": [
+        0.7291666666666666,
+        0.7416666666666667,
+        0.725,
+        0.7208333333333333,
+        0.7375
+      ],
+      "lowest_seed": 0.7208333333333333,
+      "highest_seed": 0.7416666666666667,
+      "range_95": [
+        0.6766666666666666,
+        0.7808333333333333
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "difference": 0.0030000000000000005,
+      "range_95": [
+        -0.004666666666666668,
+        0.011333333333333332
+      ],
+      "largest_seed_spread": 0.00666666666666671,
+      "verdict": "no clear difference",
+      "first": "small on all_plus_repair",
+      "second": "small on plain_all",
+      "tested_on": "real_test",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": false
+    },
+    {
+      "difference": 0.05,
+      "range_95": [
+        0.0225,
+        0.08
+      ],
+      "largest_seed_spread": 0.029166666666666674,
+      "verdict": "first is higher",
+      "first": "small on all_plus_repair",
+      "second": "small on plain_all",
+      "tested_on": "attack_b",
+      "every_seed_of_the_higher_beats_every_seed_of_the_lower": true
+    }
+  ]
+}

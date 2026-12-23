@@ -1,0 +1,40 @@
+{
+  "plain_rounds": 12,
+  "run_at": "2026-12-23 04:35",
+  "right": 0.995,
+  "range_95": [
+    0.9883333333333333,
+    1.0
+  ],
+  "messages": 600,
+  "note": "The dataset is public since 2019, so the large model may have seen it.",
+  "against": {
+    "fine on plain_all": {
+      "difference": 0.01777777777777778,
+      "range_95": [
+        0.009444444444444445,
+        0.027222222222222228
+      ],
+      "largest_seed_spread": 0.008333333333333304,
+      "verdict": "first is higher"
+    },
+    "fine on real1200": {
+      "difference": 0.01277777777777778,
+      "range_95": [
+        0.004444444444444445,
+        0.02277777777777778
+      ],
+      "largest_seed_spread": 0.010000000000000009,
+      "verdict": "first is higher"
+    },
+    "small on plain_all": {
+      "difference": 0.044,
+      "range_95": [
+        0.029666666666666668,
+        0.05966666666666666
+      ],
+      "largest_seed_spread": 0.0050000000000000044,
+      "verdict": "first is higher"
+    }
+  }
+}

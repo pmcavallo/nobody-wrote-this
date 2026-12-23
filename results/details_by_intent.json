@@ -1,0 +1,236 @@
+{
+  "plain_rounds": 12,
+  "run_at": "2026-12-23 04:36",
+  "small on plain_all": {
+    "right_by_intent": {
+      "book_flight": 0.984,
+      "flight_status": 0.976,
+      "lost_luggage": 0.988,
+      "carry_on": 0.98,
+      "car_rental": 0.98,
+      "book_hotel": 0.904,
+      "travel_suggestion": 0.88,
+      "travel_alert": 1.0,
+      "restaurant_reservation": 0.876,
+      "cancel_reservation": 0.892,
+      "confirm_reservation": 0.952,
+      "restaurant_reviews": 1.0
+    },
+    "most_common_mistakes": [
+      {
+        "true": "cancel_reservation",
+        "guessed": "confirm_reservation",
+        "per_seed": 4.4
+      },
+      {
+        "true": "restaurant_reservation",
+        "guessed": "confirm_reservation",
+        "per_seed": 3.8
+      },
+      {
+        "true": "travel_suggestion",
+        "guessed": "travel_alert",
+        "per_seed": 3.0
+      },
+      {
+        "true": "book_hotel",
+        "guessed": "restaurant_reservation",
+        "per_seed": 2.8
+      },
+      {
+        "true": "travel_suggestion",
+        "guessed": "restaurant_reviews",
+        "per_seed": 2.0
+      },
+      {
+        "true": "book_hotel",
+        "guessed": "restaurant_reviews",
+        "per_seed": 1.4
+      },
+      {
+        "true": "confirm_reservation",
+        "guessed": "restaurant_reservation",
+        "per_seed": 1.4
+      },
+      {
+        "true": "flight_status",
+        "guessed": "travel_alert",
+        "per_seed": 1.0
+      }
+    ]
+  },
+  "small on real1200": {
+    "right_by_intent": {
+      "book_flight": 0.964,
+      "flight_status": 1.0,
+      "lost_luggage": 0.996,
+      "carry_on": 0.984,
+      "car_rental": 0.964,
+      "book_hotel": 0.9,
+      "travel_suggestion": 0.944,
+      "travel_alert": 0.924,
+      "restaurant_reservation": 0.924,
+      "cancel_reservation": 0.952,
+      "confirm_reservation": 0.916,
+      "restaurant_reviews": 0.92
+    },
+    "most_common_mistakes": [
+      {
+        "true": "book_hotel",
+        "guessed": "car_rental",
+        "per_seed": 3.6
+      },
+      {
+        "true": "confirm_reservation",
+        "guessed": "cancel_reservation",
+        "per_seed": 3.4
+      },
+      {
+        "true": "restaurant_reviews",
+        "guessed": "restaurant_reservation",
+        "per_seed": 2.0
+      },
+      {
+        "true": "car_rental",
+        "guessed": "book_hotel",
+        "per_seed": 1.8
+      },
+      {
+        "true": "travel_suggestion",
+        "guessed": "lost_luggage",
+        "per_seed": 1.6
+      },
+      {
+        "true": "book_hotel",
+        "guessed": "restaurant_reservation",
+        "per_seed": 1.4
+      },
+      {
+        "true": "travel_alert",
+        "guessed": "travel_suggestion",
+        "per_seed": 1.4
+      },
+      {
+        "true": "travel_suggestion",
+        "guessed": "travel_alert",
+        "per_seed": 1.2
+      }
+    ]
+  },
+  "fine on plain_all": {
+    "right_by_intent": {
+      "book_flight": 0.9666666666666667,
+      "flight_status": 1.0,
+      "lost_luggage": 0.9866666666666667,
+      "carry_on": 0.96,
+      "car_rental": 1.0,
+      "book_hotel": 0.96,
+      "travel_suggestion": 0.9733333333333334,
+      "travel_alert": 1.0,
+      "restaurant_reservation": 0.8933333333333333,
+      "cancel_reservation": 1.0,
+      "confirm_reservation": 1.0,
+      "restaurant_reviews": 0.9866666666666667
+    },
+    "most_common_mistakes": [
+      {
+        "true": "restaurant_reservation",
+        "guessed": "confirm_reservation",
+        "per_seed": 3.0
+      },
+      {
+        "true": "book_hotel",
+        "guessed": "restaurant_reservation",
+        "per_seed": 2.0
+      },
+      {
+        "true": "carry_on",
+        "guessed": "travel_alert",
+        "per_seed": 1.6666666666666667
+      },
+      {
+        "true": "book_flight",
+        "guessed": "car_rental",
+        "per_seed": 1.0
+      },
+      {
+        "true": "travel_suggestion",
+        "guessed": "restaurant_reviews",
+        "per_seed": 1.0
+      },
+      {
+        "true": "restaurant_reservation",
+        "guessed": "carry_on",
+        "per_seed": 1.0
+      },
+      {
+        "true": "restaurant_reservation",
+        "guessed": "book_hotel",
+        "per_seed": 1.0
+      },
+      {
+        "true": "book_flight",
+        "guessed": "flight_status",
+        "per_seed": 0.6666666666666666
+      }
+    ]
+  },
+  "fine on real1200": {
+    "right_by_intent": {
+      "book_flight": 1.0,
+      "flight_status": 1.0,
+      "lost_luggage": 1.0,
+      "carry_on": 0.98,
+      "car_rental": 1.0,
+      "book_hotel": 1.0,
+      "travel_suggestion": 0.9933333333333333,
+      "travel_alert": 0.9933333333333333,
+      "restaurant_reservation": 0.8933333333333333,
+      "cancel_reservation": 0.9533333333333334,
+      "confirm_reservation": 1.0,
+      "restaurant_reviews": 0.9733333333333334
+    },
+    "most_common_mistakes": [
+      {
+        "true": "restaurant_reservation",
+        "guessed": "confirm_reservation",
+        "per_seed": 2.3333333333333335
+      },
+      {
+        "true": "cancel_reservation",
+        "guessed": "restaurant_reservation",
+        "per_seed": 2.3333333333333335
+      },
+      {
+        "true": "restaurant_reservation",
+        "guessed": "cancel_reservation",
+        "per_seed": 1.3333333333333333
+      },
+      {
+        "true": "restaurant_reviews",
+        "guessed": "cancel_reservation",
+        "per_seed": 1.3333333333333333
+      },
+      {
+        "true": "restaurant_reservation",
+        "guessed": "restaurant_reviews",
+        "per_seed": 1.0
+      },
+      {
+        "true": "carry_on",
+        "guessed": "restaurant_reviews",
+        "per_seed": 0.6666666666666666
+      },
+      {
+        "true": "carry_on",
+        "guessed": "travel_suggestion",
+        "per_seed": 0.3333333333333333
+      },
+      {
+        "true": "travel_suggestion",
+        "guessed": "car_rental",
+        "per_seed": 0.3333333333333333
+      }
+    ]
+  }
+}

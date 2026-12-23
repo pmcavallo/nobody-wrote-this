@@ -88,25 +88,27 @@ def size_curve():
 
 def handover_chart():
     planned, finer = load_json(RESULTS / "exp5_handover.json")["models"], load_json(RESULTS / "exp5b_finer_threshold.json")["models"]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 5), sharey=True)
+    key = "answers_that_are_right_counting_off_topic"
     for ax, m in zip(axes, ("small", "fine")):
-        for y, d, col in ((1, planned, GRAY), (0, finer, INVENTED)):
-            r = d[f"{m} on plain_all_90"]
-            alone = [100 * run["on_real"]["answers_alone"] for run in r["by_seed"]]
-            ax.plot([min(alone), max(alone)], [y, y], color=col, lw=2, alpha=0.6)
-            ax.plot(alone, [y] * len(alone), "o", ms=11, color=col, mec="white", mew=1.5, zorder=4)
-            ax.text(min(np.mean(alone), 74), y + 0.2, f"{pct(r['on_real']['answers_that_are_right_counting_off_topic'])} right overall", ha="center", fontsize=11, fontweight="bold")
-        ax.set(xlim=(0, 100), ylim=(-0.5, 1.6), xlabel="Real travel requests answered alone (%)")
+        for x, (d, trained, col) in enumerate(((planned, "plain_all_90", GRAY), (finer, "plain_all_90", INVENTED), (finer, "real1200", REAL))):
+            r = d[f"{m} on {trained}"]
+            v, (lo, hi) = 100 * r["on_real"][key], [100 * q for q in r["on_real_range_95"][key]]
+            ax.bar(x, v, width=0.62, color=col)
+            ax.errorbar(x, v, yerr=[[v - lo], [hi - v]], color=INK, lw=1.4, capsize=4)
+            ax.text(x, 101.5, pct(v / 100), ha="center", fontweight="bold")
+            ax.text(x, 4, f"answers\n{100 * r['on_real']['answers_alone']:.0f}% alone", ha="center", color="white", fontsize=10.5, fontweight="bold")
+        ax.axhline(95, color=INK, lw=1.2, ls="--")
+        ax.set_xticks(range(3), ["Invented,\nplanned rule", "Invented,\nfiner rule", "Real,\nfiner rule"], fontsize=10.5)
+        ax.set_ylim(0, 110)
+        ax.set_yticks(range(0, 101, 20))
         ax.text(0, 1.03, NAME[m], transform=ax.transAxes, fontweight="bold")
-        ax.grid(axis="x", color="#eceef1")
-        ax.tick_params(axis="y", length=0)
-    axes[0].set_yticks([1, 0], ["Threshold in steps\nof 0.01 (planned)", "Threshold at any\nvalue (added later)"])
-    a = [100 * run["on_real"]["answers_alone"] for run in planned["fine on plain_all_90"]["by_seed"]]
-    b = [100 * run["on_real"]["answers_alone"] for run in finer["fine on plain_all_90"]["by_seed"]]
-    fig.suptitle(f"Rounding the threshold spread the fine-tuned runs from {min(a):.0f}% to {max(a):.0f}%.\nWithout rounding they land between {min(b):.0f}% and {max(b):.0f}%",
-                 x=0.01, ha="left", fontweight="bold", fontsize=15)
+        ax.tick_params(axis="x", length=0)
+    axes[0].set_ylabel("Right when it answers,\noff-topic included (%)")
+    a, b = (finer[f"{m} on plain_all_90"]["on_real"][key] for m in ("small", "fine"))
+    fig.suptitle(f"A handover rule tuned on invented messages misses its 95% goal on real ones.\nA finer rule, added later, gets to {pct(a)} and {pct(b)}", x=0.01, ha="left", fontweight="bold", fontsize=15)
     fig.tight_layout(rect=(0, 0.05, 1, 0.99))
-    save(fig, "handover.png", "Dots: training runs. Goal: 95% right overall, with half the traffic off topic and off-topic answers counted as wrong.")
+    save(fig, "handover.png", "Dashed line: the goal. Under each bar: what the model was trained on. Half the traffic is off topic, and any answer to it counts as wrong.")
 
 
 def repair_chart():
