@@ -161,3 +161,20 @@ Changes are in the commit "Answer Review C-3". The review is closed. No reviewer
 | 7 "5% to 6%" is too broad | Low | adopted | Limited to the models trained on all invented messages |
 | 8 Loose labels | Low | declined | Message text is frozen since the first real score. The data card names them |
 | 9 Author email | Low | adopted | Question 1 in the push checklist |
+
+## Review D (Dec 23, one reviewer, after the README and demo were reworked)
+
+| Finding | Severity | Decision | What changed |
+|---|---|---|---|
+| 1 The "yes" rests on the model that had read human English | Medium | adopted | The opening says that model knew English from human writing |
+| 2 "Outside check" against "no outside person" | Medium | adopted in part | Now "a separate check with its own code". Who did it is a question for Paulo |
+| 3 The 4.7 points had no caveat | Medium | adopted | Finding 1 leads with 2.9 and says that 4.7 varied with the messages drawn |
+| 4 One-letter words missing where the tie is repeated | Medium | adopted | Added to the table row in the validation report and to playbook step 4 |
+| 5 What "right" counts in the handover finding | Medium | adopted | Said in finding 2 |
+| 6 Two names for one model | Low | adopted | "Fine-tuned" added to the table header |
+| 7 Steps out of order | Low | adopted in part | Step 3 says the predictions were saved first and that the same 600 messages tested every version. The order of the steps stays |
+| 8 "Without them" is loose | Low | adopted | "With as many ordinary ones" |
+| 9 The demo leaves out when the rule was added | Low | adopted | Said on the page and in decision 32 |
+| 10 `LICENSE` does not state the limit | Low | adopted in part | `data/README.md` now covers the messages wherever they appear. `LICENSE` stays plain MIT, as Paulo decided |
+
+This review is closed. No second reviewer checked these changes.

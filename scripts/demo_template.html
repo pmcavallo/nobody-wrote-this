@@ -108,7 +108,7 @@ if(typeof document!=="undefined"){
   const buttons=MODES.map(m=>{const b=document.createElement("button");b.type="button";b.textContent=m.name;b.onclick=()=>{mode=m;cut=m.cut;$("th").value=toSlider(cut);show()};$("modes").append(b);return b});
   function setting(){
     buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(MODES[i]===mode)));
-    $("thtext").textContent=cut===0?"It answers every message, however unsure it is.":"It answers only when it is at least "+(mode?+(100*cut).toFixed(3)+"%":pct(cut))+" sure."+(mode?" This setting was chosen on invented messages alone.":"");
+    $("thtext").textContent=cut===0?"It answers every message, however unsure it is.":"It answers only when it is at least "+(mode?+(100*cut).toFixed(3)+"%":pct(cut))+" sure."+(mode?" This setting was chosen on invented messages alone, with a rule we added after seeing real scores.":"");
     $("tested").hidden=!mode;$("stats").replaceChildren();
     if(!mode)return;
     for(const [n,t] of mode.stats){const d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");b.textContent=n;s.textContent=t;d.append(b,s);$("stats").append(d)}
