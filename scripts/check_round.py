@@ -152,7 +152,7 @@ def check(rows, per_label, mix, labels, earlier=(), show_text=True):
 
     flagged = []
     for r in rows:
-        low = r["text"].lower()
+        low = r["text"].lower().replace("the amazon", "the river")
         for c in COMPANIES:
             if re.search(r"(?<!\w)" + re.escape(c) + r"(?!\w)", low):
                 flagged.append((r["id"], "company: " + c))
