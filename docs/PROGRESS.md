@@ -22,3 +22,4 @@
 | 05:19 | Review C done and closed (three reviewers), all findings answered | Final checks, clean clone, handoff |
 | 05:27 | Final checks passed: tests, notebook, clean clone, scans, no remote. Handoff and checklist written | Nothing. Waiting for the green light |
 | 08:07 | Shorter README, one-letter word check, demo with three settings, `data/README.md`, new author address, Review D answered, final checks passed again | Nothing. Waiting for the green light |
+| 11:45 | Credit made accurate in the README and the agents page. Roadmap added | Tests and privacy scans again |

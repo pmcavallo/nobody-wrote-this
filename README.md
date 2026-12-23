@@ -31,7 +31,7 @@ For this task, mostly yes: a model that already knew English from human writing,
 4. Other agents attacked the small network, named its weak spots and wrote messages to repair them.
 5. Fresh agents tried to prove the work wrong. Every finding is in the [review log](docs/reviews/REVIEW-LOG.md).
 
-For more, read the [validation report](docs/VALIDATION-REPORT.md) and [the plan with our predictions](docs/PLAN.md).
+For more, read the [validation report](docs/VALIDATION-REPORT.md), [the plan with our predictions](docs/PLAN.md) and [the roadmap](docs/ROADMAP.md).
 
 ## Run it
 
