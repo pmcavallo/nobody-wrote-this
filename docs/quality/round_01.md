@@ -20,3 +20,5 @@ r01-book_flight-056, r01-book_flight-028, r01-flight_status-054, r01-flight_stat
 Rewritten by hand by the lead agent: `r01-confirm_reservation-043`, `r01-confirm_reservation-028` and `r01-restaurant_reviews-026` (label not certain enough), `r01-book_flight-053` (repeated sentence shape), and after Review A `r01-travel_alert-014`, `-036`, `-046`, `r01-restaurant_reservation-030` and `r01-restaurant_reviews-022` (label not certain enough, or did not stand on its own).
 
 Review A read all 720. It found no sign of a script, but the hard messages lean on two moves ("X is done, now Y" and waving another intent away). The writer brief was changed from round 2 on.
+
+After the second review: `r01-travel_alert-004`, `r01-travel_alert-051`, `r01-restaurant_reviews-049`, `r01-car_rental-041`.

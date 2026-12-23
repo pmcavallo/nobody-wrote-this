@@ -15,3 +15,5 @@ Written by the lead agent during the night, newest last. Each entry says what wa
 11. **Cards for rounds 2 to 12 were made again after Review A**, before any score of a model trained on invented data. The first version used the same 60 kinds of people in every batch. Now there are about 120, and one place in three has no particular person. Round 1 keeps its original cards.
 12. **One fine-tuned run on this laptop takes about 5 to 6 minutes for 2,880 messages**, far below the 40-minute cap, so the fine-tuned model gets 3 seeds everywhere.
 13. **Sealed files stay out of git until the last message is written.** `data/sealed/` is on the ignore list until then.
+14. **Agents are kept apart by instruction, not by locks.** Writers, attackers and the diagnosis agent work in the same folder as the real data, the sealed files and the results. Every prompt names those as off limits. Nothing technical stops an agent from opening them.
+15. **The demo has one extra rule.** If it knows none of the words, it always hands over. The tested model does not have that rule, so the test numbers do not include it.

@@ -29,6 +29,10 @@ def main():
         counts[name] = {"messages": len(rows), "exact_copies": int(exact.sum()), "near_copies_only": int((near & ~exact).sum()),
                         "near_copies_of_the_sealed_attack": int(attack.sum()), "removed": int(bad_rows.sum())}
         ids += [r["id"] for r, bad in zip(rows, bad_rows) if bad]
+    if sealed:
+        near = overlap_matrix(sealed, real).max(1) >= NEAR_COPY
+        counts["attack_b (sealed)"] = {"messages": len(sealed), "exact_copies": int(sum(flat(t) in real_flat for t in sealed)),
+                                       "exact_or_near_copies": int(near.sum())}
     save_json(ROOT / "data" / "excluded_ids.json", {"why": "exact or near copy of a real message or of a sealed attack message", "ids": ids})
     save_json(RESULTS / "leak_check.json", {"compared_with_real_messages": len(real), "sets": counts, "removed_in_total": len(ids)})
     for name, c in counts.items():

@@ -76,6 +76,8 @@ def main(mode):
             if b"\0" not in data[:4000]:
                 found += [(f"{path} ({sha[:8]})", n, why) for n, why in scan_text(data.decode("utf-8", "replace"), private)]
         messages = git("log", "--all", "--format=%H%n%B")
+        for who in sorted(set(git("log", "--all", "--format=%an <%ae>%n%cn <%ce>").splitlines())):
+            print("PUBLISHED WITH EVERY COMMIT, for the owner to accept or change:", re.sub(r"<(.).*@(.*)>", r"<\1...@\2>", who))
         found += [("commit messages", n, why) for n, why in scan_text(messages, private)]
     else:
         names = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z") if mode == "--staged" else git("ls-files", "-z")

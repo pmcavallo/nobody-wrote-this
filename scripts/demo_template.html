@@ -91,7 +91,7 @@ if(typeof document!=="undefined"){
     v.className=sure?"go":"stop";v.replaceChildren();
     const s=document.createElement("strong"),d=document.createElement("span");
     s.textContent=sure?"You want to "+NAMES[top[0][1]]+".":"Let me get a person.";
-    d.textContent=known===0?"It has never seen any of these words.":sure?"It is "+Math.round(top[0][0]*100)+"% sure, so it answers alone.":"Its best guess is only "+Math.round(top[0][0]*100)+"% sure, so it hands over.";
+    d.textContent=known===0?"It has never seen any of these words, so this page always hands over.":sure?"It is "+Math.round(top[0][0]*100)+"% sure, so it answers alone.":"Its best guess is only "+Math.round(top[0][0]*100)+"% sure, so it hands over.";
     v.append(s,d);bars.className=sure?"":"stopped";
     for(const [q,i] of top){
       const r=document.createElement("div");r.className="row";

@@ -137,6 +137,8 @@ def stamp():
 
 def tune():
     """Settings are chosen on invented messages only: train on 90%, score on the held-out 10%."""
+    if SETTINGS.exists():
+        sys.exit("The settings are frozen. results/settings.json already exists.")
     kept, held = tuning_split()
     y = truth(held)
     trials = {"small": [], "fine": []}
@@ -194,8 +196,9 @@ def exp3():
     names = ["plain120", "plain720", "plain2880"] + (["plain_all"] if last_round() > 4 else [])
     rows = [summary(m, t) for m in ("small", "fine") for t in names]
     d = [pair((m, b), (m, a)) for m in ("small", "fine") for a, b in zip(names, names[1:])]
-    save_json(RESULTS / "exp3_how_many.json", {**stamp(), "scores": rows, "each_step": d})
-    show("Experiment 3", rows + d)
+    cross = pair(("fine", "plain720"), ("small", names[-1]))
+    save_json(RESULTS / "exp3_how_many.json", {**stamp(), "scores": rows, "each_step": d, "fine_on_720_against_small_on_most": cross})
+    show("Experiment 3", rows + d + [cross])
 
 
 def exp4():
@@ -230,7 +233,7 @@ def exp5():
     out = {**stamp(), "target": TARGET, "calibration_travel": len(ycal), "calibration_off_topic": len(ev["cal_off"]),
            "real_test": len(y), "real_off_topic": len(ev["real_off"]), "models": {}}
     rng = np.random.default_rng(0)
-    picks = [(rng.integers(0, len(y), len(y)), rng.integers(0, len(ev["real_off"]), len(ev["real_off"]))) for _ in range(2000)]
+    picks = [(rng.integers(0, len(y), len(y)), rng.integers(0, len(ev["real_off"]), len(ev["real_off"]))) for _ in range(10000)]
     for model, name in (("small", "plain_all_90"), ("fine", "plain_all_90"), ("small", "real1200"), ("fine", "real1200")):
         seeds, curves, arrays = [], [], []
         for s in SEEDS[model]:
@@ -270,8 +273,9 @@ def exp6():
     tests = ["real_test", "attack_a", "attack_b"]
     rows = [summary(m, t, on) for m in ("small", "fine") for on in tests for t in names]
     d = [pair((m, "base_repair"), (m, "base_plain"), on) for m in ("small", "fine") for on in tests]
-    d += [pair((m, "base_repair"), (m, "plain2880"), on) for m in ("small", "fine") for on in tests]
-    save_json(RESULTS / "exp6_attack_and_repair.json", {**stamp(), "note": "attack_a was read for the diagnosis, attack_b was sealed",
+    d += [pair((m, t), (m, "plain2880"), on) for m in ("small", "fine") for on in tests for t in ("base_repair", "base_plain")]
+    save_json(RESULTS / "exp6_attack_and_repair.json", {**stamp(), "note": "attack_a was read for the diagnosis, attack_b was sealed. The attackers kept messages that fool the base "
+                                                                "network, so its attack score is low by design and any new network looks better on them",
                                                         "deciding_comparisons": "small network, repair against plain, on attack_b and on real_test",
                                                         "scores": rows, "differences": d})
     show("Experiment 6", rows + d)
@@ -333,6 +337,14 @@ def extra():
     show("Everything invented", rows + d)
 
 
+def attacker_net():
+    """The network the attackers may try messages on: the base, seed 0."""
+    rows = training_set("plain2880")
+    path = RESULTS.parent / "models" / "small_base.npz"
+    train.SmallNet(0).fit(texts(rows), [r["intent"] for r in rows]).save(path)
+    print("saved models/small_base.npz, trained on", len(rows))
+
+
 def details():
     if not OPENED.exists():
         sys.exit("Details stay sealed until all writing is finished.")
@@ -350,10 +362,12 @@ def details():
 
 
 STAGE2 = [exp1, exp2, exp3, exp4, exp5, exp7]
-COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp5, exp6, exp7, extra, details)} | {"stage2": STAGE2, "stage3": [exp6]}
+COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp5, exp6, exp7, extra, attacker_net, details)} | {"stage2": STAGE2, "stage3": [exp6]}
 
 if __name__ == "__main__":
     leak_check.main()  # always first, so no copy of a real message can slip into training
     for word in sys.argv[1:] or ["stage2"]:
+        if word != "tune" and not SETTINGS.exists():
+            sys.exit("Choose the settings first: python scripts/run_experiments.py tune")
         for f in COMMANDS[word]:
             f()

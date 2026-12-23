@@ -16,7 +16,7 @@ Rules:
 How to use the card:
 - Each of the 60 slots gives a difficulty, a kind of person, a mood, a length and a typing habit. Follow the difficulty exactly. Treat the rest as a sketch of a person, not as words to put in the message. Most people never say who they are or how they feel, so do not announce it.
 - Many real requests are ordinary and have no story. Keep plenty of them plain.
-- Messages must stand on their own. A reader who does not know the label must be able to tell what is wanted.
+- Messages must stand on their own. A reader who does not know the label must be able to tell what is wanted. If a message only describes a problem, the problem itself must name the thing: the table, the bag, the flight, the room.
 - Hard messages: do not lean on "X is done, now Y" or on waving another intent away ("I don't need a flight, I need..."). Use each of these at most twice in a batch. Better ways: other-intent words that belong naturally to the situation, a place or thing that suggests another intent, a request in the middle of other news.
 - Do not start more than three messages in a batch as if in the middle of a conversation.
 - "No particular person" means a plain request, the kind anyone would type.

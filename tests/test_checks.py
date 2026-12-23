@@ -113,11 +113,16 @@ def test_a_gap_smaller_than_seed_luck_is_not_clear():
 def test_threshold_and_settings_use_different_messages(monkeypatch):
     import assemble
     rows = [row(i, f"m{i}", intent) for intent in LABELS for i in range(50)]
-    monkeypatch.setattr(assemble, "load_rounds", lambda rounds: rows)
+    monkeypatch.setattr(assemble, "load_rounds", lambda rounds, keep_excluded=False: rows)
     monkeypatch.setattr(assemble, "last_round", lambda: 4)
     tune, (kept, cal) = assemble.tuning_split()[1], assemble.threshold_split()
     ids = lambda rs: {r["id"] for r in rs}
     assert len(tune) == len(cal) == 60 and not ids(tune) & ids(cal) and not ids(kept) & ids(cal)
+    # leaving a few messages out later must not move anything between the parts
+    gone = {rows[i]["id"] for i in (3, 77, 200, 311)}
+    monkeypatch.setattr(assemble, "load_rounds", lambda rounds, keep_excluded=False: rows if keep_excluded else [r for r in rows if r["id"] not in gone])
+    assert ids(assemble.tuning_split()[1]) == ids(tune) - gone
+    assert ids(assemble.threshold_split()[1]) == ids(cal) - gone
 
 
 def test_scan_blocks_private_patterns():

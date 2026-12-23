@@ -44,16 +44,19 @@ def hold_out(rows, share=0.1, seed=HOLD_OUT_SEED):
 
 
 def tuning_split():
-    """Rounds 1 to 4: 90% to train and 10% to choose the settings."""
-    return hold_out(load_rounds(range(1, 5)), seed=TUNE_SEED)
+    """Rounds 1 to 4: 90% to train and 10% to choose the settings. Drawn before any message is left out, so it never moves."""
+    held = {r["id"] for r in hold_out(load_rounds(range(1, 5), keep_excluded=True), seed=TUNE_SEED)[1]}
+    rows = load_rounds(range(1, 5))
+    return [r for r in rows if r["id"] not in held], [r for r in rows if r["id"] in held]
 
 
 def threshold_split():
     """All plain rounds: 90% to train and 10% to choose the threshold. No message that chose the settings is in the 10%."""
     rows = load_rounds(range(1, last_round() + 1))
-    used = {r["id"] for r in tuning_split()[1]}
-    share = 0.1 * len(rows) / (len(rows) - len(used))
-    held = {r["id"] for r in hold_out([r for r in rows if r["id"] not in used], share)[1]}
+    everything = load_rounds(range(1, last_round() + 1), keep_excluded=True)
+    used = {r["id"] for r in hold_out(load_rounds(range(1, 5), keep_excluded=True), seed=TUNE_SEED)[1]}
+    share = 0.1 * len(everything) / (len(everything) - len(used))
+    held = {r["id"] for r in hold_out([r for r in everything if r["id"] not in used], share)[1]}
     return [r for r in rows if r["id"] not in held], [r for r in rows if r["id"] in held]
 
 

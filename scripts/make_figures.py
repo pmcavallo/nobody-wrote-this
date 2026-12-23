@@ -77,8 +77,9 @@ def size_curve():
     axes[0].set(ylim=(20, 103), ylabel="Right on real messages (%)")
     axes[0].grid(axis="y", color="#eceef1"), axes[1].grid(axis="y", color="#eceef1")
     a, b = first_last["small"][-1], first_last["fine"][1]
+    word = {"first is higher": "beat", "first is lower": "do worse than", "no clear difference": "do about as well as"}[d["fine_on_720_against_small_on_most"]["verdict"]]
     fig.suptitle(f"{b['n_train']:,} invented messages with a model that knows English ({pct(b['mean'])})\n"
-                 f"{'beat' if b['mean'] > a['mean'] else 'do not beat'} {a['n_train']:,} with a small network ({pct(a['mean'])})",
+                 f"{word} {a['n_train']:,} with a small network ({pct(a['mean'])})",
                  x=0.01, ha="left", fontweight="bold", fontsize=15)
     fig.tight_layout(rect=(0, 0.04, 1, 0.99))
     save(fig, "size_curve.png", "Vertical lines: 95% range. The horizontal scale is stretched for small sizes (log scale).")
@@ -104,8 +105,10 @@ def handover_chart():
         ax.grid(axis="y", color="#eceef1")
     axes[0].set_ylabel("Share of real messages (%)")
     axes[1].legend(loc="lower left", frameon=True, framealpha=1, edgecolor="#e2e4e8", fontsize=10)
-    kept = d["fine on plain_all_90"]["on_real"]["answers_that_are_right_counting_off_topic"]
-    fig.suptitle(f"Asked for 95% right on invented messages, the fine-tuned model\ndelivers {pct(kept)} on real ones once off-topic answers count as wrong", x=0.01, ha="left", fontweight="bold", fontsize=15)
+    best = d["fine on plain_all_90"]
+    key = "answers_that_are_right_counting_off_topic"
+    goal = "95% right" if best["reached_target_on_every_seed"] else pct(best["on_invented"][key]) + " right"
+    fig.suptitle(f"The fine-tuned model was {goal} on invented messages, and {pct(best['on_real'][key])}\non real ones, when any off-topic answer counts as wrong", x=0.01, ha="left", fontweight="bold", fontsize=15)
     fig.tight_layout(rect=(0, 0.04, 1, 0.99))
     save(fig, "handover.png", "Trained on invented messages. Black line: average threshold, chosen on invented messages only.")
 
@@ -135,7 +138,7 @@ def repair_chart():
         return f"no clear difference {where}" if x["verdict"] == "no clear difference" else f"{abs(100 * x['difference']):.1f} points {'better' if x['difference'] > 0 else 'worse'} {where}"
     fig.suptitle(f"Repair against the same amount of plain data:\n{say(diff['attack_b'], 'on new attacks')}, {say(diff['real_test'], 'on real people')}", x=0.01, ha="left", fontweight="bold", fontsize=15)
     fig.tight_layout(rect=(0, 0.04, 1, 0.99))
-    save(fig, "attack_and_repair.png", "Black lines: 95% range. Numbers under the bars: training messages.")
+    save(fig, "attack_and_repair.png", "Black lines: 95% range. Under the bars: training messages. Attackers aimed at the base network, so its attack score is low by design.")
 
 
 def label_chart():
