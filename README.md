@@ -10,7 +10,7 @@ For this task, mostly yes: a model that already knew English from human writing,
 | 1,200 invented messages | 90.2% | 95.3% |
 | 1,200 real messages | 94.9% | 98.2% |
 
-*All invented data is synthetic, written by Claude. "Real" means written by paid crowd workers, not live customers. Every score is on 600 real messages.*
+*All invented data is synthetic, written by Claude. "Real" means written by paid crowd workers, not live customers. Scores are on 600 real messages.*
 
 **The invented messages are not published, because we cannot control how they would be used.** So nobody else can retrain the models that learned from them.
 
@@ -18,7 +18,7 @@ For this task, mostly yes: a model that already knew English from human writing,
 
 ![The demo hands over to a person](docs/figures/demo_hands_over.png)
 
-**Try it:** download [the demo](docs/index.html) and double-click it. Then read the [one-page playbook](docs/PLAYBOOK.md).
+**Try it:** [the demo](https://pmcavallo.github.io/nobody-wrote-this/) runs in your browser, and nothing you type is sent anywhere. Next: the [one-page playbook](docs/PLAYBOOK.md).
 
 ## Four findings
 
@@ -33,13 +33,13 @@ For this task, mostly yes: a model that already knew English from human writing,
 2. Two models learned from them: a small network that counts words, and DistilBERT, which already knew English.
 3. We saved our predictions before these models met the 600 real messages, which then tested every version.
 4. Other agents attacked the small network, named its weak spots and wrote messages to repair them.
-5. Fresh agents tried to prove the work wrong: see the [review log](docs/reviews/REVIEW-LOG.md).
+5. Fresh agents tried to prove the work wrong ([review log](docs/reviews/REVIEW-LOG.md)).
 
-See the [validation report](docs/VALIDATION-REPORT.md), [plan and predictions](docs/PLAN.md) and [roadmap](docs/ROADMAP.md).
+More: [validation report](docs/VALIDATION-REPORT.md), [plan and predictions](docs/PLAN.md), [roadmap](docs/ROADMAP.md).
 
 ## What you can do here
 
-1. **Open the demo**, above.
+1. **[Open the demo](https://pmcavallo.github.io/nobody-wrote-this/).**
 2. **Check the main table.** It downloads the public test messages and recounts our saved answers. Needs Python 3.12.
 
 ```
