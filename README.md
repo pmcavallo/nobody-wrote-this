@@ -10,9 +10,9 @@ For this task, mostly yes: a model that already knew English from human writing,
 | 1,200 invented messages | 90.2% | 95.3% |
 | 1,200 real messages | 94.9% | 98.2% |
 
-*All invented data is synthetic, written by Claude. "Real" means written by paid crowd workers, not by live customers. Every score is on 600 real messages.*
+*All invented data is synthetic, written by Claude. "Real" means written by paid crowd workers, not live customers. Every score is on 600 real messages.*
 
-**The invented messages are not published, because we cannot control how they would be used.** So nobody else can retrain the models from this repo.
+**The invented messages are not published, because we cannot control how they would be used.** So nobody else can retrain the models.
 
 ![Main comparison](docs/figures/main_comparison.png)
 
@@ -33,7 +33,7 @@ For this task, mostly yes: a model that already knew English from human writing,
 2. Two models learned from them: a small network that counts words, and DistilBERT, which already knew English.
 3. We saved our predictions before these models met the 600 real messages, which then tested every version.
 4. Other agents attacked the small network, named its weak spots and wrote messages to repair them.
-5. Fresh agents tried to prove the work wrong. Every finding is in the [review log](docs/reviews/REVIEW-LOG.md).
+5. Fresh agents tried to prove the work wrong: see the [review log](docs/reviews/REVIEW-LOG.md).
 
 See the [validation report](docs/VALIDATION-REPORT.md), [plan and predictions](docs/PLAN.md) and [roadmap](docs/ROADMAP.md).
 
@@ -49,13 +49,13 @@ pip install numpy scikit-learn
 python scripts/check_scores.py
 ```
 
-3. **Read [the notebook](notebooks/Nobody_Wrote_This.ipynb).** It explains each step, with saved results. It is not meant to be run.
+3. **Read [the notebook](notebooks/Nobody_Wrote_This.ipynb).** It is for reading, not for running.
 
 ## Limits
 
 - **One easy task.** Twelve clear topics, short messages, English only.
 - **The AI may have seen the test.** The real messages have been public since 2019. We cannot rule out influence.
-- **Crowd workers are not customers.** No live traffic was tested.
+- **Crowd workers are not customers.**
 - **The small network's score depends on a detail.** Without one-letter words such as "I", it gets 92.0% after invented messages and 95.2% after real ones, a clear gap. We checked this after seeing real scores.
 - **You can check the scores, not repeat the training.**
 - **The same AI wrote, built and reviewed this.** It shares its own blind spots. No outside person has reviewed the project.
