@@ -1,0 +1,184 @@
+{
+  "plain_rounds": 4,
+  "run_at": "2026-12-22 23:00",
+  "trained_on": 2588,
+  "scored_on_held_out_invented": 288,
+  "trials": {
+    "small": [
+      {
+        "lr": 0.001,
+        "epochs": 30,
+        "dropout": 0.0,
+        "passes_run": 30,
+        "accuracy": 0.8912037037037037,
+        "loss": 0.3493999242782593
+      },
+      {
+        "lr": 0.001,
+        "epochs": 30,
+        "dropout": 0.3,
+        "passes_run": 30,
+        "accuracy": 0.8912037037037037,
+        "loss": 0.3425086438655853
+      },
+      {
+        "lr": 0.001,
+        "epochs": 30,
+        "dropout": 0.5,
+        "passes_run": 30,
+        "accuracy": 0.8900462962962963,
+        "loss": 0.340751975774765
+      },
+      {
+        "lr": 0.001,
+        "epochs": 60,
+        "dropout": 0.0,
+        "passes_run": 60,
+        "accuracy": 0.888888888888889,
+        "loss": 0.33017322421073914
+      },
+      {
+        "lr": 0.001,
+        "epochs": 60,
+        "dropout": 0.3,
+        "passes_run": 60,
+        "accuracy": 0.8877314814814815,
+        "loss": 0.3271012604236603
+      },
+      {
+        "lr": 0.001,
+        "epochs": 60,
+        "dropout": 0.5,
+        "passes_run": 60,
+        "accuracy": 0.886574074074074,
+        "loss": 0.32397177815437317
+      },
+      {
+        "lr": 0.001,
+        "epochs": 120,
+        "dropout": 0.0,
+        "passes_run": 120,
+        "accuracy": 0.8842592592592592,
+        "loss": 0.33722078800201416
+      },
+      {
+        "lr": 0.001,
+        "epochs": 120,
+        "dropout": 0.3,
+        "passes_run": 120,
+        "accuracy": 0.8831018518518517,
+        "loss": 0.34858521819114685
+      },
+      {
+        "lr": 0.001,
+        "epochs": 120,
+        "dropout": 0.5,
+        "passes_run": 120,
+        "accuracy": 0.8807870370370369,
+        "loss": 0.3606482446193695
+      },
+      {
+        "lr": 0.003,
+        "epochs": 30,
+        "dropout": 0.0,
+        "passes_run": 30,
+        "accuracy": 0.8842592592592592,
+        "loss": 0.3260919749736786
+      },
+      {
+        "lr": 0.003,
+        "epochs": 30,
+        "dropout": 0.3,
+        "passes_run": 30,
+        "accuracy": 0.8900462962962963,
+        "loss": 0.3231712877750397
+      },
+      {
+        "lr": 0.003,
+        "epochs": 30,
+        "dropout": 0.5,
+        "passes_run": 30,
+        "accuracy": 0.8923611111111112,
+        "loss": 0.3188278377056122
+      },
+      {
+        "lr": 0.003,
+        "epochs": 60,
+        "dropout": 0.0,
+        "passes_run": 60,
+        "accuracy": 0.8807870370370369,
+        "loss": 0.33976444602012634
+      },
+      {
+        "lr": 0.003,
+        "epochs": 60,
+        "dropout": 0.3,
+        "passes_run": 60,
+        "accuracy": 0.8831018518518517,
+        "loss": 0.34653306007385254
+      },
+      {
+        "lr": 0.003,
+        "epochs": 60,
+        "dropout": 0.5,
+        "passes_run": 60,
+        "accuracy": 0.8865740740740741,
+        "loss": 0.3654707372188568
+      },
+      {
+        "lr": 0.003,
+        "epochs": 120,
+        "dropout": 0.0,
+        "passes_run": 120,
+        "accuracy": 0.8784722222222223,
+        "loss": 0.36905503273010254
+      },
+      {
+        "lr": 0.003,
+        "epochs": 120,
+        "dropout": 0.3,
+        "passes_run": 120,
+        "accuracy": 0.8819444444444443,
+        "loss": 0.396687388420105
+      },
+      {
+        "lr": 0.003,
+        "epochs": 120,
+        "dropout": 0.5,
+        "passes_run": 120,
+        "accuracy": 0.8819444444444445,
+        "loss": 0.44904184341430664
+      }
+    ],
+    "fine": [
+      {
+        "lr": 3e-05,
+        "epochs": 3,
+        "passes_run": 3,
+        "accuracy": 0.9201388888888888,
+        "loss": 0.4961243271827698
+      },
+      {
+        "lr": 3e-05,
+        "epochs": 5,
+        "passes_run": 5,
+        "accuracy": 0.9618055555555556,
+        "loss": 0.20169013738632202
+      },
+      {
+        "lr": 5e-05,
+        "epochs": 3,
+        "passes_run": 3,
+        "accuracy": 0.9513888888888888,
+        "loss": 0.23411154747009277
+      },
+      {
+        "lr": 5e-05,
+        "epochs": 5,
+        "passes_run": 5,
+        "accuracy": 0.9722222222222222,
+        "loss": 0.15304245054721832
+      }
+    ]
+  }
+}

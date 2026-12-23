@@ -1,0 +1,11 @@
+{
+  "small": {
+    "lr": 0.003,
+    "epochs": 30,
+    "dropout": 0.5
+  },
+  "fine": {
+    "lr": 5e-05,
+    "epochs": 5
+  }
+}
