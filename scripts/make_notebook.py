@@ -84,7 +84,7 @@ print(f"{len(training):,} to learn from, {len(hidden):,} hidden")
 md("""
 ## 3. Turn words into numbers
 
-A network cannot read. So we count words and pairs of words. Each message becomes a long row of numbers, almost all of them zero. Rare words count more than common ones.
+A network cannot read. So we count words and pairs of words. Each message becomes a long row of numbers, almost all of them zero. Rare words count more than common ones. You can skip the code.
 """)
 code('''
 counter = TfidfVectorizer(ngram_range=(1, 2), max_features=6000, sublinear_tf=True, token_pattern=r"(?u)\\b\\w+\\b")
@@ -195,6 +195,8 @@ answers = sure >= how_sure
 print(f"It answers {answers.float().mean():.0%} of the real travel messages by itself")
 print(f"When it answers, it is right {right[answers].float().mean():.0%} of the time")
 print(f"It wrongly answers {(sure_off >= how_sure).float().mean():.0%} of the messages about something else")
+wrong_off = (sure_off >= how_sure).float().mean()
+print(f"If half of all messages are about something else, {right[answers].sum() / (answers.sum() + wrong_off * len(real)):.0%} of its answers are right. The goal in this project was 95%")
 
 steps = np.append(np.arange(0, 1, 0.02), [0.99, 0.999])
 plt.figure(figsize=(8, 3.8))

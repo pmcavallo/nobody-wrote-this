@@ -125,3 +125,19 @@ Changes are in the commit "Answer Review C-1".
 | 7 Every small-network run was a little higher | Low | adopted | Said in the README and playbook |
 | 8 The two attack sets are relatives | Low | adopted | Said in the README, playbook and validation report |
 | 9 Author email, and 8,640 in no results file | Low | adopted | The email is question 1 in the push checklist. The total is saved |
+
+## Review C, reviewer 2 (Stage 3)
+
+Changes are in the commit "Answer Review C-2".
+
+| Finding | Severity | Decision | What changed |
+|---|---|---|---|
+| H1 The handover finding reversed between two versions | High | adopted | 97.3% and then 91.8% in the first screen, section 5, playbook, validation report and drafts. The lesson is now "you cannot tell without real messages, check after every retraining". The gap between real and invented is saved in `results/exp5b_finer_threshold.json` |
+| H2 Playbook step 1 rests on the wrong evidence | High | adopted | Rewritten: the invented test was roughly right about accuracy. Reported in the README and validation report too |
+| M1 "Trickier wording" is the wrong name for that test | Medium | adopted | Now "more messages from our own AI writers", with the bias and the 55.5% next to it |
+| M2 Few answers behind the rows trained on real messages | Medium | adopted | Counts given. "Too close to call" is used both ways |
+| M3 More plain data also helps against attacks | Medium | adopted | 68.1% and 73.1% reported |
+| M4 The notebook leaves out the 95% measure | Medium | adopted | Fourth line printed and added to the exercise |
+| L1 to L5, L7 Wording | Low | adopted | As suggested |
+| L6 Portfolio text too long | Low | adopted | Shortened |
+| L8 Author email | Low | adopted | Question 1 in the push checklist |

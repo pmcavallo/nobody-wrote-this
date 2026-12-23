@@ -1,6 +1,6 @@
 {
   "plain_rounds": 12,
-  "run_at": "2026-12-23 04:31",
+  "run_at": "2026-12-23 05:06",
   "note": "Not planned. Added after an independent reviewer showed that the 0.01 steps of the planned rule caused most of the swing between runs.",
   "models": {
     "small on plain_all_90": {
@@ -141,6 +141,20 @@
             0.7033333333333334
           ]
         }
+      ],
+      "real_minus_invented": {
+        "difference": -0.03340857334245184,
+        "range_95": [
+          -0.05699645331354043,
+          -0.008170432877629316
+        ]
+      },
+      "invented_messages_answered_by_run": [
+        424,
+        429,
+        433,
+        415,
+        438
       ]
     },
     "fine on plain_all_90": {
@@ -239,6 +253,18 @@
             0.8916666666666667
           ]
         }
+      ],
+      "real_minus_invented": {
+        "difference": -0.006334220783234756,
+        "range_95": [
+          -0.02458189359098319,
+          0.010594857062929654
+        ]
+      },
+      "invented_messages_answered_by_run": [
+        623,
+        625,
+        612
       ]
     },
     "small on real1200": {
@@ -379,6 +405,20 @@
             0.675
           ]
         }
+      ],
+      "real_minus_invented": {
+        "difference": 0.025492327687697824,
+        "range_95": [
+          -0.01744907782208591,
+          0.09928648543780164
+        ]
+      },
+      "invented_messages_answered_by_run": [
+        40,
+        41,
+        36,
+        33,
+        26
       ]
     },
     "fine on real1200": {
@@ -477,6 +517,18 @@
             0.895
           ]
         }
+      ],
+      "real_minus_invented": {
+        "difference": 0.03136786093929145,
+        "range_95": [
+          -0.001293316349471409,
+          0.0699999339474197
+        ]
+      },
+      "invented_messages_answered_by_run": [
+        147,
+        129,
+        48
       ]
     }
   },

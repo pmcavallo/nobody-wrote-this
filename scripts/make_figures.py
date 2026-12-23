@@ -108,7 +108,7 @@ def handover_chart():
         ax.tick_params(axis="x", length=0)
     axes[0].set_ylabel("Right when it answers,\noff-topic included (%)")
     a, b = (finer[f"{m} on plain_all_90"]["on_real"][key] for m in ("small", "fine"))
-    fig.suptitle(f"The finer handover rule passed its 95% goal on invented messages.\nOn real ones it gave {pct(a)} and {pct(b)}", x=0.01, ha="left", fontweight="bold", fontsize=15)
+    fig.suptitle(f"At full size, the finer handover rule passed its 95% goal\non invented messages. On real ones it gave {pct(a)} and {pct(b)}", x=0.01, ha="left", fontweight="bold", fontsize=15)
     fig.tight_layout(rect=(0, 0.05, 1, 0.99))
     save(fig, "handover.png", "Dashed line: the goal. Half the traffic is off topic, and any answer to it counts as wrong. Rule chosen on invented messages.")
 

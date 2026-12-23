@@ -287,13 +287,14 @@ def exp5_finer():
     picks = [(rng.integers(0, nr, nr), rng.integers(0, no, no)) for _ in range(2000)]
     out = {**stamp(), "note": "Not planned. Added after an independent reviewer showed that the 0.01 steps of the planned rule caused most of the swing between runs.", "models": {}}
     for model, name in (("small", "plain_all_90"), ("fine", "plain_all_90"), ("small", "real1200"), ("fine", "real1200")):
-        seeds, arrays = [], []
+        seeds, arrays, cal = [], [], []
         for s in SEEDS[model]:
             r = get_run(model, name, s)
             ccal, rcal, ocal = r["cal_travel"].max(1), r["cal_travel"].argmax(1) == ycal, r["cal_off"].max(1)
             t, reached = choose_threshold(ccal, rcal, ocal, np.unique(np.r_[ccal, ocal]))
             conf, right, coff = r["real_test"].max(1), r["real_test"].argmax(1) == y, r["real_off"].max(1)
             arrays.append((conf, right, coff, t))
+            cal.append((ccal, rcal, ocal))
             again = []  # how much does the choice move with other invented messages of the same kind?
             for _ in range(200):
                 i, j = rng.integers(0, nc, nc), rng.integers(0, nk, nk)
@@ -307,6 +308,13 @@ def exp5_finer():
         m = {"reached_target_on_every_seed": all(s["reached_target_on_invented"] for s in seeds),
              **{w: {k: float(np.nanmean([s[w][k] for s in seeds])) for k in keys} for w in ("on_invented", "on_real")},
              "on_real_range_95": {k: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] for k, v in boots.items()}, "by_seed": seeds}
+        key, r2, gap = "answers_that_are_right_counting_off_topic", np.random.default_rng(1), []
+        for i, j in picks:
+            a, b = r2.integers(0, nc, nc), r2.integers(0, nk, nk)
+            gap.append(np.nanmean([handover_scores(c[i], rt[i], o[j], t)[key] - handover_scores(cc[a], rc[a], oc[b], t)[key] for (c, rt, o, t), (cc, rc, oc) in zip(arrays, cal)]))
+        m["real_minus_invented"] = {"difference": m["on_real"][key] - m["on_invented"][key], "range_95": [float(np.percentile(gap, 2.5)), float(np.percentile(gap, 97.5))]}
+        m["invented_messages_answered_by_run"] = [int((cc >= t).sum()) for (_, _, _, t), (cc, _, _) in zip(arrays, cal)]
+        print("   real minus invented", m["real_minus_invented"], "answered", m["invented_messages_answered_by_run"])
         out["models"][f"{model} on {name}"] = m
         print(f"Finer threshold  {model} on {name}: reached {m['reached_target_on_every_seed']}", {k: round(v, 3) for k, v in m["on_real"].items()})
         for s in seeds:
