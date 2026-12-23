@@ -1,0 +1,343 @@
+"""Run the experiments. Every number in the README, notebook and reports comes from here.
+
+python scripts/run_experiments.py tune            choose settings on invented messages only
+python scripts/run_experiments.py exp1 exp2 ...   run some experiments
+python scripts/run_experiments.py stage2          1, 2, 3, 4, 5 and 7
+python scripts/run_experiments.py stage3          6
+python scripts/run_experiments.py details         by intent and confusion (only after all writing is finished)
+
+Predictions are kept in data/sealed/preds, so a model is trained once and reused.
+Until all writing is finished this prints overall scores only.
+"""
+import hashlib
+import json
+import random
+import sys
+import time
+
+import numpy as np
+
+import train
+from assemble import calibration, hold_out, last_round, training_set
+from common import (LABEL_ID, LABELS, RESULTS, SEALED, boot_range, compare, load_json, load_real,
+                    load_rounds, load_set, save_json)
+
+SEEDS = {"small": [0, 1, 2, 3, 4], "fine": [0, 1, 2]}
+PREDS = SEALED / "preds"
+OPENED = SEALED / "WRITING-FINISHED.txt"
+TARGET = 0.95
+GRID = np.round(np.arange(0, 1.0, 0.01), 2)
+SETTINGS = RESULTS / "settings.json"
+if SETTINGS.exists():
+    train.SMALL.update(load_json(SETTINGS)["small"])
+    train.FINE.update(load_json(SETTINGS)["fine"])
+
+
+def texts(rows):
+    return [r["text"] for r in rows]
+
+
+def canonical(name):
+    n = last_round()
+    return {("plain_all", 4): "plain2880", ("base_plain", 6): "plain_all"}.get((name, n), name)
+
+
+def fingerprint(model, rows, seed, evals):
+    cfg = train.SMALL if model == "small" else train.FINE
+    body = json.dumps([cfg, seed, [(r["text"], r["intent"]) for r in rows]] + [(k, texts(v)) for k, v in sorted(evals.items())])
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
+_EVALS = {}
+
+
+def eval_sets():
+    if not _EVALS:
+        _EVALS.update({"real_test": load_real("test"), "real_off": load_real("off_topic")})
+        travel, off = calibration()
+        _EVALS.update({"cal_travel": travel, "cal_off": off})
+        for name in ("attack_a", "attack_b"):
+            rows = load_set(name)
+            if rows:
+                _EVALS[name] = rows
+    return _EVALS
+
+
+def get_run(model, name, seed):
+    """Train one model (or reuse it) and return its probabilities on every test set."""
+    name = canonical(name)
+    rows = training_set(name, seed)
+    sets = eval_sets()
+    sets = {k: v for k, v in sets.items() if v}
+    if name not in ("plain2880", "base_repair", "base_plain", "all_plus_repair", "plain_all", "real1200"):
+        sets = {k: v for k, v in sets.items() if not k.startswith("attack")}
+    if name not in ("plain_all_90", "real1200"):
+        sets = {k: v for k, v in sets.items() if not k.startswith("cal")}
+    key = fingerprint(model, rows, seed, sets)
+    path = PREDS / f"{model}__{name}__s{seed}.npz"
+    if path.exists():
+        z = np.load(path)
+        if str(z["key"]) == key:
+            return {k: z[k] for k in sets} | {"n_train": int(z["n_train"])}
+    t = time.time()
+    m = train.MODELS[model](seed).fit(texts(rows), [r["intent"] for r in rows])
+    out = {k: m.proba(texts(v)).astype(np.float32) for k, v in sets.items()}
+    PREDS.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, key=key, n_train=len(rows), seconds=time.time() - t, **out)
+    print(f"  trained {model} on {name} ({len(rows)} messages, seed {seed}) in {time.time() - t:.0f} s", flush=True)
+    return out | {"n_train": len(rows)}
+
+
+def truth(rows):
+    return np.array([LABEL_ID.get(r["intent"], -1) for r in rows])
+
+
+def correct(model, name, on="real_test"):
+    """One row per seed, one column per test message, 1 if right."""
+    y = truth(eval_sets()[on])
+    runs = [get_run(model, name, s) for s in SEEDS[model]]
+    return np.array([r[on].argmax(1) == y for r in runs]).astype(float), runs[0]["n_train"]
+
+
+def summary(model, name, on="real_test"):
+    c, n = correct(model, name, on)
+    by_seed = c.mean(1)
+    return {"model": model, "trained_on": name, "n_train": n, "tested_on": on, "n_test": c.shape[1], "seeds": len(c),
+            "mean": float(by_seed.mean()), "by_seed": [float(x) for x in by_seed],
+            "lowest_seed": float(by_seed.min()), "highest_seed": float(by_seed.max()), "range_95": boot_range(c.mean(0))}
+
+
+def pair(a, b, on="real_test"):
+    ca, cb = correct(*a, on)[0], correct(*b, on)[0]
+    out = compare(ca.mean(0), cb.mean(0))
+    out.update({"first": " on ".join(a), "second": " on ".join(b), "tested_on": on,
+                "every_seed_of_the_higher_beats_every_seed_of_the_lower":
+                    bool(ca.mean(1).min() > cb.mean(1).max() or cb.mean(1).min() > ca.mean(1).max())})
+    return out
+
+
+def reading(score):
+    return "strong" if score >= 0.85 else "useful" if score >= 0.75 else "weak"
+
+
+def show(title, rows):
+    print(title)
+    for r in rows:
+        if "mean" in r:
+            print(f"  {r['model']:5} on {r['trained_on']:15} n={r['n_train']:<6} {r['tested_on']}: {r['mean']:.1%}  "
+                  f"95% range {r['range_95'][0]:.1%} to {r['range_95'][1]:.1%}  seeds {r['lowest_seed']:.1%} to {r['highest_seed']:.1%}")
+        else:
+            print(f"  {r['first']} minus {r['second']}: {r['difference']:+.1%} ({r['range_95'][0]:+.1%} to {r['range_95'][1]:+.1%}) {r['verdict']}")
+
+
+def stamp():
+    return {"plain_rounds": last_round(), "run_at": time.strftime("%Y-%m-%d %H:%M")}
+
+
+def tune():
+    """Settings are chosen on invented messages only: train on 90%, score on the held-out 10%."""
+    kept, held = hold_out(load_rounds(range(1, last_round() + 1)))
+    y = truth(held)
+    trials = {"small": [], "fine": []}
+    for lr in (0.001, 0.003):
+        for epochs in (15, 30, 60):
+            for dropout in (0.0, 0.3, 0.5):
+                acc, loss = [], []
+                for seed in (0, 1, 2):
+                    p = train.SmallNet(seed, lr=lr, epochs=epochs, dropout=dropout).fit(texts(kept), [r["intent"] for r in kept]).proba(texts(held))
+                    acc.append((p.argmax(1) == y).mean())
+                    loss.append(-np.log(p[np.arange(len(y)), y] + 1e-9).mean())
+                trials["small"].append({"lr": lr, "epochs": epochs, "dropout": dropout, "accuracy": float(np.mean(acc)), "loss": float(np.mean(loss))})
+    for lr in (3e-5, 5e-5):
+        for epochs in (3, 5):
+            p = train.FineTuned(0, lr=lr, epochs=epochs).fit(texts(kept), [r["intent"] for r in kept]).proba(texts(held))
+            trials["fine"].append({"lr": lr, "epochs": epochs, "accuracy": float((p.argmax(1) == y).mean()),
+                                   "loss": float(-np.log(p[np.arange(len(y)), y] + 1e-9).mean())})
+            print("  ", trials["fine"][-1], flush=True)
+    best = {k: max(v, key=lambda t: (round(t["accuracy"], 3), -t["loss"])) for k, v in trials.items()}
+    save_json(RESULTS / "tuning.json", {**stamp(), "trained_on": len(kept), "scored_on_held_out_invented": len(held), "trials": trials})
+    save_json(SETTINGS, {m: {k: v for k, v in b.items() if k not in ("accuracy", "loss")} for m, b in best.items()})
+    print(json.dumps(best, indent=1))
+
+
+def exp1():
+    a, b = summary("small", "plain_all"), summary("small", "real1200")
+    d = pair(("small", "plain_all"), ("small", "real1200"))
+    save_json(RESULTS / "exp1_invented_vs_real.json", {**stamp(), "guessing": 1 / 12, "invented": a, "real_reference": b,
+                                                       "difference": d, "reading": reading(a["mean"])})
+    show("Experiment 1", [a, b, d])
+
+
+def exp2():
+    rows = [summary(m, t) for m in ("small", "fine") for t in ("plain_all", "real1200")]
+    d = [pair(("fine", "plain_all"), ("small", "plain_all")), pair(("fine", "real1200"), ("small", "real1200")),
+         pair(("fine", "plain_all"), ("fine", "real1200")), pair(("fine", "plain_all"), ("small", "real1200"))]
+    save_json(RESULTS / "exp2_knows_english.json", {**stamp(), "scores": rows, "differences": d, "reading": reading(rows[2]["mean"])})
+    show("Experiment 2", rows + d)
+
+
+def exp3():
+    names = ["plain120", "plain720", "plain2880"] + (["plain_all"] if last_round() > 4 else [])
+    rows = [summary(m, t) for m in ("small", "fine") for t in names]
+    d = [pair((m, b), (m, a)) for m in ("small", "fine") for a, b in zip(names, names[1:])]
+    save_json(RESULTS / "exp3_how_many.json", {**stamp(), "scores": rows, "each_step": d})
+    show("Experiment 3", rows + d)
+
+
+def exp4():
+    rows = [summary(m, t) for m in ("small", "fine") for t in ("plain2880", "templates2880")]
+    d = [pair((m, "plain2880"), (m, "templates2880")) for m in ("small", "fine")]
+    save_json(RESULTS / "exp4_written_vs_templates.json", {**stamp(), "scores": rows, "differences": d})
+    show("Experiment 4", rows + d)
+
+
+def handover_scores(conf, right, conf_off, t):
+    """Answer only at or above t. Off-topic answers always count as wrong."""
+    answered, wrong_off = conf >= t, conf_off >= t
+    a, w = answered.sum(), wrong_off.sum() * len(conf) / len(conf_off)  # equal weight for travel and off-topic
+    return {"answers_alone": float(answered.mean()), "right_when_it_answers": float(right[answered].mean()) if a else None,
+            "off_topic_wrongly_answered": float(wrong_off.mean()),
+            "answers_that_are_right_counting_off_topic": float(right[answered].sum() / (a + w)) if a + w else None}
+
+
+def choose_threshold(conf, right, conf_off):
+    scores = [handover_scores(conf, right, conf_off, t) for t in GRID]
+    key = "answers_that_are_right_counting_off_topic"
+    ok = [t for t, s in zip(GRID, scores) if s[key] is not None and s[key] >= TARGET]
+    if ok:
+        return float(ok[0]), True
+    usable = [(s[key], -t) for t, s in zip(GRID, scores) if s[key] is not None and s["answers_alone"] >= 0.1]
+    return float(-max(usable)[1]), False
+
+
+def exp5():
+    ev = eval_sets()
+    y, ycal = truth(ev["real_test"]), truth(ev["cal_travel"])
+    out = {**stamp(), "target": TARGET, "calibration_travel": len(ycal), "calibration_off_topic": len(ev["cal_off"]),
+           "real_test": len(y), "real_off_topic": len(ev["real_off"]), "models": {}}
+    rng = np.random.default_rng(0)
+    picks = [(rng.integers(0, len(y), len(y)), rng.integers(0, len(ev["real_off"]), len(ev["real_off"]))) for _ in range(2000)]
+    for model, name in (("small", "plain_all_90"), ("fine", "plain_all_90"), ("small", "real1200"), ("fine", "real1200")):
+        seeds, curves, arrays = [], [], []
+        for s in SEEDS[model]:
+            r = get_run(model, name, s)
+            conf, right = r["real_test"].max(1), r["real_test"].argmax(1) == y
+            coff = r["real_off"].max(1)
+            ccal, rcal, ocal = r["cal_travel"].max(1), r["cal_travel"].argmax(1) == ycal, r["cal_off"].max(1)
+            t, reached = choose_threshold(ccal, rcal, ocal)
+            seeds.append({"seed": s, "threshold": t, "reached_target_on_invented": reached,
+                          "on_invented": handover_scores(ccal, rcal, ocal, t), "on_real": handover_scores(conf, right, coff, t)})
+            curves.append([[v if v is not None else np.nan for v in handover_scores(conf, right, coff, g).values()] for g in GRID])
+            arrays.append((conf, right, coff, t))
+        keys = list(seeds[0]["on_real"])
+        mean = lambda where: {k: float(np.mean([s[where][k] for s in seeds])) for k in keys}
+        boots = {k: [] for k in keys}
+        for i, j in picks:
+            got = [handover_scores(c[i], rt[i], o[j], t) for c, rt, o, t in arrays]
+            for k in keys:
+                boots[k].append(np.mean([g[k] for g in got]))
+        always = float(np.mean([a[1].mean() for a in arrays]))
+        curve = np.nanmean(np.array(curves, dtype=float), axis=0)
+        out["models"][f"{model} on {name}"] = {
+            "thresholds": [s["threshold"] for s in seeds], "reached_target_on_every_seed": all(s["reached_target_on_invented"] for s in seeds),
+            "on_invented": mean("on_invented"), "on_real": mean("on_real"),
+            "on_real_range_95": {k: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] for k, v in boots.items()},
+            "if_it_always_answers": {"right": always, "off_topic_wrongly_answered": 1.0, "answers_that_are_right_counting_off_topic": always / 2},
+            "by_seed": seeds, "curve": {"threshold": GRID.tolist(), **{k: curve[:, n].tolist() for n, k in enumerate(keys)}}}
+        m = out["models"][f"{model} on {name}"]
+        print(f"Experiment 5  {model} on {name}: thresholds {m['thresholds']} reached {m['reached_target_on_every_seed']}")
+        print("   invented", {k: round(v, 3) for k, v in m["on_invented"].items()})
+        print("   real    ", {k: round(v, 3) for k, v in m["on_real"].items()}, "always answers:", round(always, 3))
+    save_json(RESULTS / "exp5_handover.json", out)
+
+
+def exp6():
+    names = ["plain2880", "base_repair", "base_plain"]
+    tests = ["real_test", "attack_a", "attack_b"]
+    rows = [summary(m, t, on) for m in ("small", "fine") for on in tests for t in names]
+    d = [pair((m, "base_repair"), (m, "base_plain"), on) for m in ("small", "fine") for on in tests]
+    d += [pair((m, "base_repair"), (m, "plain2880"), on) for m in ("small", "fine") for on in tests]
+    save_json(RESULTS / "exp6_attack_and_repair.json", {**stamp(), "note": "attack_a was read for the diagnosis, attack_b was sealed",
+                                                        "scores": rows, "differences": d})
+    show("Experiment 6", rows + d)
+
+
+def flipped_labels(rows, seed, share=0.04):
+    rng = random.Random(seed)
+    key = {}
+    for r in rng.sample(rows, round(share * len(rows))):
+        key[r["id"]] = rng.choice([l for l in LABELS if l != r["intent"]])
+    return key
+
+
+def loss_ranking(rows, labels, seed=0, folds=5):
+    """Loss of each message from a network that did not train on it. Highest first."""
+    order = np.random.default_rng(seed).permutation(len(rows))
+    loss, guess = np.zeros(len(rows)), np.zeros(len(rows), dtype=int)
+    y = np.array([LABEL_ID[l] for l in labels])
+    for part in np.array_split(order, folds):
+        rest = np.setdiff1d(order, part)
+        m = train.SmallNet(seed).fit([rows[i]["text"] for i in rest], [labels[i] for i in rest])
+        p = m.proba([rows[i]["text"] for i in part])
+        loss[part] = -np.log(p[np.arange(len(part)), y[part]] + 1e-9)
+        guess[part] = p.argmax(1)
+    return loss, guess
+
+
+def exp7():
+    rows = training_set("plain2880")
+    draws = []
+    for flip_seed in range(5):
+        key = flipped_labels(rows, flip_seed)
+        labels = [key.get(r["id"], r["intent"]) for r in rows]
+        loss, guess = loss_ranking(rows, labels)
+        order = np.argsort(-loss)
+        hit = np.array([rows[i]["id"] in key for i in order])
+        found = np.cumsum(hit) / len(key)
+        at = lambda share: float(found[round(share * len(rows)) - 1])
+        draws.append({"flip_seed": flip_seed, "flipped": len(key), "found_in_top_4": at(0.04), "found_in_top_8": at(0.08)})
+        if flip_seed == 0:
+            save_json(SEALED / "flip_key.json", {"seed": 0, "wrong_label_given": key})
+            curve = {"share_read": [i / 200 for i in range(1, 101)], "share_found": [at(i / 200) for i in range(1, 101)]}
+            top = [{"id": rows[i]["id"], "text": rows[i]["text"], "label": rows[i]["intent"], "network_guess": LABELS[guess[i]],
+                    "loss": round(float(loss[i]), 2)} for i in order if rows[i]["id"] not in key][:20]
+    out = {**stamp(), "messages": len(rows), "main": draws[0], "random_would_find": {"top_4": 0.04, "top_8": 0.08},
+           "five_draws": {k: [d[k] for d in draws] for k in ("found_in_top_4", "found_in_top_8")}, "curve": curve,
+           "highest_loss_not_flipped": top}
+    save_json(RESULTS / "exp7_wrong_labels.json", out)
+    print("Experiment 7", out["main"], out["five_draws"])
+    for t in top:
+        print("   ", t["loss"], t["id"], "| guess", t["network_guess"], "|", t["text"])
+
+
+def extra():
+    """Everything invented together, repair included. Not the main number."""
+    rows = [summary(m, "all_plus_repair") for m in ("small", "fine")]
+    d = [pair((m, "all_plus_repair"), (m, "plain_all")) for m in ("small", "fine")]
+    save_json(RESULTS / "extra_all_plus_repair.json", {**stamp(), "scores": rows, "differences": d})
+    show("Everything invented", rows + d)
+
+
+def details():
+    if not OPENED.exists():
+        sys.exit("Details stay sealed until all writing is finished.")
+    y = truth(eval_sets()["real_test"])
+    out = {**stamp()}
+    for model in ("small", "fine"):
+        for name in ("plain_all", "real1200"):
+            guess = np.array([get_run(model, name, s)["real_test"].argmax(1) for s in SEEDS[model]])
+            out[f"{model} on {name}"] = {
+                "right_by_intent": {l: float((guess[:, y == i] == i).mean()) for i, l in enumerate(LABELS)},
+                "most_common_mistakes": sorted(({"true": LABELS[a], "guessed": LABELS[b], "per_seed": float((guess[:, y == a] == b).sum() / len(guess))}
+                                                for a in range(12) for b in range(12) if a != b), key=lambda d: -d["per_seed"])[:8]}
+    save_json(RESULTS / "details_by_intent.json", out)
+    print(json.dumps(out, indent=1))
+
+
+STAGE2 = [exp1, exp2, exp3, exp4, exp5, exp7]
+COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp5, exp6, exp7, extra, details)} | {"stage2": STAGE2, "stage3": [exp6]}
+
+if __name__ == "__main__":
+    for word in sys.argv[1:] or ["stage2"]:
+        for f in COMMANDS[word]:
+            f()
