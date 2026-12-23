@@ -40,7 +40,7 @@ See the [validation report](docs/VALIDATION-REPORT.md), [plan and predictions](d
 ## What you can do here
 
 1. **Open the demo**, above.
-2. **Check the main table.** It downloads the public test messages and recounts our models' saved answers. Needs Python 3.12.
+2. **Check the main table.** It downloads the public test messages and recounts our saved answers. Needs Python 3.12.
 
 ```
 git clone https://github.com/pmcavallo/nobody-wrote-this
