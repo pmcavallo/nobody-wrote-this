@@ -33,7 +33,7 @@ Difficulty in the plain rounds: 60% easy (the intent is obvious), 30% hard (uses
 ## Known problems
 
 - **One author.** Every writer is the same model. The voices differ, but reviewers noticed a house style: small stories with a twist, jokes, and more backstory than most people would type.
-- **Some labels are judgment calls.** Reviewers read samples and questioned a few. Experiment 7 lists messages the network finds hardest, and some of them are fair criticism.
+- **Some labels are judgment calls.** Reviewers read samples and questioned a few. We read the 20 messages the network finds hardest: none is plainly wrong, and two are loose enough to argue about (`r02-cancel_reservation-011` and `r04-carry_on-050`).
 - **Restaurant names are invented but were not checked against real businesses.** A plain name could match a real place by chance.
 - **English only,** mostly US spelling, with some deliberate slips.
 - **Not a picture of real customers.** The mix of people, places and moods came from cards, not from any population. Do not use it to study how people travel or write.

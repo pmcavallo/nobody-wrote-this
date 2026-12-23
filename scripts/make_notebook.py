@@ -152,7 +152,7 @@ md("""
 
 The first score uses the hidden invented messages. The second uses 600 messages written by paid crowd workers as requests to an assistant (CLINC150, Larson et al., 2019, CC BY 3.0). They are written by humans, but they are not live customer traffic.
 
-**The two scores differ, and that is the lesson.** A test made of invented messages is not the same as a test made of real ones. Ours was harder, because four in ten of the invented messages were written to be hard or odd. Yours could be easier, and then you would trust the model too much. Only real messages can tell you.
+**Which score would you show your boss?** The first test is made of the same kind of messages the network learned from. The second is the one that counts. Here the two land fairly close. We only know that because we had real messages to check with.
 """)
 code('''
 if folder and (folder / "data" / "real" / "test.jsonl").exists():
@@ -185,7 +185,7 @@ To make it hard, we also send it real messages about something else entirely. Th
 **Change the number in the first line and run the cell again.** What do you gain? What do you lose?
 """)
 code('''
-how_sure = 0.70     # try 0.30, 0.50, 0.90
+how_sure = 0.70     # try 0.30, 0.50, 0.90, 0.99, 0.999
 
 guess, sure = ask(network, real)
 right = guess == to_answers(real)
@@ -212,6 +212,8 @@ md("""
 This is the most important cell. "Backpropagation" is step 3 of training: working out how much each knob should turn.
 
 We take two hidden messages. The network got one **right** and the other **wrong**, and it was equally sure about both. For each one we ask: how hard does the network want to turn its knobs?
+
+You can skip the code. Run the cell and look at the two pictures.
 """)
 code('''
 answers_hidden = to_answers(hidden)
@@ -254,7 +256,9 @@ That is all "learning" is here. Right answers change almost nothing. Confident m
 
 ## 8. Use the loss to find wrong labels
 
-People make labeling mistakes, and so do AI agents. Here we break 4% of the labels on purpose. Then we ask the network which messages surprise it most. We only ask about messages it did **not** train on.
+People make labeling mistakes, and so do AI agents. Here we break 4% of the labels on purpose, at random. Then we ask the network which messages surprise it most. We only ask about messages it did **not** train on, so we train five networks. Each one judges the fifth of the messages it never saw.
+
+Random mistakes are easy to spot. Believable ones are harder: the README has that number too.
 """)
 code('''
 random.seed(0)

@@ -6,6 +6,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
 from common import RESULTS, ROOT, load_json
 
@@ -86,39 +87,26 @@ def size_curve():
 
 
 def handover_chart():
-    d = load_json(RESULTS / "exp5_handover.json")["models"]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 5.4), sharey=True)
+    planned, finer = load_json(RESULTS / "exp5_handover.json")["models"], load_json(RESULTS / "exp5b_finer_threshold.json")["models"]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
     for ax, m in zip(axes, ("small", "fine")):
-        r = d[f"{m} on plain_all_90"]
-        c = r["curve"]
-        t = [100 * v for v in c["threshold"]]
-        ax.plot(t, [100 * v for v in c["answers_alone"]], color=INVENTED, lw=2.2, label="travel requests it answers alone")
-        ax.plot(t, [100 * v for v in c["off_topic_wrongly_answered"]], color=REAL, lw=2.2, ls="--", label="off-topic messages it wrongly answers")
-        on = r["on_real"]
-        for run in r["by_seed"]:
-            ax.plot(100 * run["threshold"], 100 * run["on_real"]["answers_alone"], "o", ms=9, color=INVENTED, mec="white", mew=1.5, zorder=4, clip_on=False)
-            ax.plot(100 * run["threshold"], 100 * run["on_real"]["off_topic_wrongly_answered"], "o", ms=9, color=REAL, mec="white", mew=1.5, zorder=4, clip_on=False)
-        alone = sorted(100 * run["on_real"]["answers_alone"] for run in r["by_seed"])
-        shown = alone if alone[-1] - alone[0] > 10 else [100 * on["answers_alone"]]
-        last = -99
-        for v in shown:
-            if v - last > 5:
-                ax.annotate(f"{v:.0f}%", (100 * r["by_seed"][0]["threshold"], v), textcoords="offset points", xytext=(-14, -4), ha="right", fontweight="bold", bbox={"fc": "white", "ec": "none", "pad": 1}, zorder=5)
-                last = v
-        ax.text(0, 1.02, f"{NAME[m]}\n{pct(on['right_when_it_answers'])} right when it answers", transform=ax.transAxes, fontsize=11.5, fontweight="bold")
-        ax.set(xlim=(0, 100), ylim=(0, 104), xlabel="How sure it must be before it answers (%)")
-        ax.grid(axis="y", color="#eceef1")
-    axes[0].set_ylabel("Share of real messages (%)")
-    axes[0].legend(loc="lower left", frameon=True, framealpha=1, edgecolor="#e2e4e8", fontsize=10)
-    runs = sorted(round(100 * s["on_real"]["answers_alone"]) for s in d["fine on plain_all_90"]["by_seed"])
-    small = d["small on plain_all_90"]["on_real"]["answers_alone"]
-    if runs[-1] - runs[0] > 10:
-        title = f"With a threshold chosen on invented messages, three identical training runs\nof the fine-tuned model answer {runs[0]}%, {runs[1]}% and {runs[2]}% of real requests alone"
-    else:
-        title = f"With a threshold chosen on invented messages, the small network answers {small:.0%}\nof real requests alone and the fine-tuned model about {sum(runs) / 3:.0f}%"
-    fig.suptitle(title, x=0.01, ha="left", fontweight="bold", fontsize=15)
-    fig.tight_layout(rect=(0, 0.04, 1, 0.99))
-    save(fig, "handover.png", "Trained on invented messages. Dots: where each training run ended up with its own threshold. Lines: average of the runs.")
+        for y, d, col in ((1, planned, GRAY), (0, finer, INVENTED)):
+            r = d[f"{m} on plain_all_90"]
+            alone = [100 * run["on_real"]["answers_alone"] for run in r["by_seed"]]
+            ax.plot([min(alone), max(alone)], [y, y], color=col, lw=2, alpha=0.6)
+            ax.plot(alone, [y] * len(alone), "o", ms=11, color=col, mec="white", mew=1.5, zorder=4)
+            ax.text(min(np.mean(alone), 74), y + 0.2, f"{pct(r['on_real']['answers_that_are_right_counting_off_topic'])} right overall", ha="center", fontsize=11, fontweight="bold")
+        ax.set(xlim=(0, 100), ylim=(-0.5, 1.6), xlabel="Real travel requests answered alone (%)")
+        ax.text(0, 1.03, NAME[m], transform=ax.transAxes, fontweight="bold")
+        ax.grid(axis="x", color="#eceef1")
+        ax.tick_params(axis="y", length=0)
+    axes[0].set_yticks([1, 0], ["Threshold in steps\nof 0.01 (planned)", "Threshold at any\nvalue (added later)"])
+    a = [100 * run["on_real"]["answers_alone"] for run in planned["fine on plain_all_90"]["by_seed"]]
+    b = [100 * run["on_real"]["answers_alone"] for run in finer["fine on plain_all_90"]["by_seed"]]
+    fig.suptitle(f"Rounding the threshold spread the fine-tuned runs from {min(a):.0f}% to {max(a):.0f}%.\nWithout rounding they land between {min(b):.0f}% and {max(b):.0f}%",
+                 x=0.01, ha="left", fontweight="bold", fontsize=15)
+    fig.tight_layout(rect=(0, 0.05, 1, 0.99))
+    save(fig, "handover.png", "Dots: training runs. Goal: 95% right overall, with half the traffic off topic and off-topic answers counted as wrong.")
 
 
 def repair_chart():

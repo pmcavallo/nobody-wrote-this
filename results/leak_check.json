@@ -57,6 +57,13 @@
       "near_copies_of_the_sealed_attack": 0,
       "removed": 0
     },
+    "round_06": {
+      "messages": 720,
+      "exact_copies": 0,
+      "near_copies_only": 0,
+      "near_copies_of_the_sealed_attack": 0,
+      "removed": 0
+    },
     "templates": {
       "messages": 2880,
       "exact_copies": 1,

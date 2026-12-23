@@ -46,3 +46,26 @@ No High findings, so Review A closed after two reviewers.
 | L5 The clear-difference rule is stricter with more seeds | Low | adopted | ranges are always printed next to the verdict |
 | L6 The demo has an extra rule | Low | adopted | `eb6a3f0`: said on the page and in the decisions |
 | L7 A PASS can go stale | Low | adopted | checks rerun after every rewrite |
+
+## Review B, reviewer 1 (Stage 2)
+
+All changes are in the commit "Correct the handover finding and other Review B points" unless another is named.
+
+| Finding | Severity | Decision | What changed |
+|---|---|---|---|
+| H1 The scattered handover rates come from rounding the threshold to 0.01 | High | adopted | Checked with our own script: true. The planned result stays, `results/exp5b_finer_threshold.json` sits next to it, and every document and the figure now name the rounding as the cause |
+| H2 "Never reached 95%" is a rounding effect too | High | adopted | Same. The demo slider now goes to 99.9 |
+| M1 "Invented tests gave the wrong picture" is not supported | Medium | adopted | Both models reported, no clear gap. Playbook and notebook reworded |
+| M2 Handover results of the models trained on real messages were missing | Medium | adopted | Added to the README table |
+| M3 The headline compares 2,876 invented with 1,200 real messages | Medium | adopted | Counts shown everywhere. A fine-tuned run at equal size was added to Experiment 2 |
+| M4 The equal-size gap was understated | Medium | adopted | README and validation report say every real run beat every invented run. The planned verdict stays |
+| M5 "Worth more than any other change" is false | Medium | adopted | Playbook corrected |
+| M6 Random label mistakes are the easy kind | Medium | adopted | Believable mistakes added to Experiment 7 and reported: 69.6% instead of 91.3% |
+| M7 Reading of the 20 hardest messages not reported | Medium | adopted | README and data card |
+| M8 Morning files missing | Medium | adopted | They were written while the review ran. The teaching answer was added |
+| L1 Seven debatable labels | Low | declined | Real people also leave things implied, and message text is frozen since the first real score. Two are named in the data card |
+| L2 House style | Low | adopted | Already a known problem in the data card |
+| L3 "Are public" before the push | Low | adopted | Marked as a line to add after the push |
+| L4 Plain `pytest` collects the scratch clone | Low | adopted | `pytest.ini` |
+| L5 The number check is weak | Low | adopted | Never presented as proof of the claims |
+| L6 Notebook sections 7 and 8 | Low | adopted | A line says the code can be skipped, and why five networks are trained |

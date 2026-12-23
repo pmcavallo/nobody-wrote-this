@@ -48,7 +48,7 @@ a{color:inherit}
 <div id="verdict" role="status" aria-live="polite"><strong>Waiting for a message</strong><span>Type above or pick an example.</span></div>
 <div id="bars"></div>
 <h2 id="tl">How sure must it be before it answers?</h2>
-<input type="range" id="th" min="0" max="99" step="1" value="99" aria-labelledby="tl" aria-describedby="thtext">
+<input type="range" id="th" min="0" max="99.9" step="0.1" value="99" aria-labelledby="tl" aria-describedby="thtext">
 <p id="thtext" class="soft"></p>
 <div class="note soft">
 <p>Tested at this setting on 600 requests written by paid crowd workers, it answered 71% by itself and was right 99% of the time when it did. It also answered 7% of 1,100 off-topic messages that it should have handed over.</p>
@@ -82,21 +82,22 @@ if(typeof document!=="undefined"){
   const $=id=>document.getElementById(id);
   const EX=["my bag never showed up in Lisbon","table for four tonight at 7","is it safe to visit Quito right now","do i need to check my guitar","what is the capital of France"];
   for(const t of EX){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{$("msg").value=t;show()};$("examples").append(b)}
+  const pct=q=>q>=0.99?(Math.floor(q*1000)/10).toFixed(1)+"%":Math.round(q*100)+"%";
   function show(){
     const cut=+$("th").value/100,text=$("msg").value.trim(),v=$("verdict"),bars=$("bars");
-    $("thtext").textContent="It answers only when it is at least "+Math.round(cut*100)+"% sure. "+(+$("th").value===START?"This setting was chosen on invented messages alone.":"The setting chosen on invented messages was "+START+"%.");
+    $("thtext").textContent="It answers only when it is at least "+$("th").value+"% sure. "+(+$("th").value===START?"This setting was chosen on invented messages alone.":"The setting chosen on invented messages was "+START+"%.");
     bars.replaceChildren();v.className="";
     if(!text){v.innerHTML="<strong>Waiting for a message</strong><span>Type above or pick an example.</span>";return}
     const {p,known}=predict(text),top=p.map((q,i)=>[q,i]).sort((a,b)=>b[0]-a[0]).slice(0,3),sure=known>0&&top[0][0]>=cut;
     v.className=sure?"go":"stop";v.replaceChildren();
     const s=document.createElement("strong"),d=document.createElement("span");
     s.textContent=sure?"You want to "+NAMES[top[0][1]]+".":"Let me get a person.";
-    d.textContent=known===0?"It has never seen any of these words, so this page always hands over.":sure?"It is "+Math.round(top[0][0]*100)+"% sure, so it answers alone.":"Its best guess is only "+Math.round(top[0][0]*100)+"% sure, so it hands over.";
+    d.textContent=known===0?"It has never seen any of these words, so this page always hands over.":sure?"It is "+pct(top[0][0])+" sure, so it answers alone.":"Its best guess is only "+pct(top[0][0])+" sure, so it hands over.";
     v.append(s,d);bars.className=sure?"":"stopped";
     for(const [q,i] of top){
       const r=document.createElement("div");r.className="row";
       const a=document.createElement("span"),b=document.createElement("span"),t=document.createElement("div"),f=document.createElement("div"),l=document.createElement("div");
-      a.textContent=NAMES[i];b.textContent=Math.round(q*100)+"%";b.className="pct";t.className="track";f.className="fill";f.style.width=q*100+"%";l.className="line";l.style.left=cut*100+"%";
+      a.textContent=NAMES[i];b.textContent=pct(q);b.className="pct";t.className="track";f.className="fill";f.style.width=q*100+"%";l.className="line";l.style.left=cut*100+"%";
       t.append(f,l);r.append(a,b,t);bars.append(r);
     }
   }

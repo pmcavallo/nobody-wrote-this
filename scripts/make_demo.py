@@ -27,7 +27,7 @@ def main():
     b64 = lambda a: base64.b64encode(np.asarray(a, dtype="<f4").tobytes()).decode()
     real = first["on_real"]
     fill = {
-        "__N_TRAIN__": f"{len(rows):,}", "__THRESHOLD__": str(round(first["threshold"] * 100)), "__LABELS__": json.dumps(LABELS),
+        "__N_TRAIN__": f"{len(rows):,}", "__THRESHOLD__": f"{100 * first['threshold']:g}", "__LABELS__": json.dumps(LABELS),
         "__NAMES__": json.dumps(list(INTENTS.values())), "__VOCAB__": json.dumps(list(saved.vocab), ensure_ascii=False).replace("</", "<\\/"),
         "__IDF__": b64(saved.idf), "__W1__": b64(saved.w1), "__B1__": b64(saved.b1), "__W2__": b64(saved.w2), "__B2__": b64(saved.b2),
         "__REAL_TEXT__": (f"Tested at this setting on 600 requests written by paid crowd workers, it answered {real['answers_alone']:.0%} by itself and "

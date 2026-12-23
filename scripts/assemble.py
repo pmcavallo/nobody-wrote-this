@@ -13,6 +13,7 @@ base_repair       rounds 1 to 4 plus the 1,440 repair messages
 base_plain        rounds 1 to 4 plus rounds 5 and 6
 all_plus_repair   every plain round plus the repair messages
 """
+import os
 import random
 from collections import Counter, defaultdict
 
@@ -29,7 +30,7 @@ def last_round():
     while True:
         report = QUALITY / f"round_{n + 1:02d}.md"
         if not report.exists() or "**PASS**" not in report.read_text(encoding="utf-8"):
-            return n
+            return min(n, int(os.environ.get("ROUNDS", n)))  # ROUNDS=4 rebuilds the project as it was after round 4
         n += 1
 
 
