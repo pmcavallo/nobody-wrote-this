@@ -152,7 +152,7 @@ md("""
 
 The first score uses the hidden invented messages. The second uses 600 messages written by paid crowd workers as requests to an assistant (CLINC150, Larson et al., 2019, CC BY 3.0). They are written by humans, but they are not live customer traffic.
 
-**Which score would you show your boss?** The first test is made of the same kind of messages the network learned from. The second is the one that counts. Here the two land fairly close. We only know that because we had real messages to check with.
+**Which score would you show your boss?** The first test is made of the same kind of messages the network learned from. The second is the one that counts. Here the two land fairly close, because the hidden messages and the training messages come from the same writers. We only know that because we had real messages to check with.
 """)
 code('''
 if folder and (folder / "data" / "real" / "test.jsonl").exists():

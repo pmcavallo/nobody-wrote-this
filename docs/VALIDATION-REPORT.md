@@ -23,18 +23,19 @@ It reads one short English message to a made-up travel and dinner assistant and 
 
 - Invented messages were good enough to train a useful topic sorter for this task.
 - When a model does answer a real travel message, it is right 99% of the time or more, with either handover rule.
-- An invented test was roughly right about accuracy. Unseen invented messages against real ones: 92.6% and 94.7% (small), 98.6% and 97.7% (fine-tuned), no clear difference.
+- For models trained on the invented messages, an invented test was about right on accuracy: 92.6% against 94.7% on real ones (small), 98.6% against 97.7% (fine-tuned), no clear difference. For models trained on other data it was badly wrong, see below.
 - Repair messages helped against new attacks. They made no clear difference on real messages: -0.4 points (-1.8 to +0.9).
 
 ## What does not hold
 
-- **The planned handover rule failed, on invented messages too.** The goal was 95% right answers with half the traffic off topic. The rule moved in steps of 0.01, and both models pack their confidence into the last step. It gave 84.3% (small) and 82.5% (fine-tuned) on invented messages, and 79.9% and 79.7% on real ones.
-- **The finer rule was not reliable for the small network.** It was added after real scores were known. It always passed on invented messages. On real ones it gave 97.3% (range 95.9% to 98.5%) in an earlier version with 2,876 messages, a pass, and 91.8% (90.0% to 93.4%) at full size, a miss. The share answered alone went from 46.7% to 65.5%. The training set and the messages used to choose the setting had both changed.
-- **For the fine-tuned model the finer rule is too close to call.** It gave 94.7% in the earlier version and 94.5% (93.3% to 95.5%) at full size, no clear difference from invented messages.
+- **The planned handover rule failed, on invented messages too.** The goal was 95% right answers with half the traffic off topic. The rule moved in steps of 0.01, and both models pack their confidence into the last step. At full size it gave 84.3% (small) and 82.5% (fine-tuned) on invented messages, and 79.9% and 79.7% on real ones. In an earlier version with 2,876 messages it reached the goal for the fine-tuned model (97.8% on real messages), but its three runs answered 20%, 30% and 84% of real requests alone.
+- **The finer rule was not reliable for the small network.** It was added after real scores were known. It is set to give 95% on invented messages. On real ones it gave 97.3% (range 95.9% to 98.5%) in an earlier version with 2,876 messages, a pass, and 91.8% (90.0% to 93.4%) at full size, a miss. The share answered alone went from 46.7% to 65.5%. The training set and the messages used to choose the setting had both changed.
+- **The rule has no safety margin.** Chosen on half of the invented messages and tested on the other half, it missed the goal in about half of the tries. The ranges here keep the setting fixed, so they are too narrow.
+- **For the fine-tuned model the finer rule is too close to call.** It gave 94.7% in the earlier version and 94.5% (93.3% to 95.5%) at full size.
 - **Results for models trained on real messages rest on few answers.** They came out above the goal on real messages, but the finer setting was picked from as few as 26 answers.
 - **Message for message, real data was better.** Our planned rule calls this clear for the fine-tuned model. For the small network it says "no clear difference", because the draw of invented messages moved the score by 4.8 points. Still, all five runs on real messages beat all five on invented ones.
 - **Attacks still work.** The best version of the small network still got 27% of the sealed attack messages wrong. Other kinds of attack were not tested.
-- **The invented messages are not a picture of the real ones.** A small network trained on real messages got 55.5% right on invented ones, and 63.5% on the easy ones.
+- **The invented messages are not a picture of the real ones.** A small network trained on real messages got 55.5% right on invented ones, and 63.5% on the easy ones. The fine-tuned model trained on real messages got 69.3% on invented ones and 98.2% on real ones. So an invented test cannot compare sources of training data.
 - **We cannot rule out that the writer had seen the public test set.** Copies were removed. Influence cannot be measured from here.
 - **"Real" is narrow.** The test messages are requests from paid crowd workers. Live traffic was not tested.
 - **Some topics are weaker.** At full size the small network got 87.6% of new table bookings and 88.0% of travel ideas right, against 100% of travel warnings and restaurant reviews.

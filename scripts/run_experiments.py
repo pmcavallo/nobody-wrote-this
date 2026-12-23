@@ -331,6 +331,30 @@ def exp5_finer():
     save_json(RESULTS / "exp5b_finer_threshold.json", out)
 
 
+def exp5_unseen():
+    """Not planned, suggested by Review C: choose the finer threshold on half of the invented messages and score the other half."""
+    key, ev = "answers_that_are_right_counting_off_topic", eval_sets()
+    ycal, y, out = truth(ev["cal_travel"]), truth(ev["real_test"]), {**stamp(), "note": "Not planned. 200 random splits per training run. The threshold is chosen on one half of the invented messages. "
+           "The other half was not used to choose it. The real scores use the same thresholds.", "models": {}}
+    for model in ("small", "fine"):
+        rng, unseen, real = np.random.default_rng(2), [], []
+        for s in SEEDS[model]:
+            r = get_run(model, "plain_all_90", s)
+            c, ok, o = r["cal_travel"].max(1), r["cal_travel"].argmax(1) == ycal, r["cal_off"].max(1)
+            cr, okr, off = r["real_test"].max(1), r["real_test"].argmax(1) == y, r["real_off"].max(1)
+            for _ in range(200):
+                p, q = rng.permutation(len(c)), rng.permutation(len(o))
+                a, b, d, e = p[::2], p[1::2], q[::2], q[1::2]
+                t, _ = choose_threshold(c[a], ok[a], o[d], np.unique(np.r_[c[a], o[d]]))
+                unseen.append(handover_scores(c[b], ok[b], o[e], t)[key])
+                real.append(handover_scores(cr, okr, off, t)[key])
+        out["models"][model] = {"unseen_invented_mean": float(np.mean(unseen)), "unseen_invented_5th_to_95th_percentile": [float(np.percentile(unseen, q)) for q in (5, 95)],
+                                "share_of_splits_under_the_goal": float(np.mean(np.array(unseen) < TARGET)), "real_mean": float(np.mean(real)),
+                                "real_5th_to_95th_percentile": [float(np.percentile(real, q)) for q in (5, 95)]}
+        print(model, out["models"][model])
+    save_json(RESULTS / "exp5c_unseen_invented.json", out)
+
+
 def exp4_harder():
     """Not planned, suggested by Review B: the same small networks on trickier wording. Rounds 5 and later were never trained on here."""
     later = [r for n in range(5, last_round() + 1) for r in load_set(f"round_{n:02d}")]
@@ -470,7 +494,7 @@ def details():
 
 
 STAGE2 = [exp1, exp2, exp3, exp4, exp4_harder, exp5, exp5_finer, exp7]
-COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp4_harder, exp5, exp5_finer, exp6, exp7, extra, attacker_net, details)} | {"stage2": STAGE2, "stage3": [exp6]}
+COMMANDS = {f.__name__: [f] for f in (tune, exp1, exp2, exp3, exp4, exp4_harder, exp5, exp5_finer, exp5_unseen, exp6, exp7, extra, attacker_net, details)} | {"stage2": STAGE2, "stage3": [exp6]}
 
 if __name__ == "__main__":
     leak_check.main()  # always first, so no copy of a real message can slip into training

@@ -141,3 +141,19 @@ Changes are in the commit "Answer Review C-2".
 | L1 to L5, L7 Wording | Low | adopted | As suggested |
 | L6 Portfolio text too long | Low | adopted | Shortened |
 | L8 Author email | Low | adopted | Question 1 in the push checklist |
+
+## Review C, reviewer 3 (Stage 3, the last one allowed)
+
+Changes are in the commit "Answer Review C-3". The review is closed. No reviewer has checked these last fixes.
+
+| Finding | Severity | Decision | What changed |
+|---|---|---|---|
+| 1 "Passed on invented messages" is true by construction | High | adopted | "Set to give 95%" everywhere, figure title included. New check in `results/exp5c_unseen_invented.json`: on unseen invented messages the rule misses its goal in 49% and 52% of the tries. The README says the rule has no margin and that the ranges are too narrow |
+| 2 The invented test is right only for models from the same writers | Medium | adopted | README, playbook step 1, validation report and notebook. The 69.3% is reported |
+| 3 The planned rule in the earlier version | Medium | adopted | 97.8%, with 20%, 30% and 84% answered alone, is in the README, playbook and validation report |
+| 4 The cause can be tested | Medium | adopted | The README points to the reviewer's quick check. Its numbers are in the review, because they had no range |
+| 5 Less favorable half of the fine-tuned repair result | Low | adopted | Added |
+| 6 README does not say how the predictions did | Low | adopted | Two misses named |
+| 7 "5% to 6%" is too broad | Low | adopted | Limited to the models trained on all invented messages |
+| 8 Loose labels | Low | declined | Message text is frozen since the first real score. The data card names them |
+| 9 Author email | Low | adopted | Question 1 in the push checklist |

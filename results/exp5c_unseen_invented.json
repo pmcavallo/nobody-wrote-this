@@ -1,0 +1,33 @@
+{
+  "plain_rounds": 12,
+  "run_at": "2026-12-23 05:16",
+  "note": "Not planned. 200 random splits per training run. The threshold is chosen on one half of the invented messages. The other half was not used to choose it. The real scores use the same thresholds.",
+  "models": {
+    "small": {
+      "unseen_invented_mean": 0.9488572091028077,
+      "unseen_invented_5th_to_95th_percentile": [
+        0.9126984126984127,
+        0.9786153145977927
+      ],
+      "share_of_splits_under_the_goal": 0.494,
+      "real_mean": 0.919724792962083,
+      "real_5th_to_95th_percentile": [
+        0.8952735830555011,
+        0.9450171821305842
+      ]
+    },
+    "fine": {
+      "unseen_invented_mean": 0.9483542003693477,
+      "unseen_invented_5th_to_95th_percentile": [
+        0.921503462241965,
+        0.9735357357873914
+      ],
+      "share_of_splits_under_the_goal": 0.5216666666666666,
+      "real_mean": 0.9436143365137336,
+      "real_5th_to_95th_percentile": [
+        0.9249682427879079,
+        0.964322120285423
+      ]
+    }
+  }
+}

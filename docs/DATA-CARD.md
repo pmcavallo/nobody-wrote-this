@@ -36,7 +36,7 @@ Difficulty in the plain rounds: 60% easy (the intent is obvious), 30% hard (uses
 ## Known problems
 
 - **One author.** Every writer is the same model. The voices differ, but reviewers noticed a house style: small stories with a twist, jokes, and more backstory than most people would type.
-- **Some labels are judgment calls.** Reviewers read samples and questioned a few. We read the 20 messages the network finds hardest: none is plainly wrong, and two are loose enough to argue about (`r02-cancel_reservation-011` and `r04-carry_on-050`).
+- **Some labels are judgment calls.** Reviewers read samples and questioned a few. We read the 20 messages the network finds hardest: none is plainly wrong, and two are loose enough to argue about (`r02-cancel_reservation-011` and `r04-carry_on-050`). Later reviewers named a few more, such as `r12-book_hotel-038`, `r05-restaurant_reviews-032` and `rep-cancel_reservation-033`.
 - **Restaurant names are invented but were not checked against real businesses.** A plain name could match a real place by chance.
 - **English only,** mostly US spelling, with some deliberate slips.
 - **Harder or more varied than the real test messages.** A small network trained on 1,200 real messages got only 55.5% right on rounds 5 to 12 (5,759 messages): 63.5% of the easy ones, 42.8% of the hard ones and 45.4% of the odd ones. By design 40% are hard or odd, which explains part of the gap. We did not separate style from topic range.

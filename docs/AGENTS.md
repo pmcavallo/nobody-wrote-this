@@ -35,7 +35,7 @@ flowchart TD
 ## What the reviewers changed
 
 - **The most striking early result was wrong.** The first drafts said a handover threshold chosen on invented data swings wildly between training runs. A reviewer showed that our own rounding caused it.
-- **Then the corrected handover story was too simple, twice.** One reviewer showed that the headline failure was mostly the same coarse steps. The next showed that the finer rule had passed on real messages in an earlier version, and that our short texts left it out.
+- **Then the corrected handover story was too simple, three times.** One reviewer showed that the headline failure was mostly the same coarse steps. The next showed that the finer rule had passed on real messages in an earlier version, and that our short texts left it out. The third showed that a rule set on certain messages always "passes" on them. On fresh invented messages it missed its goal about half the time.
 - **The headline hid the sizes.** Invented data caught up with real data only with more messages. A reviewer asked for the comparison at equal size.
 - **A tie that needed a second look.** Scripted messages did as well as written ones on real requests. One reviewer tried other messages, and the script fell far behind. Another pointed out that this test favors our own writers.
 - **A sealed set that was not sealed.** Before any attack message existed, a reviewer noticed that our own check script would have printed them.
